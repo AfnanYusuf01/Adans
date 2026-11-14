@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Engagement of Afnan & Salsya | #AFNANforSALSYA (3D Garden Edition)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js for 3D Garden World & Camera Flight -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts matching the exact Calligraphy, Serif, and Arabic styles in Reference -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#fbf9f4',
+                        paperWarm: '#f5efe4',
+                        ink: '#252321',
+                        inkSoft: '#4a4540',
+                        blush: '#eebec2',
+                        blushDeep: '#d98a94',
+                        sage: '#7d9376',
+                        sageDeep: '#556b4f',
+                        gold: '#c5a367',
+                        butterflyGreen: '#7fa621'
+                    },
+                    fontFamily: {
+                        calligraphy: ['"Alex Brush"', '"Great Vibes"', 'cursive'],
+                        script: ['"Sacramento"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Watercolor Paper Texture & Animations */
+        :root {
+            --paper-bg: #fbf9f4;
+            --paper-edge: #efe7da;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #162319;
+            font-family: 'Cormorant Garamond', serif;
+            color: #252321;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            perspective: 1400px;
+        }
+
+        /* Fine Art Watercolor Paper Texture */
+        .watercolor-card {
+            background-color: #fbf9f4;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(244, 215, 218, 0.32) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(215, 228, 208, 0.32) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(255, 253, 248, 0.94) 0px, rgba(243, 236, 224, 0.6) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            box-shadow: 
+                0 30px 70px -15px rgba(10, 22, 12, 0.65),
+                0 0 0 1px rgba(212, 195, 173, 0.65),
+                inset 0 0 40px rgba(232, 218, 198, 0.45);
+            transform-style: preserve-3d;
+        }
+
+        /* ============================================================== */
+        /* 3D FOREGROUND BUSHES PARTING SYSTEM (BUKA SEMAK-SEMAK TAMAN)   */
+        /* ============================================================== */
+        .bush-viewport-3d {
+            perspective: 1500px;
+            transform-style: preserve-3d;
+        }
+
+        .bush-cluster {
+            transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 1.15s ease, opacity 1.15s ease;
+            will-change: transform, filter, opacity;
+            transform-style: preserve-3d;
+        }
+
+        /* CLOSED STATE: Dense bushes covering the garden gate */
+        .bushes-closed .bush-left-deep {
+            transform: translate3d(8%, 0, 120px) rotateY(8deg) scale(1.12);
+            filter: blur(0px) drop-shadow(15px 10px 25px rgba(10,25,12,0.55));
+            opacity: 1;
+        }
+        .bushes-closed .bush-right-deep {
+            transform: translate3d(-8%, 0, 120px) rotateY(-8deg) scale(1.12);
+            filter: blur(0px) drop-shadow(-15px 10px 25px rgba(10,25,12,0.55));
+            opacity: 1;
+        }
+        .bushes-closed .bush-left-front {
+            transform: translate3d(18%, 2%, 260px) rotateY(15deg) rotateZ(2deg) scale(1.22);
+            filter: blur(0.5px) drop-shadow(20px 15px 35px rgba(8,20,10,0.65));
+            opacity: 1;
+        }
+        .bushes-closed .bush-right-front {
+            transform: translate3d(-18%, 2%, 260px) rotateY(-15deg) rotateZ(-2deg) scale(1.22);
+            filter: blur(0.5px) drop-shadow(-20px 15px 35px rgba(8,20,10,0.65));
+            opacity: 1;
+        }
+        .bushes-closed .bush-top-canopy {
+            transform: translate3d(0, 6%, 220px) rotateX(-12deg) scale(1.18);
+            filter: drop-shadow(0 18px 28px rgba(8,20,10,0.5));
+            opacity: 1;
+        }
+        .bushes-closed .bush-bottom-hedge {
+            transform: translate3d(0, -8%, 240px) rotateX(14deg) scale(1.2);
+            filter: drop-shadow(0 -15px 25px rgba(8,20,10,0.55));
+            opacity: 1;
+        }
+
+        /* PARTED / OPEN STATE: Bushes swing outward in 3D space like walking through a garden arch */
+        .bushes-open .bush-left-deep {
+            transform: translate3d(-74%, -4%, 260px) rotateY(-42deg) rotateZ(-8deg) scale(1.28);
+            filter: blur(1.5px) drop-shadow(8px 8px 18px rgba(10,25,12,0.35));
+            opacity: 0.88;
+        }
+        .bushes-open .bush-right-deep {
+            transform: translate3d(74%, -4%, 260px) rotateY(42deg) rotateZ(8deg) scale(1.28);
+            filter: blur(1.5px) drop-shadow(-8px 8px 18px rgba(10,25,12,0.35));
+            opacity: 0.88;
+        }
+        .bushes-open .bush-left-front {
+            transform: translate3d(-96%, 6%, 480px) rotateY(-58deg) rotateZ(-14deg) scale(1.45);
+            filter: blur(4px);
+            opacity: 0.35;
+        }
+        .bushes-open .bush-right-front {
+            transform: translate3d(96%, 6%, 480px) rotateY(58deg) rotateZ(14deg) scale(1.45);
+            filter: blur(4px);
+            opacity: 0.35;
+        }
+        .bushes-open .bush-top-canopy {
+            transform: translate3d(0, -68%, 350px) rotateX(32deg) scale(1.25);
+            filter: blur(2px);
+            opacity: 0.72;
+        }
+        .bushes-open .bush-bottom-hedge {
+            transform: translate3d(0, 72%, 380px) rotateX(-30deg) scale(1.28);
+            filter: blur(2.5px);
+            opacity: 0.65;
+        }
+
+        /* TRANSITION SWOOP STATE: Brushing past bushes while walking to the next garden spot */
+        .bushes-walking .bush-left-deep {
+            transform: translate3d(-12%, 0, 180px) rotateY(-12deg) scale(1.16);
+            filter: blur(1px);
+            opacity: 0.96;
+        }
+        .bushes-walking .bush-right-deep {
+            transform: translate3d(12%, 0, 180px) rotateY(12deg) scale(1.16);
+            filter: blur(1px);
+            opacity: 0.96;
+        }
+        .bushes-walking .bush-left-front {
+            transform: translate3d(-5%, 2%, 310px) rotateY(-5deg) rotateZ(4deg) scale(1.3);
+            filter: blur(2px);
+            opacity: 0.92;
+        }
+        .bushes-walking .bush-right-front {
+            transform: translate3d(5%, 2%, 310px) rotateY(5deg) rotateZ(-4deg) scale(1.3);
+            filter: blur(2px);
+            opacity: 0.92;
+        }
+        .bushes-walking .bush-top-canopy {
+            transform: translate3d(0, -18%, 260px) rotateX(8deg) scale(1.22);
+            opacity: 0.95;
+        }
+        .bushes-walking .bush-bottom-hedge {
+            transform: translate3d(0, 18%, 280px) rotateX(-8deg) scale(1.22);
+            opacity: 0.95;
+        }
+
+        /* Botanical Breeze Swaying Animations */
+        @keyframes swaySlow {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(2.2deg) scale(1.01); }
+        }
+        @keyframes swayReverse {
+            0%, 100% { transform: rotate(0deg) translateY(0px); }
+            50% { transform: rotate(-2.5deg) translateY(-3px); }
+        }
+        @keyframes ribbonFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(0.8deg); }
+        }
+        @keyframes wingFlutter {
+            0%, 100% { transform: scaleX(1) scaleY(1) rotate(-12deg); }
+            50% { transform: scaleX(0.55) scaleY(1.06) rotate(-8deg); }
+        }
+        @keyframes wingFlutterRight {
+            0%, 100% { transform: scaleX(1) scaleY(1) rotate(15deg); }
+            50% { transform: scaleX(0.5) scaleY(1.05) rotate(10deg); }
+        }
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes soundBar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        @keyframes reveal3DCard {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 28px, -260px) rotateX(12deg) scale(0.86);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+                filter: blur(0px);
+            }
+        }
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-15deg); }
+            100% { transform: translateX(220%) skewX(-15deg); }
+        }
+
+        .sway-slow {
+            animation: swaySlow 7s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        .sway-reverse {
+            animation: swayReverse 8s ease-in-out infinite;
+            transform-origin: top center;
+        }
+        .ribbon-float {
+            animation: ribbonFloat 5s ease-in-out infinite;
+            transform-origin: top center;
+        }
+        .butterfly-green {
+            animation: wingFlutter 0.65s ease-in-out infinite;
+            transform-origin: center;
+            filter: drop-shadow(0 3px 4px rgba(101, 130, 25, 0.25));
+        }
+        .butterfly-pastel {
+            animation: wingFlutterRight 0.85s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .spin-slow {
+            animation: spinVinyl 9s linear infinite;
+        }
+        .spin-paused {
+            animation-play-state: paused;
+        }
+
+        /* 3D Page Transition Effects */
+        .invitation-page {
+            display: none;
+            opacity: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+        .invitation-page.active-page {
+            display: flex;
+            opacity: 1;
+            animation: reveal3DCard 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .invitation-page.card-receding {
+            opacity: 0 !important;
+            transform: translate3d(0, -15px, -320px) rotateY(16deg) scale(0.82) !important;
+            filter: blur(5px);
+            transition: all 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Scroll Mode overrides */
+        .scroll-all-mode .invitation-page {
+            display: flex !important;
+            opacity: 1 !important;
+            margin-bottom: 2.5rem;
+            animation: none !important;
+            transform: none !important;
+        }
+
+        /* Staggered child animations when page opens */
+        .active-page .anim-item-1 { animation: revealUp 0.7s 0.18s both cubic-bezier(0.22, 1, 0.36, 1); }
+        .active-page .anim-item-2 { animation: revealUp 0.7s 0.32s both cubic-bezier(0.22, 1, 0.36, 1); }
+        .active-page .anim-item-3 { animation: revealUp 0.7s 0.46s both cubic-bezier(0.22, 1, 0.36, 1); }
+        .active-page .anim-item-4 { animation: revealUp 0.7s 0.60s both cubic-bezier(0.22, 1, 0.36, 1); }
+        .active-page .anim-item-5 { animation: revealUp 0.7s 0.74s both cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Shimmer Button */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: shimmerSweep 3.2s infinite;
+        }
+
+        /* Custom Scrollbar for Wishes */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(226, 214, 197, 0.3);
+            border-radius: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(186, 143, 148, 0.6);
+            border-radius: 8px;
+        }
+
+        /* Ink Calligraphy look */
+        .ink-calligraphy {
+            color: #1f1d1b;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen py-0 sm:py-6 px-0 sm:px-4 select-none">
+
+    <!-- =================================================================== -->
+    <!-- 1. THREE.JS 3D GARDEN WORLD CANVAS (MENGELILINGI TAMAN 3D)          -->
+    <!-- =================================================================== -->
+    <canvas id="garden3DCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-auto"></canvas>
+
+    <!-- Floating Ambient 2D Overlay for Extra Crisp Watercolor Petals & Green Butterflies -->
+    <canvas id="botanicalCanvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+    <!-- =================================================================== -->
+    <!-- 2. 3D FOREGROUND BUSHES OVERLAY (ANIMASI BUKA SEMAK-SEMAK TAMAN)    -->
+    <!-- =================================================================== -->
+    <div id="bushGateOverlay" class="bush-viewport-3d bushes-closed fixed inset-0 z-30 pointer-events-none overflow-hidden">
+        
+        <!-- Top Hanging Wisteria, Eucalyptus & Rose Arch Canopy -->
+        <div class="bush-cluster bush-top-canopy absolute -top-10 -left-10 -right-10 h-56 sm:h-64 pointer-events-none">
+            <svg viewBox="0 0 800 240" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <g class="sway-reverse">
+                    <!-- Deep Forest Canopy Base -->
+                    <path d="M-40,-20 L840,-20 L840,95 Q720,165 610,110 Q490,185 380,115 Q260,180 140,110 Q40,165 -40,95 Z" fill="#2d4229" opacity="0.95" />
+                    <path d="M-20,-10 L820,-10 L820,75 Q700,145 580,90 Q440,165 340,95 Q210,155 100,85 Q20,130 -20,75 Z" fill="#46613f" opacity="0.92" />
+                    <path d="M0,0 L800,0 L800,55 Q660,120 530,70 Q400,135 280,70 Q160,125 0,55 Z" fill="#6b8562" opacity="0.9" />
+                    <!-- Hanging Floral Vines & Pink Blossoms -->
+                    <g transform="translate(130, 95) scale(1.3)"><use href="#blush-poppy" /></g>
+                    <g transform="translate(270, 115) scale(1.1)"><use href="#chamomile-daisy" /></g>
+                    <g transform="translate(410, 110) scale(1.35)"><use href="#peach-rose" /></g>
+                    <g transform="translate(560, 105) scale(1.2)"><use href="#blush-poppy" /></g>
+                    <g transform="translate(680, 95) scale(1.1)"><use href="#chamomile-daisy" /></g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Left Deep Botanical Bush Layer -->
+        <div class="bush-cluster bush-left-deep absolute -top-8 -bottom-8 -left-16 w-[68%] sm:w-[55%] pointer-events-none">
+            <svg viewBox="0 0 500 900" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <g class="sway-slow">
+                    <path d="M-50,-40 L260,-40 Q380,90 310,220 Q420,360 330,500 Q430,650 310,790 Q240,890 -50,940 Z" fill="#2b4028" />
+                    <path d="M-40,0 L220,0 Q340,120 270,250 Q370,390 280,520 Q360,670 250,820 L-40,900 Z" fill="#445e3e" opacity="0.95" />
+                    <path d="M-20,40 L180,40 Q290,150 220,280 Q320,410 230,550 Q310,680 200,840 L-20,880 Z" fill="#68825f" opacity="0.92" />
+                    <!-- Botanical Branches & Flowers on Left Bush -->
+                    <path d="M80,180 Q240,220 330,160 M60,440 Q250,470 350,390 M70,680 Q240,700 320,630" stroke="#394f33" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <g transform="translate(275, 185) scale(1.6)"><use href="#blush-poppy" /></g>
+                    <g transform="translate(310, 310) scale(1.4)"><use href="#chamomile-daisy" /></g>
+                    <g transform="translate(300, 450) scale(1.75)"><use href="#peach-rose" /></g>
+                    <g transform="translate(260, 580) scale(1.4)"><use href="#chamomile-daisy" /></g>
+                    <g transform="translate(290, 710) scale(1.6)"><use href="#blush-poppy" /></g>
+                    <g transform="translate(330, 380) scale(1.5)" class="butterfly-green"><use href="#green-butterfly" /></g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Right Deep Botanical Bush Layer -->
+        <div class="bush-cluster bush-right-deep absolute -top-8 -bottom-8 -right-16 w-[68%] sm:w-[55%] pointer-events-none">
+            <svg viewBox="0 0 500 900" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <g class="sway-reverse">
+                    <path d="M550,-40 L240,-40 Q120,90 190,220 Q80,360 170,500 Q70,650 190,790 Q260,890 550,940 Z" fill="#2b4028" />
+                    <path d="M540,0 L280,0 Q160,120 230,250 Q130,390 220,520 Q140,670 250,820 L540,900 Z" fill="#445e3e" opacity="0.95" />
+                    <path d="M520,40 L320,40 Q210,150 280,280 Q180,410 270,550 Q190,680 300,840 L520,880 Z" fill="#68825f" opacity="0.92" />
+                    <!-- Botanical Branches & Flowers on Right Bush -->
+                    <path d="M420,200 Q260,240 170,180 M440,460 Q250,490 150,410 M430,700 Q260,720 180,650" stroke="#394f33" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <g transform="translate(225, 200) scale(1.6)"><use href="#peach-rose" /></g>
+                    <g transform="translate(190, 330) scale(1.4)"><use href="#chamomile-daisy" /></g>
+                    <g transform="translate(200, 470) scale(1.75)"><use href="#blush-poppy" /></g>
+                    <g transform="translate(230, 600) scale(1.4)"><use href="#chamomile-daisy" /></g>
+                    <g transform="translate(210, 720) scale(1.6)"><use href="#peach-rose" /></g>
+                    <g transform="translate(175, 520) scale(1.4)"><use href="#lavender-butterfly" /></g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Left Foreground Close-Up Lush Foliage Bush -->
+        <div class="bush-cluster bush-left-front absolute top-8 -bottom-12 -left-20 w-[65%] sm:w-[50%] pointer-events-none">
+            <svg viewBox="0 0 450 800" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <path d="M-40,20 Q190,60 260,200 Q340,360 240,510 Q330,660 190,820 L-40,820 Z" fill="#526e4b" opacity="0.96" />
+                <path d="M-20,90 Q160,130 220,260 Q290,400 200,540 Q270,680 140,800 L-20,800 Z" fill="#7d9674" opacity="0.92" />
+                <g transform="translate(215, 240) scale(2.0)"><use href="#blush-poppy" /></g>
+                <g transform="translate(245, 420) scale(1.8)"><use href="#chamomile-daisy" /></g>
+                <g transform="translate(210, 590) scale(2.1)"><use href="#peach-rose" /></g>
+            </svg>
+        </div>
+
+        <!-- Right Foreground Close-Up Lush Foliage Bush -->
+        <div class="bush-cluster bush-right-front absolute top-8 -bottom-12 -right-20 w-[65%] sm:w-[50%] pointer-events-none">
+            <svg viewBox="0 0 450 800" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <path d="M490,20 Q260,60 190,200 Q110,360 210,510 Q120,660 260,820 L490,820 Z" fill="#526e4b" opacity="0.96" />
+                <path d="M470,90 Q290,130 230,260 Q160,400 250,540 Q180,680 310,800 L470,800 Z" fill="#7d9674" opacity="0.92" />
+                <g transform="translate(235, 250) scale(2.0)"><use href="#peach-rose" /></g>
+                <g transform="translate(205, 430) scale(1.8)"><use href="#chamomile-daisy" /></g>
+                <g transform="translate(240, 600) scale(2.1)"><use href="#blush-poppy" /></g>
+            </svg>
+        </div>
+
+        <!-- Bottom Foreground Fern & Daisy Hedge -->
+        <div class="bush-cluster bush-bottom-hedge absolute -bottom-12 -left-10 -right-10 h-48 sm:h-56 pointer-events-none">
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <path d="M-30,240 L830,240 L830,110 Q690,45 560,115 Q410,35 270,115 Q130,45 -30,110 Z" fill="#31472e" opacity="0.96" />
+                <path d="M-10,240 L810,240 L810,135 Q660,75 520,135 Q390,65 250,135 Q120,75 -10,135 Z" fill="#587351" opacity="0.94" />
+                <g transform="translate(150, 125) scale(1.45)"><use href="#chamomile-daisy" /></g>
+                <g transform="translate(310, 115) scale(1.6)"><use href="#blush-poppy" /></g>
+                <g transform="translate(480, 120) scale(1.55)"><use href="#peach-rose" /></g>
+                <g transform="translate(640, 125) scale(1.45)"><use href="#chamomile-daisy" /></g>
+            </svg>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- INITIAL SECRET GARDEN GATE WELCOME BADGE (SIBAK SEMAK-SEMAK)    -->
+        <!-- =============================================================== -->
+        <div id="initialBushPrompt" class=" absolute inset-0 flex flex-col items-center justify-center p-6 pointer-events-auto transition-all duration-700">
+            <div class="watercolor-card max-w-[340px] w-full rounded-[32px] p-7 text-center border-2 border-[#e2d4c0] shadow-2xl relative overflow-hidden">
+                <!-- Ribbon & Butterfly Emblem -->
+                <div class="flex justify-center mb-2">
+                    <svg width="110" height="65" viewBox="0 0 120 70" class="overflow-visible">
+                        <g transform="translate(60, 32) scale(0.9)">
+                            <path d="M-4,6 C-14,28 -25,45 -16,65 C-10,50 -12,30 -2,4 Z" fill="url(#ribbonGrad)" />
+                            <path d="M4,6 C14,28 25,45 16,65 C10,50 12,30 2,4 Z" fill="url(#ribbonGrad)" />
+                            <path d="M-3,0 C-18,-18 -46,-26 -50,-6 C-54,12 -26,18 -4,4 Z" fill="url(#ribbonLightGrad)" stroke="#c97882" stroke-width="0.8" />
+                            <path d="M3,0 C18,-18 46,-26 50,-6 C54,12 26,18 4,4 Z" fill="url(#ribbonLightGrad)" stroke="#c97882" stroke-width="0.8" />
+                            <rect x="-6" y="-5" width="12" height="11" rx="4" fill="#bc6873" />
+                        </g>
+                        <g class="butterfly-green" transform="translate(92, 16) scale(0.85)">
+                            <use href="#green-butterfly" />
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="font-sans text-[10px] font-semibold tracking-[0.26em] uppercase text-sageDeep">
+                    Gerbang Taman Pertunangan 3D
+                </p>
+                <h1 class="font-calligraphy ink-calligraphy text-5xl mt-1 mb-1">
+                    Afnan &amp; Salsya
+                </h1>
+                <p class="font-serif italic text-sm text-inkSoft mb-5">
+                    Sentuh atau geser semak-semak taman ini untuk memasuki halaman pertunangan kami
+                </p>
+
+                <button onclick="partBushesAndEnterGarden()" class="btn-shimmer w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#4e6b48] via-[#688760] to-[#4e6b48] text-white font-sans text-xs font-semibold tracking-[0.18em] uppercase shadow-xl hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-leaf text-blush"></i>
+                    <span>Sibak Semak &amp; Masuk Taman</span>
+                </button>
+
+                <p class="font-sans text-[10px] text-inkSoft/75 mt-3 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-music text-blushDeep"></i>
+                    <span>♫ Twinkling Lights - Auni + Suara Alam 3D</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Floating Toolbar (3D Garden Station Indicator, Free 3D Look Toggle, Customize) -->
+    <header class="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-[460px] flex items-center justify-between px-3.5 py-2 rounded-full bg-[#fbf9f4]/95 backdrop-blur-md border border-[#e2d6c5] shadow-lg text-xs text-inkSoft">
+        <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-sageDeep animate-ping"></span>
+            <span id="pageIndicatorText" class="font-sans font-semibold tracking-wider uppercase text-[10px] text-ink truncate max-w-[135px]">
+                Pos 1: Gerbang Mawar
+            </span>
+        </div>
+
+        <!-- Quick 3D Garden Waypoint Dots -->
+        <div class="flex items-center gap-1.5" id="topPageDots">
+            <button onclick="goToPage(1)" class="page-dot w-5 h-2.5 rounded-full bg-blushDeep transition-all duration-300" title="Pos 1: Gerbang Mawar (Sampul)"></button>
+            <button onclick="goToPage(2)" class="page-dot w-2 h-2 rounded-full bg-[#d5c7b4] hover:bg-blush transition-all duration-300" title="Pos 2: Taman Air Mancur (Undangan)"></button>
+            <button onclick="goToPage(3)" class="page-dot w-2 h-2 rounded-full bg-[#d5c7b4] hover:bg-blush transition-all duration-300" title="Pos 3: Paviliun Melati (Tarikh & Lokasi)"></button>
+            <button onclick="goToPage(4)" class="page-dot w-2 h-2 rounded-full bg-[#d5c7b4] hover:bg-blush transition-all duration-300" title="Pos 4: Jembatan Bunga (Kisah & Galeri)"></button>
+            <button onclick="goToPage(5)" class="page-dot w-2 h-2 rounded-full bg-[#d5c7b4] hover:bg-blush transition-all duration-300" title="Pos 5: Gazebo Kaca (RSVP & Doa)"></button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <button onclick="replayBushPartingEffect()" class="px-2 py-1 rounded-full bg-[#e8f0e4] hover:bg-[#d5e4ce] text-[10px] font-sans font-semibold text-sageDeep transition flex items-center gap-1" title="Ulangi Animasi Buka Semak 3D">
+                <i class="fa-solid fa-seedling text-[10px]"></i>
+                <span class="hidden sm:inline">Semak</span>
+            </button>
+            <button onclick="toggleGarden3DExploreMode()" id="explore3DBtn" class="px-2.5 py-1 rounded-full bg-[#efe7da] hover:bg-[#e5d9c6] text-[10px] font-sans font-semibold text-ink transition flex items-center gap-1" title="Keliling Taman 3D Bebas">
+                <i class="fa-solid fa-compass text-[10px] text-sageDeep"></i>
+                <span id="explore3DLabel">Taman 3D</span>
+            </button>
+            <button onclick="openCustomizeModal()" class="w-6 h-6 rounded-full bg-[#efe7da] hover:bg-blush/50 flex items-center justify-center text-ink transition" title="Edit Nama / Tarikh / Lagu">
+                <i class="fa-solid fa-sliders text-[10px]"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Floating Banner When in Free 3D Garden Exploration Mode -->
+    <div id="gardenExploreHUD" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 hidden flex-col items-center gap-2 bg-[#1c2b1f]/90 backdrop-blur-md text-white px-5 py-3 rounded-2xl border border-white/20 shadow-2xl text-center max-w-[360px] w-[92%]">
+        <p class="font-sans text-[11px] font-semibold uppercase tracking-widest text-blush">
+            <i class="fa-solid fa-street-view mr-1"></i> Mode Keliling Taman 3D Aktif
+        </p>
+        <p class="font-serif text-xs text-white/85">
+            Geser layar untuk melihat sekeliling taman pertunangan <strong>Afnan &amp; Salsya</strong>, atau pilih Pos Taman di bawah untuk terbang ke sana!
+        </p>
+        <div class="flex items-center gap-2 mt-1">
+            <button onclick="startAutoGardenTour()" id="autoTourBtn" class="px-3 py-1 rounded-full bg-sageDeep hover:bg-sage text-[10px] font-sans font-semibold uppercase tracking-wider transition">
+                <i class="fa-solid fa-route mr-1"></i> Tur Keliling Otomatis
+            </button>
+            <button onclick="toggleGarden3DExploreMode()" class="px-3 py-1 rounded-full bg-blushDeep text-white text-[10px] font-sans font-semibold uppercase tracking-wider transition">
+                Tampilkan Kartu Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Reusable SVG Definitions for Delicate Watercolor Florals, Daisies, Poppies, Bees & Butterflies -->
+    <svg class="hidden" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Soft Watercolor Gradients -->
+            <radialGradient id="pinkPetalGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fce8ea" />
+                <stop offset="55%" stop-color="#f2bac0" />
+                <stop offset="100%" stop-color="#dc8b95" />
+            </radialGradient>
+            <radialGradient id="peachFlowerGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fff5e4" />
+                <stop offset="65%" stop-color="#f7cfb6" />
+                <stop offset="100%" stop-color="#e59f84" />
+            </radialGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f6d5d8" />
+                <stop offset="45%" stop-color="#e5a2aa" />
+                <stop offset="80%" stop-color="#c97882" />
+                <stop offset="100%" stop-color="#b5646e" />
+            </linearGradient>
+            <linearGradient id="ribbonLightGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d4838d" />
+                <stop offset="50%" stop-color="#f1c4c9" />
+                <stop offset="100%" stop-color="#fae5e7" />
+            </linearGradient>
+            <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9bb092" />
+                <stop offset="60%" stop-color="#6d8465" />
+                <stop offset="100%" stop-color="#4c6146" />
+            </linearGradient>
+            <linearGradient id="leafOlive" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a6b583" />
+                <stop offset="100%" stop-color="#667847" />
+            </linearGradient>
+            <linearGradient id="greenButterflyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b8d840" />
+                <stop offset="60%" stop-color="#80a81e" />
+                <stop offset="100%" stop-color="#4e6b0c" />
+            </linearGradient>
+            <linearGradient id="lavenderWing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e3d5f7" />
+                <stop offset="60%" stop-color="#b9a5e2" />
+                <stop offset="100%" stop-color="#8b76ba" />
+            </linearGradient>
+
+            <!-- Reusable Chamomile Daisy -->
+            <g id="chamomile-daisy">
+                <g fill="#ffffff" stroke="#e5dfd3" stroke-width="0.6" opacity="0.95">
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(30)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(60)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(90)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(120)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(150)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(180)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(210)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(240)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(270)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(300)" />
+                    <ellipse cx="0" cy="-11" rx="3.2" ry="8" transform="rotate(330)" />
+                </g>
+                <circle cx="0" cy="0" r="5.2" fill="#e6b832" />
+                <circle cx="-1" cy="-1" r="3.5" fill="#f5d156" />
+                <circle cx="1.5" cy="1.5" r="4.8" fill="none" stroke="#b58416" stroke-width="0.8" stroke-dasharray="1.2 1.2" />
+            </g>
+
+            <!-- Reusable Watercolor Blush Poppy / Rose -->
+            <g id="blush-poppy">
+                <path d="M0,0 C-14,-8 -22,-22 -8,-28 C0,-31 12,-27 14,-14 C16,-4 6,0 0,0 Z" fill="url(#pinkPetalGrad)" opacity="0.85" transform="rotate(-25)" />
+                <path d="M0,0 C-12,-14 -16,-26 -2,-29 C10,-31 19,-20 14,-8 C10,0 3,0 0,0 Z" fill="url(#pinkPetalGrad)" opacity="0.9" transform="rotate(35)" />
+                <path d="M0,0 C-15,-10 -18,-25 -4,-27 C8,-29 16,-18 11,-6 Z" fill="url(#pinkPetalGrad)" opacity="0.8" transform="rotate(110)" />
+                <path d="M0,0 C-12,-12 -15,-24 -2,-26 C9,-28 16,-16 10,-5 Z" fill="url(#pinkPetalGrad)" opacity="0.88" transform="rotate(195)" />
+                <path d="M0,0 C-14,-10 -15,-23 -3,-25 C8,-27 15,-15 9,-4 Z" fill="url(#pinkPetalGrad)" opacity="0.78" transform="rotate(265)" />
+                <circle cx="0" cy="0" r="4.5" fill="#704c3e" opacity="0.85" />
+                <circle cx="0" cy="0" r="7" fill="none" stroke="#e8b85a" stroke-width="1.5" stroke-dasharray="1 2.2" />
+            </g>
+
+            <!-- Reusable Peach Garden Rose -->
+            <g id="peach-rose">
+                <circle cx="0" cy="0" r="16" fill="url(#peachFlowerGrad)" opacity="0.75" />
+                <path d="M-10,-6 C-14,-16 4,-20 11,-10 C18,0 8,15 -4,12 C-15,9 -12,-4 -6,-8" fill="url(#peachFlowerGrad)" stroke="#d98c72" stroke-width="0.6" opacity="0.9" />
+                <path d="M-5,-3 C-8,-10 3,-12 7,-5 C11,2 4,9 -3,7 C-9,5 -6,-2 -3,-5" fill="#f9dcc7" stroke="#d4846a" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="3" fill="#e6a85c" />
+            </g>
+
+            <!-- Reusable Honeybee -->
+            <g id="tiny-bee">
+                <ellipse cx="-2" cy="-5" rx="4.5" ry="2.2" fill="#e6eff5" opacity="0.85" transform="rotate(-30)" />
+                <ellipse cx="2" cy="-5" rx="4.5" ry="2.2" fill="#e6eff5" opacity="0.85" transform="rotate(30)" />
+                <ellipse cx="0" cy="0" rx="5.5" ry="3.6" fill="#e8b42d" />
+                <path d="M-2,-3.3 L-2,3.3 M1,-3.5 L1,3.5 M3.5,-2.5 L3.5,2.5" stroke="#2c241d" stroke-width="1.6" />
+                <circle cx="-5" cy="0" r="1.8" fill="#2c241d" />
+            </g>
+
+            <!-- Signature Green Leaf Butterfly (From Reference Image!) -->
+            <g id="green-butterfly">
+                <!-- Left Wing -->
+                <path d="M0,2 C-8,-10 -24,-12 -22,-2 C-20,6 -10,10 0,5 Z" fill="url(#greenButterflyGrad)" />
+                <!-- Right Wing -->
+                <path d="M0,2 C6,-12 22,-15 23,-4 C24,4 12,9 0,5 Z" fill="#9bc227" opacity="0.92" />
+                <!-- Lower Wing Detail -->
+                <path d="M0,4 C-6,10 -14,12 -12,6 C-10,2 -4,3 0,4 Z" fill="#638514" />
+                <path d="M0,4 C6,9 15,11 14,5 C13,1 5,2 0,4 Z" fill="#7da31d" />
+                <!-- Antennae -->
+                <path d="M0,1 Q-3,-5 -6,-6 M0,1 Q3,-6 6,-7" stroke="#42570d" stroke-width="0.7" fill="none" />
+            </g>
+
+            <!-- Pastel Lavender Butterfly -->
+            <g id="lavender-butterfly">
+                <path d="M0,0 C-10,-12 -20,-8 -16,1 C-13,7 -5,6 0,2 Z" fill="url(#lavenderWing)" opacity="0.9" />
+                <path d="M0,0 C10,-12 20,-8 16,1 C13,7 5,6 0,2 Z" fill="url(#lavenderWing)" opacity="0.8" />
+                <path d="M0,2 C-8,11 -14,9 -10,2 Z" fill="#9d87cc" opacity="0.85" />
+                <path d="M0,2 C8,11 14,9 10,2 Z" fill="#b49fe0" opacity="0.85" />
+                <line x1="0" y1="-2" x2="0" y2="5" stroke="#4a3f63" stroke-width="1" />
+            </g>
+        </defs>
+    </svg>
+
+    <!-- MAIN INVITATION STAGE (Mobile Card Proportions matching Reference) -->
+    <main id="invitationStage" class="relative w-full max-w-[440px] my-auto pt-12 pb-20 sm:py-10 z-20">
+
+        <!-- =================================================================== -->
+        <!-- HALAMAN 1: SAMPUL PERTUNANGAN (EXACT MATCH TO REFERENCE IMAGE 1)    -->
+        <!-- =================================================================== -->
+        <section id="page-1" class="invitation-page active-page watercolor-card relative w-full min-h-[790px] sm:rounded-[28px] overflow-hidden flex-col items-center justify-between px-6 py-10 text-center">
+            
+            <!-- FULL WATERCOLOR BOTANICAL WREATH & PINK RIBBON BOW OVERLAY (SVG) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 440 790" preserveAspectRatio="none">
+                
+                <!-- TOP BOTANICAL VINES & PASTEL PINK WATERCOLOR RIBBON BOW -->
+                <g class="ribbon-float">
+                    <!-- Left Arching Vine from Ribbon -->
+                    <path d="M180,68 C145,58 100,48 65,78 C35,105 22,155 18,220" fill="none" stroke="#6f8566" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M125,57 C110,40 90,34 75,38" fill="none" stroke="#7d9376" stroke-width="1.3" />
+                    <!-- Right Arching Vine from Ribbon -->
+                    <path d="M260,68 C295,58 340,48 375,78 C405,105 418,155 422,220" fill="none" stroke="#6f8566" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M315,57 C330,40 350,34 365,38" fill="none" stroke="#7d9376" stroke-width="1.3" />
+
+                    <!-- Left & Right Green Thistle Buds Flanking the Ribbon (Exact Reference Detail) -->
+                    <g transform="translate(152, 65) rotate(-15)">
+                        <path d="M0,0 C-12,-6 -18,6 -4,10 C4,12 10,4 0,0 Z" fill="#7a9170" />
+                        <path d="M-12,2 C-22,-5 -26,8 -13,9 Z" fill="#dc9ba3" opacity="0.8" />
+                        <ellipse cx="-2" cy="4" rx="8" ry="6.5" fill="#88a17d" />
+                    </g>
+                    <g transform="translate(288, 65) scale(-1, 1) rotate(-15)">
+                        <path d="M0,0 C-12,-6 -18,6 -4,10 C4,12 10,4 0,0 Z" fill="#7a9170" />
+                        <path d="M-12,2 C-22,-5 -26,8 -13,9 Z" fill="#dc9ba3" opacity="0.8" />
+                        <ellipse cx="-2" cy="4" rx="8" ry="6.5" fill="#88a17d" />
+                    </g>
+
+                    <!-- THE SIGNATURE PASTEL PINK WATERCOLOR RIBBON BOW (Top Center) -->
+                    <g transform="translate(220, 62)">
+                        <!-- Left Ribbon Tail -->
+                        <path d="M-4,6 C-14,32 -28,55 -18,82 C-14,92 -24,99 -34,102 C-20,90 -18,75 -22,58 C-26,40 -14,20 -2,4 Z" fill="url(#ribbonGrad)" opacity="0.92" />
+                        <!-- Right Ribbon Tail -->
+                        <path d="M4,6 C14,32 26,55 18,82 C15,92 25,99 35,103 C21,91 18,75 21,58 C24,40 14,20 2,4 Z" fill="url(#ribbonGrad)" opacity="0.92" />
+                        <!-- Left Bow Loop -->
+                        <path d="M-3,0 C-18,-18 -46,-26 -50,-6 C-54,12 -26,18 -4,4 Z" fill="url(#ribbonLightGrad)" stroke="#c97882" stroke-width="0.8" />
+                        <path d="M-5,2 C-20,-8 -38,-8 -44,2 C-34,10 -18,10 -5,2 Z" fill="#c7747e" opacity="0.35" />
+                        <!-- Right Bow Loop -->
+                        <path d="M3,0 C18,-18 46,-26 50,-6 C54,12 26,18 4,4 Z" fill="url(#ribbonLightGrad)" stroke="#c97882" stroke-width="0.8" />
+                        <path d="M5,2 C20,-8 38,-8 44,2 C34,10 18,10 5,2 Z" fill="#c7747e" opacity="0.35" />
+                        <!-- Center Knot -->
+                        <rect x="-6.5" y="-5.5" width="13" height="12" rx="4.5" fill="#bc6873" />
+                        <path d="M-4,-3 Q0,-5 4,-3" stroke="#f7dadd" stroke-width="1.2" fill="none" />
+                    </g>
+
+                    <!-- Top Left Pink Blossom & Small Butterfly -->
+                    <g transform="translate(86, 68) rotate(-20) scale(0.85)">
+                        <path d="M0,0 C-12,-18 4,-28 14,-14 C24,-2 8,10 0,0 Z" fill="url(#pinkPetalGrad)" />
+                        <path d="M0,0 C-18,-6 -16,14 -2,10 Z" fill="#f4c2c7" />
+                        <path d="M-4,4 L6,12" stroke="#5c7354" stroke-width="2" />
+                    </g>
+                    <use href="#lavender-butterfly" x="30" y="75" transform="scale(0.65) rotate(-20)" />
+                    <use href="#lavender-butterfly" x="515" y="135" transform="scale(0.75) rotate(18)" />
+                </g>
+
+                <!-- LEFT SIDE CASCADING FLORAL BORDER -->
+                <g class="sway-slow">
+                    <!-- Main Left Stems -->
+                    <path d="M16,160 Q32,280 18,410 Q8,540 28,680 Q45,745 120,775" fill="none" stroke="#6c8263" stroke-width="1.8" />
+                    <path d="M22,260 Q45,220 38,175" fill="none" stroke="#85997c" stroke-width="1.2" />
+                    <path d="M18,450 Q46,390 36,335" fill="none" stroke="#7d9173" stroke-width="1.3" />
+                    <path d="M24,610 Q55,545 42,485" fill="none" stroke="#6c8263" stroke-width="1.4" />
+
+                    <!-- Sage Leaves Left -->
+                    <g fill="url(#leafSage)" opacity="0.9">
+                        <path d="M18,175 C32,165 38,145 22,140 C12,150 14,165 18,175 Z" />
+                        <path d="M16,205 C2,195 -4,175 10,170 C20,180 18,195 16,205 Z" />
+                        <path d="M24,360 C40,348 45,332 32,326 C20,335 22,350 24,360 Z" />
+                        <path d="M16,530 C36,518 42,498 28,492 C16,502 15,518 16,530 Z" />
+                        <path d="M22,670 C42,658 48,638 34,630 C22,642 20,658 22,670 Z" />
+                    </g>
+
+                    <!-- Left Blush Poppies & Roses -->
+                    <use href="#blush-poppy" x="45" y="132" transform="scale(0.95)" />
+                    <use href="#blush-poppy" x="18" y="388" transform="scale(1.05) rotate(25)" />
+                    <use href="#blush-poppy" x="14" y="458" transform="scale(0.85) rotate(-15)" />
+                    <use href="#blush-poppy" x="22" y="610" transform="scale(0.9) rotate(12)" />
+                    <use href="#peach-rose" x="34" y="695" transform="scale(1.1)" />
+
+                    <!-- Left Chamomile Daisies -->
+                    <use href="#chamomile-daisy" x="38" y="248" transform="scale(0.9)" />
+                    <use href="#chamomile-daisy" x="14" y="290" transform="scale(0.75)" />
+                    <use href="#chamomile-daisy" x="28" y="540" transform="scale(0.95)" />
+                    <use href="#chamomile-daisy" x="48" y="578" transform="scale(0.78)" />
+                    <use href="#chamomile-daisy" x="95" y="755" transform="scale(0.9)" />
+
+                    <!-- Left Honeybee & Lavender Butterfly -->
+                    <use href="#tiny-bee" x="24" y="328" transform="rotate(-25 24 328)" />
+                    <use href="#lavender-butterfly" x="62" y="688" transform="rotate(20 62 688) scale(0.9)" />
+                </g>
+
+                <!-- RIGHT SIDE CASCADING FLORAL BORDER -->
+                <g class="sway-reverse">
+                    <!-- Main Right Stems -->
+                    <path d="M424,140 Q406,270 422,400 Q432,535 410,675 Q390,745 315,775" fill="none" stroke="#6c8263" stroke-width="1.8" />
+                    <path d="M416,245 Q392,200 404,155" fill="none" stroke="#7d9173" stroke-width="1.3" />
+                    <path d="M420,460 Q390,400 402,340" fill="none" stroke="#6c8263" stroke-width="1.3" />
+                    <path d="M412,620 Q382,555 395,495" fill="none" stroke="#6c8263" stroke-width="1.4" />
+
+                    <!-- Sage Leaves Right -->
+                    <g fill="url(#leafSage)" opacity="0.9">
+                        <path d="M420,165 C402,152 396,132 412,126 C424,136 422,152 420,165 Z" />
+                        <path d="M415,350 C395,338 390,318 405,312 C416,322 416,338 415,350 Z" />
+                        <path d="M418,525 C398,512 392,492 408,486 C420,496 419,512 418,525 Z" />
+                        <path d="M408,660 C388,648 382,628 398,622 C410,632 410,648 408,660 Z" />
+                    </g>
+
+                    <!-- Right Blush Poppies & Peach Blossoms -->
+                    <use href="#blush-poppy" x="415" y="295" transform="scale(1.1) rotate(-20)" />
+                    <use href="#blush-poppy" x="398" y="458" transform="scale(0.95) rotate(15)" />
+                    <use href="#blush-poppy" x="395" y="555" transform="scale(1.05) rotate(-10)" />
+                    <use href="#peach-rose" x="392" y="685" transform="scale(1.15)" />
+                    <use href="#peach-rose" x="355" y="742" transform="scale(0.95)" />
+
+                    <!-- Right Chamomile Daisies -->
+                    <use href="#chamomile-daisy" x="408" y="205" transform="scale(0.95)" />
+                    <use href="#chamomile-daisy" x="395" y="385" transform="scale(0.8)" />
+                    <use href="#chamomile-daisy" x="416" y="625" transform="scale(0.88)" />
+                    <use href="#chamomile-daisy" x="315" y="762" transform="scale(0.92)" />
+
+                    <!-- Right Honeybee & Butterfly -->
+                    <use href="#tiny-bee" x="412" y="335" transform="rotate(20 412 335) scale(0.9)" />
+                    <use href="#lavender-butterfly" x="330" y="690" transform="rotate(-18 330 690) scale(0.75)" />
+                </g>
+            </svg>
+
+            <!-- Top Spacer for Ribbon Bow -->
+            <div class="h-28"></div>
+
+            <!-- CENTER CONTENT (Exact Reference 1 Layout Updated for Afnan & Salsya) -->
+            <div class="relative z-20 flex flex-col items-center justify-center w-full my-auto px-3">
+                
+                <!-- 3D Garden Location Pill -->
+                <div class="anim-item-1 mb-1 px-3 py-0.5 rounded-full bg-sage/15 border border-sage/30 text-sageDeep font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em]">
+                    <i class="fa-solid fa-seedling mr-1"></i> Pos Taman 1 • Gerbang Mawar
+                </div>
+
+                <!-- ARCHED "THE ENGAGEMENT OF" WITH FLUTTERING GREEN BUTTERFLY -->
+                <div class="relative w-full max-w-[310px] h-24 anim-item-1 flex items-center justify-center">
+                    <svg viewBox="0 0 320 95" class="w-full h-full overflow-visible">
+                        <defs>
+                            <path id="engagementArc" d="M 22,78 A 148,115 0 0,1 298,78" fill="none" />
+                        </defs>
+                        <text class="font-serif font-semibold fill-[#23201e] text-[17.5px] tracking-[0.2em]" text-anchor="middle">
+                            <textPath href="#engagementArc" startOffset="50%">
+                                THE ENGAGEMENT OF
+                            </textPath>
+                        </text>
+                        <!-- Exact Green Leaf Butterfly perched near "ENGAGEMENT" -->
+                        <g class="butterfly-green" transform="translate(162, 28) rotate(-8) scale(0.95)">
+                            <use href="#green-butterfly" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- CALLIGRAPHY COUPLE NAMES (Afnan & Salsya) -->
+                <div class="anim-item-2 mt-1 mb-6">
+                    <h1 id="displayCoverBride" class="font-calligraphy ink-calligraphy text-[58px] sm:text-[64px] leading-[1.06] tracking-wide">
+                        Afnan
+                    </h1>
+                    <div class="font-calligraphy text-inkSoft text-3xl my-0.5 leading-none">&amp;</div>
+                    <h1 id="displayCoverGroom" class="font-calligraphy ink-calligraphy text-[58px] sm:text-[64px] leading-[1.06] tracking-wide">
+                        Salsya
+                    </h1>
+                </div>
+
+                <!-- DATE & VENUE (January 5th | 11 am / The Roomah, Publika) -->
+                <div class="anim-item-3 space-y-1 text-[#2c2825] font-serif mt-1">
+                    <p id="displayCoverDate" class="text-[20px] sm:text-[22px] font-semibold tracking-wide">
+                        January 5th <span class="mx-1.5 font-normal text-inkSoft">|</span> 11 am
+                    </p>
+                    <p id="displayCoverVenue" class="text-[19px] sm:text-[21px] font-medium tracking-wide">
+                        The Roomah, Publika
+                    </p>
+                </div>
+
+                <!-- HASHTAG (#AFNANforSALSYA) + GREEN BUTTERFLY UNDERNEATH -->
+                <div class="anim-item-4 mt-7 flex flex-col items-center">
+                    <p id="displayHashtag" class="font-serif font-semibold text-[18px] tracking-[0.06em] text-[#2c2825]">
+                        #AFNANforSALSYA
+                    </p>
+                    <svg width="48" height="28" viewBox="0 0 48 28" class="mt-1 overflow-visible">
+                        <g class="butterfly-green" transform="translate(24, 14) rotate(-5) scale(0.82)">
+                            <use href="#green-butterfly" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- GUEST INVITATION BADGE & WALK THROUGH GARDEN BUTTON -->
+                <div class="anim-item-5 mt-5 w-full max-w-[270px] flex flex-col items-center">
+                    <div class="text-xs font-sans text-inkSoft/80 mb-2 tracking-widest uppercase">
+                        Kepada Yth. Bapak/Ibu/Sahabat
+                    </div>
+                    <button onclick="openInvitation()" class="btn-shimmer group relative w-full py-3 px-6 rounded-full bg-gradient-to-r from-[#d88c96] via-[#c97882] to-[#d88c96] text-white font-sans text-xs font-semibold tracking-[0.16em] uppercase shadow-lg shadow-blushDeep/30 hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-leaf text-sm group-hover:rotate-12 transition-transform"></i>
+                        <span>Jelajahi Taman Undangan</span>
+                    </button>
+                    <span class="text-[11px] font-serif italic text-inkSoft/75 mt-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-[9px] text-sageDeep"></i>
+                        Menyibak semak &amp; mengelilingi taman 3D
+                    </span>
+                </div>
+            </div>
+
+            <div class="h-10"></div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- HALAMAN 2: SALAM & UNDANGAN KEHORMATAN (POS 2: TAMAN AIR MANCUR)    -->
+        <!-- =================================================================== -->
+        <section id="page-2" class="invitation-page watercolor-card relative w-full min-h-[790px] sm:rounded-[28px] overflow-hidden flex-col items-center justify-between px-7 py-12 text-center">
+            
+            <!-- LEFT & BOTTOM WATERCOLOR FLORAL BORDER (Matches Reference 2 Asymmetric Layout) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 440 790" preserveAspectRatio="none">
+                <g class="sway-slow">
+                    <!-- Top-Left Pink Butterfly & Blossom Branch -->
+                    <path d="M0,120 Q45,105 95,112" fill="none" stroke="#6c8263" stroke-width="1.8" />
+                    <path d="M55,95 L55,125 M38,108 L72,108" stroke="#6c8263" stroke-width="1.2" />
+                    <!-- Top-Left Pink Poppy -->
+                    <use href="#blush-poppy" x="72" y="185" transform="scale(1.1) rotate(30)" />
+                    <!-- Top-Left Pink & Lavender Butterflies -->
+                    <g transform="translate(88, 92) rotate(22) scale(0.95)">
+                        <path d="M0,0 C-12,-16 -26,-10 -20,2 C-15,9 -5,7 0,2 Z" fill="url(#pinkPetalGrad)" />
+                        <path d="M0,0 C12,-16 26,-10 20,2 C15,9 5,7 0,2 Z" fill="url(#pinkPetalGrad)" />
+                    </g>
+                    <use href="#lavender-butterfly" x="22" y="102" transform="scale(0.65) rotate(-15)" />
+
+                    <!-- Left Vertical Vine Stem -->
+                    <path d="M12,180 Q28,330 14,490 Q6,635 32,745 Q80,778 240,782" fill="none" stroke="#6c8263" stroke-width="1.9" />
+                    <path d="M16,380 Q44,325 32,270" fill="none" stroke="#7d9173" stroke-width="1.3" />
+                    <path d="M18,560 Q48,500 36,440" fill="none" stroke="#7d9173" stroke-width="1.3" />
+
+                    <!-- Left Leaves & Blossoms -->
+                    <use href="#blush-poppy" x="18" y="380" transform="scale(0.95) rotate(18)" />
+                    <use href="#chamomile-daisy" x="34" y="472" transform="scale(0.92)" />
+                    <use href="#chamomile-daisy" x="18" y="518" transform="scale(0.75)" />
+                    <use href="#blush-poppy" x="18" y="555" transform="scale(0.85) rotate(-10)" />
+                    <use href="#peach-rose" x="28" y="642" transform="scale(1.1)" />
+                    <use href="#tiny-bee" x="22" y="315" transform="rotate(-15 22 315)" />
+                    <use href="#lavender-butterfly" x="62" y="645" transform="rotate(18 62 645) scale(0.85)" />
+
+                    <!-- Bottom Floral Meadow -->
+                    <use href="#chamomile-daisy" x="88" y="742" transform="scale(0.95)" />
+                    <use href="#chamomile-daisy" x="148" y="758" transform="scale(0.85)" />
+                    <use href="#blush-poppy" x="215" y="765" transform="scale(0.9)" />
+                    <use href="#chamomile-daisy" x="268" y="762" transform="scale(0.8)" />
+                </g>
+            </svg>
+
+            <div class="relative z-20 flex flex-col items-center justify-center w-full my-auto pl-4 pr-1 space-y-5">
+                
+                <!-- 3D Garden Location Pill -->
+                <div class="anim-item-1 px-3 py-0.5 rounded-full bg-sage/15 border border-sage/30 text-sageDeep font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em]">
+                    <i class="fa-solid fa-fountain mr-1"></i> Pos Taman 2 • Taman Air Mancur
+                </div>
+
+                <!-- ORNATE ARABIC SALAM CALLIGRAPHY (Exact Reference 2 Top) -->
+                <div class="anim-item-1">
+                    <p class="font-arabic text-[30px] sm:text-[34px] text-[#221f1d] leading-relaxed tracking-normal select-text" dir="rtl">
+                        السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+                    </p>
+                    <p class="font-serif italic text-xs text-inkSoft tracking-widest mt-1">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh
+                    </p>
+                </div>
+
+                <!-- FAMILY HOST INTRO -->
+                <div class="anim-item-2 max-w-[330px] space-y-2 text-[#3a3531]">
+                    <p class="font-serif text-[15px] leading-relaxed">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami mewakili kedua belah keluarga besar mengundang Bapak / Ibu / Sahabat untuk hadir dalam acara pertunangan putra &amp; putri tercinta kami:
+                    </p>
+                </div>
+
+                <!-- FULL CALLIGRAPHY NAMES (Afnan Pratama & Salsya Putri) -->
+                <div class="anim-item-3 relative py-2 w-full">
+                    <!-- Green Fluttering Butterfly perched above the name just like Screenshot 2! -->
+                    <svg width="46" height="32" viewBox="0 0 46 32" class="absolute left-1/2 -translate-x-2 -top-2 pointer-events-none z-20 overflow-visible">
+                        <g class="butterfly-green" transform="translate(22, 18) rotate(-10) scale(0.85)">
+                            <use href="#green-butterfly" />
+                        </g>
+                    </svg>
+
+                    <h2 id="displayFullBride" class="font-calligraphy ink-calligraphy text-[42px] sm:text-[46px] leading-[1.15] px-1">
+                        Afnan Pratama
+                    </h2>
+                    <div class="font-calligraphy text-inkSoft text-2xl my-0.5">&amp;</div>
+                    <h2 id="displayFullGroom" class="font-calligraphy ink-calligraphy text-[42px] sm:text-[46px] leading-[1.15]">
+                        Salsya Putri
+                    </h2>
+                </div>
+
+                <!-- ENGLISH HONOUR TEXT FROM REFERENCE 2 -->
+                <div class="anim-item-4 max-w-[330px] py-2 border-y border-[#e3d7c6]/80">
+                    <p class="font-serif text-[17px] sm:text-[18px] text-[#252321] tracking-[0.04em] leading-snug">
+                        We request the honour of your presence at our Engagement
+                    </p>
+                </div>
+
+                <!-- ROMANTIC QURANIC VERSE CARD -->
+                <div class="anim-item-5 bg-[#f5efe4]/80 border border-[#e3d7c5] rounded-2xl p-4 max-w-[325px] shadow-sm">
+                    <p class="font-arabic text-lg text-sageDeep mb-1.5" dir="rtl">
+                        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                    </p>
+                    <p class="font-serif italic text-[13.5px] text-inkSoft leading-relaxed">
+                        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+                    </p>
+                    <p class="font-sans text-[10px] font-semibold tracking-widest uppercase text-blushDeep mt-2">
+                        — QS. Ar-Rum : 21 —
+                    </p>
+                </div>
+
+                <!-- Next Page Button -->
+                <div class="pt-1">
+                    <button onclick="goToPage(3)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#556b4f] to-[#6d8766] text-white text-xs font-sans font-medium tracking-wider uppercase transition flex items-center gap-2 shadow-md hover:scale-105">
+                        <span>Menuju Paviliun Melati (Acara)</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- HALAMAN 3: TARIKH, MASA, COUNTDOWN & QR LOKASI (POS 3: PAVILIUN)    -->
+        <!-- =================================================================== -->
+        <section id="page-3" class="invitation-page watercolor-card relative w-full min-h-[790px] sm:rounded-[28px] overflow-hidden flex-col items-center justify-between px-6 py-11 text-center">
+            
+            <!-- LEFT & BOTTOM WATERCOLOR FLORAL BORDER (Reference 2 Style) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 440 790" preserveAspectRatio="none">
+                <g class="sway-slow">
+                    <path d="M10,140 Q26,310 14,485 Q8,630 34,745 Q85,778 250,782" fill="none" stroke="#6c8263" stroke-width="1.8" />
+                    <use href="#blush-poppy" x="22" y="210" transform="scale(0.9) rotate(20)" />
+                    <use href="#chamomile-daisy" x="28" y="340" transform="scale(0.85)" />
+                    <use href="#blush-poppy" x="16" y="455" transform="scale(0.95) rotate(-12)" />
+                    <use href="#chamomile-daisy" x="26" y="555" transform="scale(0.88)" />
+                    <use href="#peach-rose" x="26" y="660" transform="scale(1.05)" />
+                    <use href="#lavender-butterfly" x="58" y="655" transform="rotate(15 58 655) scale(0.8)" />
+                    <use href="#chamomile-daisy" x="95" y="752" transform="scale(0.9)" />
+                    <use href="#chamomile-daisy" x="165" y="764" transform="scale(0.85)" />
+                    <use href="#blush-poppy" x="235" y="768" transform="scale(0.85)" />
+                </g>
+            </svg>
+
+            <div class="relative z-20 flex flex-col items-center w-full my-auto pl-3 space-y-3">
+                
+                <!-- 3D Garden Location Pill -->
+                <div class="anim-item-1 px-3 py-0.5 rounded-full bg-sage/15 border border-sage/30 text-sageDeep font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em]">
+                    <i class="fa-solid fa-compass mr-1"></i> Pos Taman 3 • Paviliun Melati
+                </div>
+
+                <!-- EXACT REFERENCE 2 VERTICAL DATE -> BOTANICAL STEM -> TIME -> STEM -> VENUE -->
+                <div class="anim-item-1 flex flex-col items-center">
+                    <p id="displayDayName" class="font-sans text-[15px] font-medium tracking-[0.22em] uppercase text-[#252321]">
+                        SUNDAY
+                    </p>
+                    <p id="displayFullDate" class="font-serif text-[21px] font-semibold tracking-[0.06em] text-[#252321] mt-0.5">
+                        5th January 2025
+                    </p>
+
+                    <!-- Vertical Botanical Divider Stem 1 (Exact Reference 2 Detail) -->
+                    <svg width="24" height="40" viewBox="0 0 24 44" class="my-0.5">
+                        <line x1="12" y1="2" x2="12" y2="42" stroke="#3a3531" stroke-width="1" />
+                        <path d="M12,12 C8,8 8,5 12,3 C16,5 16,8 12,12 Z" fill="#556b4f" />
+                        <path d="M12,34 C8,38 8,40 12,42 C16,40 16,38 12,34 Z" fill="#556b4f" />
+                        <circle cx="12" cy="22" r="1.6" fill="#3a3531" />
+                    </svg>
+
+                    <p id="displayTime" class="font-sans text-[15px] font-medium tracking-[0.16em] text-[#252321]">
+                        11.00am
+                    </p>
+
+                    <!-- Vertical Botanical Divider Stem 2 -->
+                    <svg width="24" height="40" viewBox="0 0 24 44" class="my-0.5">
+                        <line x1="12" y1="2" x2="12" y2="42" stroke="#3a3531" stroke-width="1" />
+                        <path d="M12,12 C8,8 8,5 12,3 C16,5 16,8 12,12 Z" fill="#556b4f" />
+                        <path d="M12,34 C8,38 8,40 12,42 C16,40 16,38 12,34 Z" fill="#556b4f" />
+                        <circle cx="12" cy="22" r="1.6" fill="#3a3531" />
+                    </svg>
+
+                    <p class="font-sans text-[14px] font-semibold tracking-[0.22em] uppercase text-[#252321]">
+                        VENUE
+                    </p>
+                    <p id="displayVenueTitle" class="font-serif text-[21px] font-semibold tracking-[0.04em] text-[#252321]">
+                        The Roomah, Publika
+                    </p>
+                    <p id="displayVenueAddress" class="font-serif text-xs text-inkSoft max-w-[260px]">
+                        Solaris Dutamas, No. 1, Jalan Dutamas 1, 50480 Kuala Lumpur
+                    </p>
+                </div>
+
+                <!-- LIVE COUNTDOWN TIMER -->
+                <div class="anim-item-2 w-full max-w-[320px] bg-[#f5efe4]/90 border border-[#e2d5c3] rounded-2xl p-3 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5 px-1">
+                        <span class="font-sans text-[9.5px] uppercase tracking-widest text-sageDeep font-semibold">
+                            <i class="fa-regular fa-clock mr-1"></i>Menghitung Hari Bahagia
+                        </span>
+                        <button onclick="toggleCountdownTarget()" id="countdownModeToggle" class="text-[9.5px] font-sans text-blushDeep underline hover:text-ink transition">
+                            Simulasi 14 Hari Lagi
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-white/80 rounded-xl py-1.5 border border-[#eadfce]">
+                            <div id="cd-days" class="font-serif font-bold text-xl text-ink">00</div>
+                            <div class="font-sans text-[9px] uppercase tracking-wider text-inkSoft">Hari</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl py-1.5 border border-[#eadfce]">
+                            <div id="cd-hours" class="font-serif font-bold text-xl text-ink">00</div>
+                            <div class="font-sans text-[9px] uppercase tracking-wider text-inkSoft">Jam</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl py-1.5 border border-[#eadfce]">
+                            <div id="cd-mins" class="font-serif font-bold text-xl text-ink">00</div>
+                            <div class="font-sans text-[9px] uppercase tracking-wider text-inkSoft">Minit</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl py-1.5 border border-[#eadfce]">
+                            <div id="cd-secs" class="font-serif font-bold text-xl text-blushDeep">00</div>
+                            <div class="font-sans text-[9px] uppercase tracking-wider text-inkSoft">Saat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATUR CARA MAJLIS (TIMELINE PILLS) -->
+                <div class="anim-item-3 w-full max-w-[320px] text-left bg-white/60 border border-[#e5dac9] rounded-2xl p-3 space-y-1.5">
+                    <div class="text-center font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-inkSoft mb-1">
+                        Rangkaian Acara Pertunangan
+                    </div>
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="font-sans font-semibold text-[10px] bg-blush/40 text-ink px-2 py-0.5 rounded-full whitespace-nowrap">11:00 AM</span>
+                        <span class="font-serif text-[14px] text-ink">Kedatangan Keluarga Besar &amp; Tamu</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="font-sans font-semibold text-[10px] bg-blush/40 text-ink px-2 py-0.5 rounded-full whitespace-nowrap">11:30 AM</span>
+                        <span class="font-serif text-[14px] text-ink">Prosesi Lamaran &amp; Tukar Cincin Afnan &amp; Salsya</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="font-sans font-semibold text-[10px] bg-blush/40 text-ink px-2 py-0.5 rounded-full whitespace-nowrap">12:15 PM</span>
+                        <span class="font-serif text-[14px] text-ink">Doa Restu, Ramah Tamah &amp; Sesi Foto</span>
+                    </div>
+                </div>
+
+                <!-- SCAN TO LOCATION WITH GREEN BUTTERFLY & QR CODE (Exact Reference 2) -->
+                <div class="anim-item-4 flex flex-col items-center pt-1">
+                    <div class="relative inline-block mb-2">
+                        <p class="font-sans text-[14px] tracking-[0.12em] text-[#252321]">
+                            Scan to location
+                        </p>
+                        <!-- Green Butterfly perched right over "location" like Screenshot 2 -->
+                        <svg width="36" height="24" viewBox="0 0 36 24" class="absolute -top-3 left-1/2 -translate-x-1 pointer-events-none overflow-visible">
+                            <g class="butterfly-green" transform="translate(18, 12) rotate(-12) scale(0.75)">
+                                <use href="#green-butterfly" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Interactive QR Code Box -->
+                    <a id="qrLocationLink" href="https://www.google.com/maps/search/?api=1&query=The+Roomah+Publika+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" class="group relative p-2.5 bg-white rounded-xl border border-[#ded2c0] shadow-md hover:shadow-lg transition transform hover:scale-105" title="Klik atau Imbas untuk membuka Google Maps">
+                        <!-- Crisp SVG QR Code representing The Roomah, Publika -->
+                        <svg width="84" height="84" viewBox="0 0 33 33" shape-rendering="crispEdges" class="rounded">
+                            <rect width="33" height="33" fill="#ffffff"/>
+                            <!-- Finder Patterns -->
+                            <path d="M2,2 h7 v7 h-7 z M3,3 v5 h5 v-5 z M4,4 h3 v3 h-3 z" fill="#1f1d1b"/>
+                            <path d="M24,2 h7 v7 h-7 z M25,3 v5 h5 v-5 z M26,4 h3 v3 h-3 z" fill="#1f1d1b"/>
+                            <path d="M2,24 h7 v7 h-7 z M3,25 v5 h5 v-5 z M4,26 h3 v3 h-3 z" fill="#1f1d1b"/>
+                            <!-- QR Data Modules -->
+                            <path d="M11,2 h2 v2 h-2 z M15,2 h1 v3 h-1 z M18,3 h3 v1 h-3 z M11,6 h3 v2 h-3 z M16,6 h2 v2 h-2 z M20,5 h2 v3 h-2 z
+                                     M2,11 h3 v2 h-3 z M7,11 h2 v3 h-2 z M11,10 h4 v2 h-4 z M17,11 h3 v2 h-3 z M22,10 h2 v4 h-2 z M26,11 h4 v2 h-4 z
+                                     M3,15 h2 v3 h-2 z M8,16 h3 v2 h-3 z M13,14 h2 v4 h-2 z M16,15 h4 v3 h-4 z M22,16 h3 v2 h-3 z M28,15 h3 v3 h-3 z
+                                     M2,20 h4 v2 h-4 z M8,20 h2 v2 h-2 z M12,20 h3 v3 h-3 z M18,20 h2 v4 h-2 z M23,20 h4 v3 h-4 z M29,20 h2 v2 h-2 z
+                                     M11,25 h3 v2 h-3 z M15,24 h2 v4 h-2 z M20,26 h3 v2 h-3 z M25,25 h4 v3 h-4 z M11,29 h4 v2 h-4 z M18,29 h3 v2 h-3 z M24,29 h6 v2 h-6 z" fill="#1f1d1b"/>
+                            <!-- Center Heart Emblem -->
+                            <circle cx="16.5" cy="16.5" r="3.2" fill="#fbf9f4" />
+                            <path d="M16.5,18.2 C16.5,18.2 14.3,16.7 14.3,15.4 C14.3,14.6 15,14.2 15.6,14.2 C16,14.2 16.3,14.5 16.5,14.8 C16.7,14.5 17,14.2 17.4,14.2 C18,14.2 18.7,14.6 18.7,15.4 C18.7,16.7 16.5,18.2 16.5,18.2 Z" fill="#d98a94"/>
+                        </svg>
+                    </a>
+
+                    <!-- Direct Map & Calendar Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=The+Roomah+Publika+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#252321] text-white font-sans text-[10.5px] font-medium tracking-wider flex items-center gap-1.5 hover:bg-sageDeep transition shadow-sm">
+                            <i class="fa-solid fa-location-dot text-blush"></i>
+                            <span>Google Maps</span>
+                        </a>
+                        <a href="https://waze.com/ul?q=The%20Roomah%20Publika" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#efe7da] text-ink font-sans text-[10.5px] font-medium tracking-wider flex items-center gap-1.5 hover:bg-blush/50 transition shadow-sm">
+                            <i class="fa-brands fa-waze text-sageDeep"></i>
+                            <span>Waze</span>
+                        </a>
+                        <button onclick="saveToCalendar()" class="px-3.5 py-1.5 rounded-full bg-[#efe7da] text-ink font-sans text-[10.5px] font-medium tracking-wider flex items-center gap-1.5 hover:bg-blush/50 transition shadow-sm">
+                            <i class="fa-regular fa-calendar-check text-blushDeep"></i>
+                            <span>Simpan Tarikh</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- HALAMAN 4: KISAH KAMI, GALERI & KOD PAKAIAN (POS 4: JEMBATAN BUNGA) -->
+        <!-- =================================================================== -->
+        <section id="page-4" class="invitation-page watercolor-card relative w-full min-h-[790px] sm:rounded-[28px] overflow-hidden flex-col items-center justify-between px-6 py-11 text-center">
+            
+            <!-- Delicate Corner Botanical Accents -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 440 790" preserveAspectRatio="none">
+                <g class="sway-slow">
+                    <path d="M0,90 Q45,50 110,18" fill="none" stroke="#6c8263" stroke-width="1.6" />
+                    <use href="#blush-poppy" x="38" y="45" transform="scale(0.95) rotate(25)" />
+                    <use href="#chamomile-daisy" x="82" y="28" transform="scale(0.8)" />
+                    <use href="#peach-rose" x="405" y="730" transform="scale(1.1)" />
+                    <use href="#chamomile-daisy" x="355" y="758" transform="scale(0.88)" />
+                    <use href="#blush-poppy" x="32" y="745" transform="scale(0.9)" />
+                </g>
+            </svg>
+
+            <div class="relative z-20 flex flex-col items-center w-full my-auto space-y-4">
+                
+                <!-- 3D Garden Location Pill -->
+                <div class="anim-item-1 px-3 py-0.5 rounded-full bg-sage/15 border border-sage/30 text-sageDeep font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em]">
+                    <i class="fa-solid fa-bridge-water mr-1"></i> Pos Taman 4 • Jembatan Bunga
+                </div>
+
+                <!-- Header -->
+                <div class="anim-item-1">
+                    <h2 class="font-calligraphy ink-calligraphy text-4xl sm:text-[44px] mt-0.5">
+                        Kisah Afnan &amp; Salsya
+                    </h2>
+                    <p class="font-serif italic text-sm text-inkSoft">#AFNANforSALSYA</p>
+                </div>
+
+                <!-- LOVE STORY MILESTONE CARDS -->
+                <div class="anim-item-2 w-full max-w-[345px] space-y-2.5 text-left">
+                    <div class="bg-white/75 border border-[#e5dac9] rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+                        <div class="w-8 h-8 rounded-full bg-blush/40 text-blushDeep flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-seedling text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif font-bold text-[15px] text-ink">Awal Pertemuan</h3>
+                                <span class="font-sans text-[9.5px] text-sageDeep font-medium">Babak Pertama</span>
+                            </div>
+                            <p class="font-serif text-[13px] text-inkSoft leading-snug mt-0.5">
+                                Berawal dari pertemuan sederhana yang tumbuh menjadi rasa nyaman, Afnan &amp; Salsya menemukan ketenangan dalam doa yang saling bertaut.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/75 border border-[#e5dac9] rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+                        <div class="w-8 h-8 rounded-full bg-sage/25 text-sageDeep flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-ring text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif font-bold text-[15px] text-ink">Melangkah Bersama</h3>
+                                <span class="font-sans text-[9.5px] text-blushDeep font-medium">#AFNANforSALSYA</span>
+                            </div>
+                            <p class="font-serif text-[13px] text-inkSoft leading-snug mt-0.5">
+                                Dengan restu kedua orang tua, kami memantapkan hati untuk mengikat janji suci pertunangan menuju ibadah terpanjang.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE WATERCOLOR ARCH GALLERY (With Custom Photo Upload Support) -->
+                <div class="anim-item-3 w-full max-w-[345px]">
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Arch Frame 1 -->
+                        <div class="group relative bg-[#f4ece0] rounded-t-full rounded-b-2xl p-2 border border-[#dfd2be] shadow-sm overflow-hidden">
+                            <div class="relative h-36 w-full rounded-t-full rounded-b-xl overflow-hidden bg-gradient-to-b from-[#fae8ea] to-[#efe4d4] flex flex-col items-center justify-center">
+                                <img id="galleryImg1" src="https://placehold.co/400x500/f7e4e6/6e4f53?text=Afnan+%26+Salsya" onerror="this.src='https://placehold.co/400x500/f7e4e6/6e4f53?text=Afnan+%26+Salsya'" alt="Potret Pertunangan 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+                                <label class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-ink flex items-center justify-center shadow cursor-pointer transition" title="Tukar Foto 1">
+                                    <i class="fa-solid fa-camera text-[11px]"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="updateGalleryPhoto(event, 'galleryImg1')" />
+                                </label>
+                            </div>
+                            <p class="font-calligraphy text-xl text-ink mt-1.5 leading-none">Afnan &amp; Salsya</p>
+                        </div>
+
+                        <!-- Arch Frame 2 -->
+                        <div class="group relative bg-[#f4ece0] rounded-t-full rounded-b-2xl p-2 border border-[#dfd2be] shadow-sm overflow-hidden">
+                            <div class="relative h-36 w-full rounded-t-full rounded-b-xl overflow-hidden bg-gradient-to-b from-[#e6ede3] to-[#efe4d4] flex flex-col items-center justify-center">
+                                <img id="galleryImg2" src="https://placehold.co/400x500/e5ece2/4f634c?text=%23AFNANforSALSYA" onerror="this.src='https://placehold.co/400x500/e5ece2/4f634c?text=%23AFNANforSALSYA'" alt="Potret Pertunangan 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+                                <label class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-ink flex items-center justify-center shadow cursor-pointer transition" title="Tukar Foto 2">
+                                    <i class="fa-solid fa-camera text-[11px]"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="updateGalleryPhoto(event, 'galleryImg2')" />
+                                </label>
+                            </div>
+                            <p class="font-calligraphy text-xl text-ink mt-1.5 leading-none">5 Januari</p>
+                        </div>
+                    </div>
+                    <p class="font-serif italic text-[11.5px] text-inkSoft mt-1.5">
+                        *Klik ikon kamera pada bingkai untuk mengganti foto Afnan &amp; Salsya
+                    </p>
+                </div>
+
+                <!-- DRESS CODE / TEMA WARNA GUIDE -->
+                <div class="anim-item-4 w-full max-w-[345px] bg-[#f5efe4]/90 border border-[#e2d6c5] rounded-2xl p-3 shadow-sm">
+                    <p class="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink mb-1.5">
+                        Tema &amp; Palet Busana Tamu
+                    </p>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-6 h-6 rounded-full bg-[#eebec2] border border-white shadow-sm"></span>
+                            <span class="font-sans text-[9px] text-inkSoft">Blush Pink</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-6 h-6 rounded-full bg-[#9bb092] border border-white shadow-sm"></span>
+                            <span class="font-sans text-[9px] text-inkSoft">Sage Green</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-6 h-6 rounded-full bg-[#f5ebd9] border border-[#d6c7b2] shadow-sm"></span>
+                            <span class="font-sans text-[9px] text-inkSoft">Cream Ivory</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-6 h-6 rounded-full bg-[#dec096] border border-white shadow-sm"></span>
+                            <span class="font-sans text-[9px] text-inkSoft">Champagne</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="anim-item-5">
+                    <button onclick="goToPage(5)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#556b4f] to-[#6d8766] text-white text-xs font-sans font-medium tracking-wider uppercase transition flex items-center gap-2 shadow-md hover:scale-105">
+                        <span>Menuju Gazebo Kaca (RSVP &amp; Doa)</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- HALAMAN 5: RSVP & UCAPAN DOA RESTU TETAMU (POS 5: GAZEBO KACA)      -->
+        <!-- =================================================================== -->
+        <section id="page-5" class="invitation-page watercolor-card relative w-full min-h-[790px] sm:rounded-[28px] overflow-hidden flex-col items-center justify-between px-6 py-11 text-center">
+            
+            <!-- Subtle Botanical Frame -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 440 790" preserveAspectRatio="none">
+                <g class="sway-slow">
+                    <use href="#blush-poppy" x="30" y="42" transform="scale(0.9) rotate(20)" />
+                    <use href="#chamomile-daisy" x="410" y="55" transform="scale(0.85)" />
+                    <use href="#peach-rose" x="28" y="745" transform="scale(1.0)" />
+                    <use href="#chamomile-daisy" x="85" y="762" transform="scale(0.85)" />
+                    <use href="#blush-poppy" x="405" y="748" transform="scale(0.95) rotate(-15)" />
+                </g>
+            </svg>
+
+            <div class="relative z-20 flex flex-col items-center w-full my-auto space-y-3.5">
+                
+                <!-- 3D Garden Location Pill -->
+                <div class="anim-item-1 px-3 py-0.5 rounded-full bg-sage/15 border border-sage/30 text-sageDeep font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em]">
+                    <i class="fa-solid fa-spa mr-1"></i> Pos Taman 5 • Gazebo Rumah Kaca
+                </div>
+
+                <!-- Header -->
+                <div class="anim-item-1">
+                    <h2 class="font-calligraphy ink-calligraphy text-4xl sm:text-[42px] mt-0.5">
+                        RSVP &amp; Titipan Doa
+                    </h2>
+                    <p class="font-serif text-[14px] text-inkSoft">
+                        Kehadiran dan doa restu Anda sangat berarti bagi <strong>Afnan &amp; Salsya</strong>
+                    </p>
+                </div>
+
+                <!-- RSVP & WISHES FORM -->
+                <form id="rsvpForm" onsubmit="submitRsvpWish(event)" class="anim-item-2 w-full max-w-[345px] bg-white/80 border border-[#e2d6c5] rounded-2xl p-4 text-left space-y-2.5 shadow-sm">
+                    <div>
+                        <label class="block font-sans text-[10px] font-semibold uppercase tracking-wider text-inkSoft mb-1">Nama Tamu *</label>
+                        <input id="guestNameInput" type="text" required placeholder="Contoh: Rina & Keluarga" class="w-full px-3 py-2 rounded-xl bg-[#fbf9f4] border border-[#dcd0be] font-serif text-sm text-ink focus:outline-none focus:border-blushDeep" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-sans text-[10px] font-semibold uppercase tracking-wider text-inkSoft mb-1">Kehadiran</label>
+                            <select id="guestStatusInput" class="w-full px-2.5 py-2 rounded-xl bg-[#fbf9f4] border border-[#dcd0be] font-serif text-sm text-ink focus:outline-none focus:border-blushDeep">
+                                <option value="Hadir">Insya-Allah Hadir</option>
+                                <option value="Tidak Dapat Hadir">Maaf, Berhalangan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[10px] font-semibold uppercase tracking-wider text-inkSoft mb-1">Jumlah Tamu</label>
+                            <select id="guestPaxInput" class="w-full px-2.5 py-2 rounded-xl bg-[#fbf9f4] border border-[#dcd0be] font-serif text-sm text-ink focus:outline-none focus:border-blushDeep">
+                                <option value="1 Orang">1 Orang</option>
+                                <option value="2 Orang">2 Orang</option>
+                                <option value="3 Orang">3 Orang</option>
+                                <option value="4 Orang">4 Orang</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-sans text-[10px] font-semibold uppercase tracking-wider text-inkSoft mb-1">Ucapan &amp; Doa Manis *</label>
+                        <textarea id="guestWishInput" rows="2" required placeholder="Titipkan doa terbaik untuk pertunangan Afnan & Salsya..." class="w-full px-3 py-1.5 rounded-xl bg-[#fbf9f4] border border-[#dcd0be] font-serif text-sm text-ink focus:outline-none focus:border-blushDeep resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#d88c96] to-[#c5737e] text-white font-sans text-[11px] font-semibold uppercase tracking-[0.16em] shadow-md hover:opacity-95 active:scale-98 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                        <span>Kirim RSVP &amp; Ucapan</span>
+                    </button>
+                </form>
+
+                <!-- LIVE GUEST WISHES WALL -->
+                <div class="anim-item-3 w-full max-w-[345px] text-left">
+                    <div class="flex items-center justify-between mb-1.5 px-1">
+                        <span class="font-sans text-[10px] font-semibold uppercase tracking-wider text-inkSoft">
+                            Doa Sahabat (<span id="wishCountBadge">4</span>)
+                        </span>
+                        <button onclick="replayBushPartingEffect()" class="text-[11px] font-serif italic text-sageDeep hover:text-blushDeep flex items-center gap-1 transition">
+                            <i class="fa-solid fa-leaf text-butterflyGreen"></i> Sibak Semak &amp; Tabur Bunga
+                        </button>
+                    </div>
+
+                    <div id="wishesContainer" class="custom-scroll max-h-[185px] overflow-y-auto space-y-2 pr-1">
+                        <!-- Pre-populated warm wishes -->
+                    </div>
+                </div>
+
+                <!-- Closing Signature -->
+                <div class="anim-item-4 pt-1 flex flex-col items-center">
+                    <p class="font-calligraphy text-3xl text-ink">Afnan &amp; Salsya</p>
+                    <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-inkSoft">#AFNANforSALSYA</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR & FLOATING "TWINKLING LIGHTS" MUSIC PLAYER    -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-[460px] flex items-center justify-between gap-2">
+        
+        <!-- Previous / Next Garden Pos Pill -->
+        <div class="flex items-center bg-[#fbf9f4]/95 backdrop-blur-md border border-[#dfd2be] rounded-full p-1 shadow-xl">
+            <button onclick="prevPage()" class="w-8 h-8 rounded-full hover:bg-blush/30 flex items-center justify-center text-ink transition" title="Pos Taman Sebelumnya">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <div class="px-2.5 flex items-center gap-1.5 font-sans text-[10.5px] font-semibold text-ink cursor-pointer" onclick="nextPage()" title="Klik untuk berjalan ke pos berikutnya">
+                <i class="fa-solid fa-route text-[10px] text-sageDeep"></i>
+                <span id="bottomPageLabel">Gerbang Mawar</span>
+            </div>
+            <button onclick="nextPage()" class="w-8 h-8 rounded-full hover:bg-blush/30 flex items-center justify-center text-ink transition" title="Pos Taman Berikutnya">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- FLOATING MUSIC PLAYER ("♫ Twinkling Lights - Auni" from Reference) -->
+        <div class="flex items-center gap-2 bg-[#252321]/95 backdrop-blur-md text-[#fbf9f4] pl-2 pr-3 py-1.5 rounded-full shadow-xl border border-white/15">
+            <button onclick="toggleMusic()" id="musicToggleBtn" class="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#c97882] to-[#eebec2] flex items-center justify-center text-ink shadow-inner shrink-0" title="Mainkan / Hentikan Lagu">
+                <div id="vinylDisc" class="w-full h-full rounded-full border-2 border-[#252321]/40 flex items-center justify-center spin-slow spin-paused">
+                    <i id="musicPlayIcon" class="fa-solid fa-play text-[10px] text-[#252321] ml-0.5"></i>
+                </div>
+            </button>
+
+            <div class="flex flex-col text-left max-w-[138px] overflow-hidden cursor-pointer" onclick="toggleMusic()">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-sans font-semibold tracking-wide truncate text-blush">♫ Twinkling Lights - Auni</span>
+                </div>
+                <span id="musicStatusSub" class="text-[9px] font-sans text-white/70 truncate">Ketik untuk mainkan lagu</span>
+            </div>
+
+            <!-- Animated Equalizer Bars -->
+            <div id="equalizerBars" class="flex items-end gap-0.5 h-3.5 px-1 opacity-40">
+                <span class="w-0.5 bg-blush rounded-full" style="height:4px; animation: soundBar 0.8s ease-in-out infinite;"></span>
+                <span class="w-0.5 bg-blush rounded-full" style="height:8px; animation: soundBar 0.6s ease-in-out 0.2s infinite;"></span>
+                <span class="w-0.5 bg-blush rounded-full" style="height:5px; animation: soundBar 0.9s ease-in-out 0.4s infinite;"></span>
+            </div>
+
+            <!-- Upload Custom MP3 Button -->
+            <label class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer transition" title="Muat Naik Lagu MP3 Sendiri">
+                <i class="fa-solid fa-upload text-[9px] text-blush"></i>
+                <input type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)" />
+            </label>
+        </div>
+    </nav>
+
+    <!-- Hidden HTML5 Audio Element for Custom Uploaded MP3 -->
+    <audio id="customAudioPlayer" loop class="hidden"></audio>
+
+    <!-- =================================================================== -->
+    <!-- CUSTOMIZE MODAL (Edit Couple Names, Date, Venue, Hashtag anytime)   -->
+    <!-- =================================================================== -->
+    <div id="customizeModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-[#fbf9f4] border border-[#dfd2be] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-ink">
+            <div class="flex items-center justify-between border-b border-[#e5dac9] pb-3">
+                <div>
+                    <h3 class="font-serif font-bold text-xl">Ubah Suai Undangan 3D</h3>
+                    <p class="font-sans text-[11px] text-inkSoft">Sesuaikan nama pasangan, tarikh, lokasi &amp; muzik</p>
+                </div>
+                <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-[#efe7da] flex items-center justify-center text-ink hover:bg-blush/40">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-left max-h-[60vh] overflow-y-auto pr-1 custom-scroll">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Nama Panggilan 1</label>
+                        <input id="editCoverBride" type="text" value="Afnan" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Nama Panggilan 2</label>
+                        <input id="editCoverGroom" type="text" value="Salsya" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Nama Lengkap 1 (Hal 2)</label>
+                        <input id="editFullBride" type="text" value="Afnan Pratama" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Nama Lengkap 2 (Hal 2)</label>
+                        <input id="editFullGroom" type="text" value="Salsya Putri" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Tarikh Ringkas (Sampul)</label>
+                        <input id="editCoverDate" type="text" value="January 5th | 11 am" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Hashtag Acara</label>
+                        <input id="editHashtag" type="text" value="#AFNANforSALSYA" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Tarikh Penuh (Hal 3)</label>
+                        <input id="editFullDate" type="text" value="5th January 2025" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                    <div>
+                        <label class="font-sans text-[10px] font-semibold uppercase text-inkSoft">Lokasi / Venue</label>
+                        <input id="editVenue" type="text" value="The Roomah, Publika" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#dcd0be] font-serif text-sm" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#e5dac9]">
+                <button onclick="closeCustomizeModal()" class="px-4 py-2 rounded-full bg-[#efe7da] text-ink font-sans text-xs font-medium">Batal</button>
+                <button onclick="saveCustomizations()" class="px-5 py-2 rounded-full bg-blushDeep text-white font-sans text-xs font-semibold shadow-md">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST NOTIFICATION BOX (No alert() used)                            -->
+    <!-- =================================================================== -->
+    <div id="toastNotification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#252321] text-white font-sans text-xs shadow-xl border border-blush/30 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-seedling text-butterflyGreen"></i>
+        <span id="toastMessage">Berjaya!</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT: 3D GARDEN WORLD, BUSH PARTING & TWINKLING LIGHTS AUDIO  -->
+    <!-- =================================================================== -->
+    <script>
+        /* -----------------------------------------------------------------
+         * 1. STATE, 5 GARDEN STATIONS & 3D BUSH PARTING TRANSITIONS
+         * ----------------------------------------------------------------- */
+        let currentPage = 1;
+        const totalPages = 5;
+        let isGardenExploreMode = false;
+        let autoTourInterval = null;
+        let isTransitioningPage = false;
+
+        const gardenStations = [
+            {
+                title: "Gerbang Mawar",
+                badge: "Pos 1: Gerbang Mawar",
+                camPos: { x: 0, y: 2.3, z: 16 },
+                lookAt: { x: 0, y: 1.9, z: 0 }
+            },
+            {
+                title: "Taman Air Mancur",
+                badge: "Pos 2: Air Mancur",
+                camPos: { x: -11, y: 2.5, z: 4 },
+                lookAt: { x: -14, y: 1.8, z: -8 }
+            },
+            {
+                title: "Paviliun Melati",
+                badge: "Pos 3: Paviliun Melati",
+                camPos: { x: 2, y: 2.7, z: -10 },
+                lookAt: { x: 8, y: 2.0, z: -22 }
+            },
+            {
+                title: "Jembatan Bunga",
+                badge: "Pos 4: Jembatan Bunga",
+                camPos: { x: 14, y: 2.6, z: -22 },
+                lookAt: { x: 6, y: 1.9, z: -34 }
+            },
+            {
+                title: "Gazebo Kaca",
+                badge: "Pos 5: Gazebo Kaca",
+                camPos: { x: 0, y: 2.8, z: -36 },
+                lookAt: { x: 0, y: 2.2, z: -48 }
+            }
+        ];
+
+        function updateNavigationUI() {
+            const station = gardenStations[currentPage - 1];
+            document.getElementById('pageIndicatorText').textContent = station.badge;
+            document.getElementById('bottomPageLabel').textContent = station.title;
+
+            const dots = document.querySelectorAll('#topPageDots .page-dot');
+            dots.forEach((dot, idx) => {
+                if (idx + 1 === currentPage) {
+                    dot.className = 'page-dot w-5 h-2.5 rounded-full bg-blushDeep transition-all duration-300';
+                } else {
+                    dot.className = 'page-dot w-2 h-2 rounded-full bg-[#d5c7b4] hover:bg-blush transition-all duration-300';
+                }
+            });
+        }
+
+        // Initial Gate Opening: Part the 3D Foreground Bushes & Start Music
+        function partBushesAndEnterGarden() {
+            const bushOverlay = document.getElementById('bushGateOverlay');
+            const promptBox = document.getElementById('initialBushPrompt');
+
+            if (promptBox) {
+                promptBox.style.opacity = '0';
+                promptBox.style.transform = 'scale(0.88) translateY(20px)';
+                promptBox.style.pointerEvents = 'none';
+                setTimeout(() => promptBox.classList.add('hidden'), 650);
+            }
+
+            bushOverlay.classList.remove('bushes-closed', 'bushes-walking');
+            bushOverlay.classList.add('bushes-open');
+
+            if (!isMusicPlaying) {
+                startMusic();
+            }
+            playBushRustleSound();
+            triggerButterflyBurst();
+            showToast("Semak-semak terbuka • Selamat datang di Taman Pertunangan Afnan & Salsya 🌿");
+        }
+
+        // Replay the 3D Bush Parting Animation on demand
+        function replayBushPartingEffect() {
+            const bushOverlay = document.getElementById('bushGateOverlay');
+            playBushRustleSound();
+            bushOverlay.classList.remove('bushes-open');
+            bushOverlay.classList.add('bushes-closed');
+
+            setTimeout(() => {
+                bushOverlay.classList.remove('bushes-closed');
+                bushOverlay.classList.add('bushes-open');
+                triggerButterflyBurst();
+            }, 680);
+        }
+
+        // Navigate Between Pages with 3D Bush Rustle + 3D Garden Camera Flight
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages || isTransitioningPage) return;
+            if (pageNum === currentPage && !isGardenExploreMode) {
+                replayBushPartingEffect();
+                return;
+            }
+
+            isTransitioningPage = true;
+            const previousPage = currentPage;
+            currentPage = pageNum;
+            updateNavigationUI();
+
+            // 1. Trigger audio & leaf rustling SFX
+            playPageFlipChime();
+            playBushRustleSound();
+            triggerButterflyBurst();
+
+            // 2. Fly the 3D Three.js camera along the garden trail to the target station
+            flyCameraToStation(currentPage - 1);
+
+            // 3. Rustle foreground 3D bushes inward briefly, swap card in 3D space, then part bushes open
+            const bushOverlay = document.getElementById('bushGateOverlay');
+            const prevCard = document.getElementById(`page-${previousPage}`);
+
+            if (prevCard && !isGardenExploreMode) {
+                prevCard.classList.add('card-receding');
+            }
+
+            bushOverlay.classList.remove('bushes-open', 'bushes-closed');
+            bushOverlay.classList.add('bushes-walking');
+
+            setTimeout(() => {
+                for (let i = 1; i <= totalPages; i++) {
+                    const el = document.getElementById(`page-${i}`);
+                    el.classList.remove('card-receding');
+                    if (i === currentPage) {
+                        el.classList.add('active-page');
+                    } else {
+                        el.classList.remove('active-page');
+                    }
+                }
+
+                // Part the 3D bushes open at the new garden station
+                bushOverlay.classList.remove('bushes-walking');
+                bushOverlay.classList.add('bushes-open');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                const stationName = gardenStations[currentPage - 1].title;
+                showToast(`Tiba di ${stationName} (${currentPage}/${totalPages}) 🌸`);
+
+                setTimeout(() => {
+                    isTransitioningPage = false;
+                }, 420);
+            }, 520);
+        }
+
+        function nextPage() {
+            const next = currentPage < totalPages ? currentPage + 1 : 1;
+            goToPage(next);
+        }
+
+        function prevPage() {
+            const prev = currentPage > 1 ? currentPage - 1 : totalPages;
+            goToPage(prev);
+        }
+
+        function openInvitation() {
+            if (!isMusicPlaying) {
+                startMusic();
+            }
+            goToPage(2);
+        }
+
+        // Toggle Free 3D Garden Exploration Mode (Hide/Show Card to look around the 3D garden)
+        function toggleGarden3DExploreMode() {
+            isGardenExploreMode = !isGardenExploreMode;
+            const stage = document.getElementById('invitationStage');
+            const hud = document.getElementById('gardenExploreHUD');
+            const label = document.getElementById('explore3DLabel');
+
+            if (isGardenExploreMode) {
+                stage.style.opacity = '0';
+                stage.style.pointerEvents = 'none';
+                stage.style.transform = 'scale(0.85) translateY(40px)';
+                stage.style.transition = 'all 0.6s ease';
+                hud.classList.remove('hidden');
+                hud.classList.add('flex');
+                label.textContent = 'Kartu';
+                showToast("Mode Keliling Taman 3D: Geser layar untuk melihat taman 360°");
+            } else {
+                stopAutoGardenTour();
+                stage.style.opacity = '1';
+                stage.style.pointerEvents = 'auto';
+                stage.style.transform = 'scale(1) translateY(0)';
+                hud.classList.add('hidden');
+                hud.classList.remove('flex');
+                label.textContent = 'Taman 3D';
+            }
+        }
+
+        function startAutoGardenTour() {
+            if (autoTourInterval) {
+                stopAutoGardenTour();
+                return;
+            }
+            document.getElementById('autoTourBtn').innerHTML = '<i class="fa-solid fa-stop mr-1"></i> Hentikan Tur';
+            showToast("Memulai Tur Keliling Taman 3D Afnan & Salsya...");
+            nextPage();
+            autoTourInterval = setInterval(() => {
+                nextPage();
+            }, 3600);
+        }
+
+        function stopAutoGardenTour() {
+            if (autoTourInterval) {
+                clearInterval(autoTourInterval);
+                autoTourInterval = null;
+                const btn = document.getElementById('autoTourBtn');
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-route mr-1"></i> Tur Keliling Otomatis';
+            }
+        }
+
+        // Touch Swipe Support for Mobile Card Flipping & Bush Parting
+        let touchStartX = 0;
+        let touchEndX = 0;
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            if (isGardenExploreMode) return;
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 75) {
+                const promptBox = document.getElementById('initialBushPrompt');
+                if (promptBox && !promptBox.classList.contains('hidden')) {
+                    partBushesAndEnterGarden();
+                    return;
+                }
+                if (diff > 0 && currentPage < totalPages) {
+                    nextPage();
+                } else if (diff < 0 && currentPage > 1) {
+                    prevPage();
+                }
+            }
+        }, { passive: true });
+
+
+        /* -----------------------------------------------------------------
+         * 2. THREE.JS 3D BOTANICAL GARDEN WORLD (5 STATIONS, ARCHES, TREES)
+         * ----------------------------------------------------------------- */
+        let scene, camera, renderer;
+        let gardenObjects = [];
+        let butterflies3D = [];
+        let cameraCurrentPos = { x: 0, y: 8, z: 26 };
+        let cameraTargetPos = { x: 0, y: 2.3, z: 16 };
+        let lookAtCurrent = { x: 0, y: 1.9, z: 0 };
+        let lookAtTarget = { x: 0, y: 1.9, z: 0 };
+        let userYawOffset = 0;
+        let userPitchOffset = 0;
+        let isDragging3D = false;
+        let prevMousePos = { x: 0, y: 0 };
+
+        function initThreeJSGarden() {
+            const canvas3D = document.getElementById('garden3DCanvas');
+            if (!window.THREE || !canvas3D) return;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xdfece0);
+            scene.fog = new THREE.FogExp2(0xdfece0, 0.024);
+
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 160);
+            camera.position.set(cameraCurrentPos.x, cameraCurrentPos.y, cameraCurrentPos.z);
+
+            renderer = new THREE.WebGLRenderer({ canvas: canvas3D, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Warm Golden-Hour Garden Lighting
+            const ambientLight = new THREE.AmbientLight(0xfff6ec, 0.85);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.DirectionalLight(0xffe8c8, 0.9);
+            sunLight.position.set(18, 35, 22);
+            scene.add(sunLight);
+
+            // Lush Rolling Garden Meadow Ground
+            const groundGeo = new THREE.PlaneGeometry(180, 180, 32, 32);
+            const posAttr = groundGeo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+                const vx = posAttr.getX(i);
+                const vy = posAttr.getY(i);
+                // Gentle hills on the sides of the path
+                const hill = Math.sin(vx * 0.08) * Math.cos(vy * 0.08) * 0.65;
+                posAttr.setZ(i, hill);
+            }
+            groundGeo.computeVertexNormals();
+            const groundMat = new THREE.MeshLambertMaterial({ color: 0x5c7855 });
+            const ground = new THREE.Mesh(groundGeo, groundMat);
+            ground.rotation.x = -Math.PI / 2;
+            scene.add(ground);
+
+            // Winding Garden Stepping-Stone Pathway connecting all 5 stations
+            const pathPoints = [
+                new THREE.Vector3(0, 0.08, 20),
+                new THREE.Vector3(0, 0.08, 10),
+                new THREE.Vector3(-12, 0.08, 0),
+                new THREE.Vector3(4, 0.08, -14),
+                new THREE.Vector3(12, 0.08, -26),
+                new THREE.Vector3(0, 0.08, -42)
+            ];
+            const pathCurve = new THREE.CatmullRomCurve3(pathPoints);
+            const stoneGeo = new THREE.CylinderGeometry(0.95, 1.05, 0.12, 12);
+            const stoneMat = new THREE.MeshLambertMaterial({ color: 0xe8dfd1 });
+
+            for (let t = 0; t <= 1; t += 0.018) {
+                const pt = pathCurve.getPoint(t);
+                const stone = new THREE.Mesh(stoneGeo, stoneMat);
+                stone.position.set(pt.x + (Math.random() - 0.5) * 0.3, 0.08, pt.z);
+                stone.rotation.y = Math.random() * Math.PI;
+                stone.scale.set(1 + Math.random() * 0.3, 1, 0.8 + Math.random() * 0.3);
+                scene.add(stone);
+            }
+
+            // Build Floral Arches / Gazebos at Each of the 5 Stations
+            gardenStations.forEach((st, index) => {
+                createFloralStationArch(st.lookAt.x, st.lookAt.z + 4, index);
+            });
+
+            // Populate Lush 3D Botanical Trees, Flowering Bushes & Topiary Shrubs Around the Garden
+            for (let i = 0; i < 65; i++) {
+                const tx = (Math.random() - 0.5) * 68;
+                const tz = 22 - Math.random() * 82;
+                // Keep center of stations relatively clear
+                if (Math.abs(tx) < 3.2 && tz > 8) continue;
+                createBotanicalTreeOrBush(tx, tz);
+            }
+
+            // Create 35 3D Fluttering Butterflies & Glowing Garden Petals in 3D Space
+            const wingGeo = new THREE.PlaneGeometry(0.38, 0.32);
+            for (let i = 0; i < 35; i++) {
+                const isGreen = i % 3 === 0;
+                const bMat = new THREE.MeshBasicMaterial({
+                    color: isGreen ? 0x92bd24 : (i % 2 === 0 ? 0xf2bac0 : 0xfff0d4),
+                    side: THREE.DoubleSide
+                });
+                const bMesh = new THREE.Mesh(wingGeo, bMat);
+                bMesh.position.set(
+                    (Math.random() - 0.5) * 36,
+                    1.2 + Math.random() * 5.5,
+                    20 - Math.random() * 72
+                );
+                scene.add(bMesh);
+                butterflies3D.push({
+                    mesh: bMesh,
+                    baseY: bMesh.position.y,
+                    speed: 0.015 + Math.random() * 0.02,
+                    phase: Math.random() * Math.PI * 2,
+                    radius: 0.5 + Math.random() * 1.5
+                });
+            }
+
+            // Mouse & Touch Look-Around Controls
+            window.addEventListener('mousedown', e => {
+                isDragging3D = true;
+                prevMousePos = { x: e.clientX, y: e.clientY };
+            });
+            window.addEventListener('mouseup', () => { isDragging3D = false; });
+            window.addEventListener('mousemove', e => {
+                // Subtle 3D bush parallax even when not dragging
+                const normX = (e.clientX / window.innerWidth - 0.5) * 2;
+                const normY = (e.clientY / window.innerHeight - 0.5) * 2;
+                if (!isDragging3D) {
+                    userYawOffset = normX * 0.8;
+                    userPitchOffset = -normY * 0.35;
+                } else {
+                    const dx = e.clientX - prevMousePos.x;
+                    const dy = e.clientY - prevMousePos.y;
+                    userYawOffset -= dx * 0.015;
+                    userPitchOffset = Math.max(-1.5, Math.min(1.5, userPitchOffset - dy * 0.01));
+                    prevMousePos = { x: e.clientX, y: e.clientY };
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (!camera || !renderer) return;
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            animateThreeJSGarden();
+        }
+
+        function createFloralStationArch(x, z, stationIdx) {
+            const group = new THREE.Group();
+            group.position.set(x, 0, z);
+
+            const pillarMat = new THREE.MeshLambertMaterial({ color: 0xf7f2e8 });
+            const foliageMat = new THREE.MeshLambertMaterial({ color: 0x4b6644 });
+            const flowerColors = [0xf2bac0, 0xf7cfb6, 0xffffff, 0xe3d5f7];
+
+            // Left & Right Classical Garden Pillars
+            const pillarGeo = new THREE.CylinderGeometry(0.18, 0.22, 4.2, 10);
+            const leftPillar = new THREE.Mesh(pillarGeo, pillarMat);
+            leftPillar.position.set(-2.3, 2.1, 0);
+            const rightPillar = new THREE.Mesh(pillarGeo, pillarMat);
+            rightPillar.position.set(2.3, 2.1, 0);
+            group.add(leftPillar, rightPillar);
+
+            // Top Floral Arch Torus
+            const archGeo = new THREE.TorusGeometry(2.3, 0.28, 10, 24, Math.PI);
+            const archMesh = new THREE.Mesh(archGeo, foliageMat);
+            archMesh.position.set(0, 4.1, 0);
+            group.add(archMesh);
+
+            // Blossom Clusters along the Arch
+            const blossomGeo = new THREE.DodecahedronGeometry(0.32, 0);
+            for (let a = 0; a <= Math.PI; a += 0.22) {
+                const bx = Math.cos(a) * 2.3;
+                const by = 4.1 + Math.sin(a) * 2.3;
+                const bMat = new THREE.MeshLambertMaterial({
+                    color: flowerColors[Math.floor(Math.random() * flowerColors.length)]
+                });
+                const blossom = new THREE.Mesh(blossomGeo, bMat);
+                blossom.position.set(bx, by, (Math.random() - 0.5) * 0.35);
+                group.add(blossom);
+            }
+
+            // Station 2 Special Fountain or Station 5 Glasshouse Dome accent
+            if (stationIdx === 1) {
+                const basinGeo = new THREE.CylinderGeometry(1.6, 1.8, 0.5, 16);
+                const basin = new THREE.Mesh(basinGeo, pillarMat);
+                basin.position.set(0, 0.25, -2.5);
+                group.add(basin);
+            }
+
+            scene.add(group);
+        }
+
+        function createBotanicalTreeOrBush(x, z) {
+            const group = new THREE.Group();
+            group.position.set(x, 0, z);
+
+            const isTree = Math.random() > 0.45;
+            const leafColors = [0x46613f, 0x5c7853, 0x6f8c65, 0x3b5435];
+            const leafMat = new THREE.MeshLambertMaterial({
+                color: leafColors[Math.floor(Math.random() * leafColors.length)]
+            });
+
+            if (isTree) {
+                const trunkGeo = new THREE.CylinderGeometry(0.18, 0.28, 2.6, 7);
+                const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c4938 });
+                const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+                trunk.position.y = 1.3;
+                group.add(trunk);
+
+                // Multi-sphere watercolor-style canopy
+                for (let j = 0; j < 4; j++) {
+                    const canopyGeo = new THREE.DodecahedronGeometry(1.2 + Math.random() * 0.6, 1);
+                    const canopy = new THREE.Mesh(canopyGeo, leafMat);
+                    canopy.position.set(
+                        (Math.random() - 0.5) * 1.1,
+                        2.8 + j * 0.55,
+                        (Math.random() - 0.5) * 1.1
+                    );
+                    group.add(canopy);
+                }
+            } else {
+                // Lush Flowering Garden Bush
+                const bushGeo = new THREE.DodecahedronGeometry(0.95 + Math.random() * 0.65, 1);
+                const bush = new THREE.Mesh(bushGeo, leafMat);
+                bush.position.y = 0.7;
+                group.add(bush);
+
+                // Add pink/peach/white blossoms on the bush
+                const flowerGeo = new THREE.SphereGeometry(0.18, 6, 6);
+                const flowerMat = new THREE.MeshLambertMaterial({
+                    color: Math.random() > 0.5 ? 0xf2bac0 : 0xfff3d6
+                });
+                for (let f = 0; f < 5; f++) {
+                    const fl = new THREE.Mesh(flowerGeo, flowerMat);
+                    fl.position.set(
+                        (Math.random() - 0.5) * 1.2,
+                        0.6 + Math.random() * 0.9,
+                        (Math.random() - 0.5) * 1.2
+                    );
+                    group.add(fl);
+                }
+            }
+
+            scene.add(group);
+            gardenObjects.push(group);
+        }
+
+        function flyCameraToStation(stationIndex) {
+            const st = gardenStations[stationIndex];
+            if (!st) return;
+            cameraTargetPos = { ...st.camPos };
+            lookAtTarget = { ...st.lookAt };
+            userYawOffset = 0;
+            userPitchOffset = 0;
+        }
+
+        function animateThreeJSGarden() {
+            requestAnimationFrame(animateThreeJSGarden);
+            if (!renderer || !scene || !camera) return;
+
+            // Smooth exponential camera flight interpolation along the garden path
+            cameraCurrentPos.x += (cameraTargetPos.x - cameraCurrentPos.x) * 0.045;
+            cameraCurrentPos.y += (cameraTargetPos.y - cameraCurrentPos.y) * 0.045;
+            cameraCurrentPos.z += (cameraTargetPos.z - cameraCurrentPos.z) * 0.045;
+
+            lookAtCurrent.x += (lookAtTarget.x + userYawOffset * 4 - lookAtCurrent.x) * 0.06;
+            lookAtCurrent.y += (lookAtTarget.y + userPitchOffset * 2 - lookAtCurrent.y) * 0.06;
+            lookAtCurrent.z += (lookAtTarget.z - lookAtCurrent.z) * 0.06;
+
+            camera.position.set(cameraCurrentPos.x, cameraCurrentPos.y, cameraCurrentPos.z);
+            camera.lookAt(lookAtCurrent.x, lookAtCurrent.y, lookAtCurrent.z);
+
+            // Animate 3D Butterflies & Floating Petals
+            const time = performance.now() * 0.002;
+            butterflies3D.forEach(b => {
+                b.mesh.position.y = b.baseY + Math.sin(time * 2 + b.phase) * 0.45;
+                b.mesh.position.x += Math.cos(time + b.phase) * 0.012;
+                b.mesh.rotation.y = time * 3 + b.phase;
+                b.mesh.rotation.x = Math.sin(time * 6 + b.phase) * 0.6;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+
+        /* -----------------------------------------------------------------
+         * 3. "TWINKLING LIGHTS - AUNI" + 3D BUSH RUSTLE & BIRDSONG SFX
+         * ----------------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicSchedulerTimer = null;
+        let usingCustomMp3 = false;
+        let currentNoteStep = 0;
+
+        // Dreamy Romantic Progression in F Major / Dm7 (Inspired by "Twinkling Lights")
+        // Frequencies in Hz
+        const N = {
+            F3: 174.61, C4: 261.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+            D3: 146.83, A3: 220.00, D4: 293.66, E4: 329.63,
+            Bb2: 116.54, F3: 174.61, Bb3: 233.08,
+            C3: 130.81, G3: 196.00
+        };
+
+        // 32-step Twinkling Music Box & Piano Sequence
+        const melodySequence = [
+            // Bar 1: Fmaj7 (Dreamy twinkling motif)
+            { bass: N.F3, piano: N.C4, bell: N.A5 },
+            { piano: N.F4, bell: N.G5 },
+            { piano: N.A4, bell: N.F5 },
+            { piano: N.C5, bell: N.C5 },
+            { piano: N.A4, bell: N.D5 },
+            { piano: N.F4, bell: N.C5 },
+            { piano: N.G4, bell: N.A4 },
+            { piano: N.C4, bell: N.C5 },
+
+            // Bar 2: Dm7 (Warm nostalgic answer)
+            { bass: N.D3, piano: N.A3, bell: N.F5 },
+            { piano: N.D4, bell: N.E5 },
+            { piano: N.F4, bell: N.D5 },
+            { piano: N.A4, bell: N.A4 },
+            { piano: N.F4, bell: N.C5 },
+            { piano: N.D4, bell: N.D5 },
+            { piano: N.E4, bell: N.F5 },
+            { piano: N.A3, bell: N.E5 },
+
+            // Bar 3: Bbmaj7 (Rising romantic hope)
+            { bass: N.Bb2, piano: N.F3, bell: N.D5 },
+            { piano: N.Bb3, bell: N.C5 },
+            { piano: N.D4, bell: N.Bb4 },
+            { piano: N.F4, bell: N.D5 },
+            { piano: N.D4, bell: N.F5 },
+            { piano: N.Bb3, bell: N.G5 },
+            { piano: N.C4, bell: N.F5 },
+            { piano: N.F3, bell: N.D5 },
+
+            // Bar 4: C7sus4 -> C (Gentle twinkling resolution)
+            { bass: N.C3, piano: N.G3, bell: N.C5 },
+            { piano: N.C4, bell: N.D5 },
+            { piano: N.F4, bell: N.E5 },
+            { piano: N.G4, bell: N.F5 },
+            { piano: N.E4, bell: N.G5 },
+            { piano: N.C4, bell: N.E5 },
+            { piano: N.G4, bell: N.C5 },
+            { piano: N.E4, bell: N.G5 }
+        ];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTwinklingNote(freq, type = 'bell', duration = 1.4, volume = 0.08) {
+            if (!audioCtx || !freq) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const subOsc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            if (type === 'bell') {
+                // Celesta / Music Box timbre with harmonic overtone
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                subOsc.type = 'triangle';
+                subOsc.frequency.setValueAtTime(freq * 2, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            } else if (type === 'piano') {
+                // Soft felt acoustic piano arpeggio
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                subOsc.type = 'sine';
+                subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume * 0.75, now + 0.035);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.15);
+            } else if (type === 'bass') {
+                // Warm cello/pad foundation
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                subOsc.type = 'triangle';
+                subOsc.frequency.setValueAtTime(freq * 2, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume * 0.9, now + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+            }
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.value = type === 'bell' ? 0.18 : 0.25;
+
+            osc.connect(gain);
+            subOsc.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            subOsc.start(now);
+            osc.stop(now + duration + 0.1);
+            subOsc.stop(now + duration + 0.1);
+        }
+
+        // Synthesize realistic 3D Leaf & Bush Rustling Sound + Gentle Garden Bird Chirp when bushes part!
+        function playBushRustleSound() {
+            initAudioContext();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            // Filtered pink/white noise burst for soft foliage swoosh
+            const bufferSize = audioCtx.sampleRate * 0.85;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(650, now);
+            filter.frequency.exponentialRampToValueAtTime(1600, now + 0.4);
+            filter.frequency.exponentialRampToValueAtTime(500, now + 0.85);
+            filter.Q.value = 1.8;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.075, now + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.82);
+
+            whiteNoise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            whiteNoise.start(now);
+            whiteNoise.stop(now + 0.85);
+
+            // Delicate Garden Birdsong Chirp
+            const birdOsc = audioCtx.createOscillator();
+            const birdGain = audioCtx.createGain();
+            birdOsc.type = 'sine';
+            birdOsc.frequency.setValueAtTime(2200, now + 0.25);
+            birdOsc.frequency.exponentialRampToValueAtTime(3100, now + 0.36);
+            birdOsc.frequency.exponentialRampToValueAtTime(2600, now + 0.46);
+
+            birdGain.gain.setValueAtTime(0.0001, now + 0.25);
+            birdGain.gain.linearRampToValueAtTime(0.025, now + 0.3);
+            birdGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+
+            birdOsc.connect(birdGain);
+            birdGain.connect(audioCtx.destination);
+            birdOsc.start(now + 0.25);
+            birdOsc.stop(now + 0.5);
+        }
+
+        function playPageFlipChime() {
+            if (!audioCtx || !isMusicPlaying || usingCustomMp3) return;
+            playTwinklingNote(1046.50, 'bell', 0.8, 0.035); // Soft C6 sparkle
+        }
+
+        function startMusic() {
+            const customAudio = document.getElementById('customAudioPlayer');
+            if (usingCustomMp3 && customAudio.src) {
+                customAudio.play().catch(() => {});
+                isMusicPlaying = true;
+                updateMusicWidgetUI();
+                return;
+            }
+
+            initAudioContext();
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicWidgetUI();
+
+            // Play step every 340ms (~88 BPM eighth notes)
+            musicSchedulerTimer = setInterval(() => {
+                if (!isMusicPlaying) return;
+                const step = melodySequence[currentNoteStep % melodySequence.length];
+                if (step.bass) playTwinklingNote(step.bass, 'bass', 2.6, 0.09);
+                if (step.piano) playTwinklingNote(step.piano, 'piano', 1.3, 0.06);
+                if (step.bell) playTwinklingNote(step.bell, 'bell', 1.6, 0.075);
+                currentNoteStep++;
+            }, 340);
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            if (musicSchedulerTimer) {
+                clearInterval(musicSchedulerTimer);
+                musicSchedulerTimer = null;
+            }
+            const customAudio = document.getElementById('customAudioPlayer');
+            if (customAudio) customAudio.pause();
+            updateMusicWidgetUI();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicWidgetUI() {
+            const vinyl = document.getElementById('vinylDisc');
+            const icon = document.getElementById('musicPlayIcon');
+            const sub = document.getElementById('musicStatusSub');
+            const eq = document.getElementById('equalizerBars');
+
+            if (isMusicPlaying) {
+                vinyl.classList.remove('spin-paused');
+                icon.className = 'fa-solid fa-pause text-[10px] text-[#252321]';
+                sub.textContent = 'Sedang dimainkan • Romantis';
+                eq.classList.remove('opacity-40');
+                eq.classList.add('opacity-100');
+            } else {
+                vinyl.classList.add('spin-paused');
+                icon.className = 'fa-solid fa-play text-[10px] text-[#252321] ml-0.5';
+                sub.textContent = 'Ketik untuk mainkan lagu';
+                eq.classList.add('opacity-40');
+                eq.classList.remove('opacity-100');
+            }
+        }
+
+        function handleCustomAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            stopMusic();
+            usingCustomMp3 = true;
+            const url = URL.createObjectURL(file);
+            const customAudio = document.getElementById('customAudioPlayer');
+            customAudio.src = url;
+            startMusic();
+            showToast(`Lagu "${file.name.slice(0, 20)}..." sedang dimainkan 🎶`);
+        }
+
+
+        /* -----------------------------------------------------------------
+         * 3. HTML5 CANVAS: FLUTTERING GREEN BUTTERFLIES & WATERCOLOR PETALS
+         * ----------------------------------------------------------------- */
+        const canvas = document.getElementById('botanicalCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class BotanicalParticle {
+            constructor(isBurst = false) {
+                this.reset(isBurst);
+            }
+            reset(isBurst = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = isBurst ? canvas.height * 0.5 + (Math.random() - 0.5) * 200 : -25 - Math.random() * canvas.height;
+                this.size = 6 + Math.random() * 7;
+                this.speedY = 0.45 + Math.random() * 0.75;
+                this.speedX = (Math.random() - 0.5) * 0.7;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spinSpeed = (Math.random() - 0.5) * 0.02;
+                this.wingPhase = Math.random() * Math.PI * 2;
+                // 25% chance to be a fluttering green butterfly (like Reference Image), 75% blush/ivory petal
+                this.type = Math.random() < 0.25 ? 'greenButterfly' : 'petal';
+                this.color = Math.random() < 0.65 ? 'rgba(240, 188, 195, 0.72)' : 'rgba(252, 236, 220, 0.75)';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.015) * 0.45;
+                this.angle += this.spinSpeed;
+                this.wingPhase += 0.14;
+
+                if (this.y > canvas.height + 30) {
+                    this.reset(false);
+                    this.y = -20;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                if (this.type === 'greenButterfly') {
+                    const flap = Math.abs(Math.sin(this.wingPhase)) * 0.7 + 0.3;
+                    ctx.scale(flap, 1);
+                    ctx.fillStyle = 'rgba(138, 178, 36, 0.78)';
+                    // Left wing
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size, -this.size, -this.size * 1.4, this.size * 0.4, 0, this.size * 0.5);
+                    ctx.fill();
+                    // Right wing
+                    ctx.fillStyle = 'rgba(162, 204, 48, 0.78)';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(this.size, -this.size, this.size * 1.4, this.size * 0.4, 0, this.size * 0.5);
+                    ctx.fill();
+                } else {
+                    // Delicate watercolor rose petal
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size * 0.6);
+                    ctx.bezierCurveTo(this.size * 0.8, -this.size * 0.6, this.size * 0.8, this.size * 0.6, 0, this.size * 0.8);
+                    ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.6, -this.size * 0.8, -this.size * 0.6, 0, -this.size * 0.6);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 22; i++) {
+                particles.push(new BotanicalParticle(false));
+            }
+        }
+
+        function triggerButterflyBurst() {
+            for (let i = 0; i < 14; i++) {
+                particles.push(new BotanicalParticle(true));
+            }
+            if (particles.length > 48) {
+                particles.splice(0, 14);
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateCanvas);
+        }
+
+
+        /* -----------------------------------------------------------------
+         * 4. COUNTDOWN TIMER (Supports January 5th & Upcoming Simulation)
+         * ----------------------------------------------------------------- */
+        // Default to upcoming January 5th so the countdown is actively ticking live
+        let countdownTargetDate = new Date('2027-01-05T11:00:00');
+        let isArchiveDateMode = false;
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = countdownTargetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        function toggleCountdownTarget() {
+            isArchiveDateMode = !isArchiveDateMode;
+            const btn = document.getElementById('countdownModeToggle');
+            if (isArchiveDateMode) {
+                // Set 14 days from now for a dramatic close countdown preview
+                countdownTargetDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+                btn.textContent = 'Kembali ke 5 Januari';
+                showToast("Countdown diset ke simulasi 14 Hari lagi");
+            } else {
+                countdownTargetDate = new Date('2027-01-05T11:00:00');
+                btn.textContent = 'Simulasi 14 Hari Lagi';
+                showToast("Countdown diset ke 5 Januari (11:00 AM)");
+            }
+            updateCountdown();
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+
+        /* -----------------------------------------------------------------
+         * 5. RSVP, LIVE WISHES WALL & PHOTO UPLOAD (AFNAN & SALSYA)
+         * ----------------------------------------------------------------- */
+        const initialWishes = [
+            {
+                name: "Keluarga Besar Bpk. H. Ahmad",
+                status: "Hadir",
+                pax: "4 Orang",
+                wish: "Alhamdulillah, selamat bertunangan Afnan & Salsya! Semoga lancar dan diberkahi setiap langkahnya menuju hari pernikahan. #AFNANforSALSYA 💖",
+                time: "Baru saja"
+            },
+            {
+                name: "Nadia & Sahabat Kampus",
+                status: "Hadir",
+                pax: "3 Orang",
+                wish: "MasyaAllah keren banget undangan taman 3D-nya! Selamat Afnan & Salsya sayang, semoga langgeng sampai pelaminan!",
+                time: "10 menit lalu"
+            },
+            {
+                name: "Rizky & Dinda",
+                status: "Hadir",
+                pax: "2 Orang",
+                wish: "Happy Engagement bro Afnan & kak Salsya! Insya-Allah kami hadir di The Roomah nanti. Semoga penuh keberkahan.",
+                time: "45 menit lalu"
+            },
+            {
+                name: "Tante Dewi & Keluarga",
+                status: "Hadir",
+                pax: "2 Orang",
+                wish: "Barakallahu lakuma untuk Afnan Pratama & Salsya Putri. Semoga selalu dilimpahi rasa kasih sayang dan sakinah.",
+                time: "2 jam lalu"
+            }
+        ];
+
+        function renderWishes() {
+            const container = document.getElementById('wishesContainer');
+            const badge = document.getElementById('wishCountBadge');
+            badge.textContent = initialWishes.length;
+
+            container.innerHTML = initialWishes.map((item) => `
+                <div class="bg-white/85 border border-[#e6dccb] rounded-xl p-2.5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif font-bold text-[14px] text-ink">${item.name}</span>
+                        <span class="text-[9.5px] font-sans px-2 py-0.5 rounded-full ${item.status === 'Hadir' ? 'bg-sage/20 text-sageDeep' : 'bg-blush/30 text-blushDeep'} font-medium">
+                            ${item.status} (${item.pax})
+                        </span>
+                    </div>
+                    <p class="font-serif text-[13px] text-inkSoft leading-snug mt-1">${item.wish}</p>
+                    <span class="block font-sans text-[9px] text-inkSoft/60 mt-1">${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function submitRsvpWish(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestNameInput').value.trim();
+            const status = document.getElementById('guestStatusInput').value;
+            const pax = document.getElementById('guestPaxInput').value;
+            const wish = document.getElementById('guestWishInput').value.trim();
+
+            if (!name || !wish) return;
+
+            initialWishes.unshift({
+                name,
+                status,
+                pax,
+                wish,
+                time: "Baru sahaja"
+            });
+
+            renderWishes();
+            triggerButterflyBurst();
+            document.getElementById('rsvpForm').reset();
+            showToast(`Terima kasih ${name}! RSVP & doa anda telah direkodkan 💌`);
+        }
+
+        function updateGalleryPhoto(event, imgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(imgId).src = e.target.result;
+                showToast("Foto galeri Afnan & Salsya berhasil diperbarui ✨");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveToCalendar() {
+            const title = encodeURIComponent("The Engagement of Afnan & Salsya (#AFNANforSALSYA)");
+            const details = encodeURIComponent("We request the honour of your presence at our Engagement. Hashtag: #AFNANforSALSYA");
+            const location = encodeURIComponent("The Roomah, Publika, Kuala Lumpur");
+            const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}&dates=20250105T030000Z/20250105T070000Z`;
+            window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+        }
+
+
+        /* -----------------------------------------------------------------
+         * 6. CUSTOMIZE MODAL & TOAST SYSTEM
+         * ----------------------------------------------------------------- */
+        function openCustomizeModal() {
+            document.getElementById('customizeModal').classList.remove('hidden');
+            document.getElementById('customizeModal').classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById('customizeModal').classList.add('hidden');
+            document.getElementById('customizeModal').classList.remove('flex');
+        }
+
+        function saveCustomizations() {
+            const coverBride = document.getElementById('editCoverBride').value.trim();
+            const coverGroom = document.getElementById('editCoverGroom').value.trim();
+            const fullBride = document.getElementById('editFullBride').value.trim();
+            const fullGroomEl = document.getElementById('editFullGroom');
+            const fullGroom = fullGroomEl ? fullGroomEl.value.trim() : coverGroom;
+            const coverDate = document.getElementById('editCoverDate').value.trim();
+            const hashtag = document.getElementById('editHashtag').value.trim();
+            const fullDate = document.getElementById('editFullDate').value.trim();
+            const venue = document.getElementById('editVenue').value.trim();
+
+            if (coverBride) document.getElementById('displayCoverBride').textContent = coverBride;
+            if (coverGroom) document.getElementById('displayCoverGroom').textContent = coverGroom;
+            if (fullBride) document.getElementById('displayFullBride').textContent = fullBride;
+            if (fullGroom) document.getElementById('displayFullGroom').textContent = fullGroom;
+            if (coverDate) document.getElementById('displayCoverDate').textContent = coverDate;
+            if (hashtag) document.getElementById('displayHashtag').textContent = hashtag;
+            if (fullDate) document.getElementById('displayFullDate').textContent = fullDate;
+            if (venue) {
+                document.getElementById('displayCoverVenue').textContent = venue;
+                document.getElementById('displayVenueTitle').textContent = venue;
+            }
+
+            closeCustomizeModal();
+            showToast("Informasi undangan Afnan & Salsya berhasil diperbarui!");
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3400);
+        }
+
+        // Start 3D Garden, Canvas & Render Wishes on Window Load
+        window.onload = function() {
+            initThreeJSGarden();
+            initParticles();
+            animateCanvas();
+            renderWishes();
+            updateNavigationUI();
+        };
+    </script>
+</body>
+</html>
