@@ -1591,48 +1591,71 @@
                 </details>
 
                 <!-- BAGIAN 3B: PENGATURAN MUSIK / NASYID LATAR -->
-                <details class="rounded-2xl bg-white border border-borderGold/80 p-3 space-y-2.5 group">
+                <details id="musicSettingsDetails" class="rounded-2xl bg-white border border-borderGold/80 p-3 space-y-2.5 group">
                     <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-sonokeling select-none">
                         <span class="flex items-center gap-1.5">
                             <i class="fa-solid fa-music text-sigerGold text-xs"></i>
-                            <span>Ubah Musik / Nasyid Latar</span>
+                            <span>Ubah Musik / Lagu Latar</span>
                         </span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-sonokelingSoft group-open:rotate-180 transition-transform"></i>
                     </summary>
 
-                    <div class="space-y-2 pt-2 border-t border-borderGold/40 text-left">
+                    <div class="space-y-2.5 pt-2 border-t border-borderGold/40 text-left">
+                        <div>
+                            <label for="musicPresetSelect" class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase mb-1">
+                                Pilih Lagu Default / Terunggah
+                            </label>
+                            <select id="musicPresetSelect" onchange="onMusicPresetChange()"
+                                    class="w-full px-3 py-2 rounded-xl border border-borderGold/80 bg-melati/40 font-sans text-xs font-semibold text-sonokeling focus:border-sigerGold outline-none">
+                                <option value="nasyid">1. Ya Bahjah Al Akwan — Nasyid Vokal Saja</option>
+                                <option value="aku-memilihmu">2. Aku Memilihmu — Fabio Asher</option>
+                                <option value="__upload__">3. Upload File MP3 Baru dari Perangkat...</option>
+                            </select>
+                        </div>
+
                         <div class="flex items-center gap-2">
-                            <label class="flex-1 py-2 px-3 rounded-xl bg-melati hover:bg-melatiWarm border border-borderGold text-sonokeling font-sans text-[10.5px] font-semibold cursor-pointer transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-file-audio text-sigerGold"></i>
-                                <span>Pilih File MP3 / Audio</span>
-                                <input type="file" id="adminAudioFileInput" accept="audio/*" class="hidden" onchange="loadUserLocalAudio(event, true)">
+                            <label id="uploadMusicFileLabel" class="flex-1 py-2 px-3 rounded-xl bg-sigerGold/10 hover:bg-sigerGold/20 border border-sigerGold/40 text-sigerGoldDeep font-sans text-[10.5px] font-semibold cursor-pointer transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up text-sigerGold"></i>
+                                <span>Upload File MP3 dari HP / Laptop</span>
+                                <input type="file" id="adminAudioFileInput" accept="audio/*,.mp3,.m4a,.ogg,.wav" class="hidden" onchange="loadUserLocalAudio(event, true)">
                             </label>
                             <button type="button" onclick="resetDefaultMusic()" class="py-2 px-2.5 rounded-xl bg-white hover:bg-melati border border-borderGold/80 text-sonokelingSoft font-sans text-[10px] font-semibold transition" title="Kembalikan ke Ya Bahjah Al Akwan">
                                 Reset
                             </button>
                         </div>
 
-                        <p id="pendingMusicFileNote" class="hidden font-sans text-[9.5px] text-parahyangan font-semibold bg-parahyanganLight/80 px-2.5 py-1 rounded-lg border border-parahyangan/20"></p>
+                        <p id="pendingMusicFileNote" class="hidden font-sans text-[9.5px] text-parahyangan font-semibold bg-parahyanganLight/80 px-2.5 py-1.5 rounded-lg border border-parahyangan/20 leading-relaxed"></p>
 
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Judul Musik</label>
+                                <label for="editMusicTitle" class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Judul Musik</label>
                                 <input id="editMusicTitle" type="text" value="Ya Bahjah Al Akwan" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
                             </div>
                             <div>
-                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Keterangan</label>
+                                <label for="editMusicSubtitle" class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Penyanyi / Ket.</label>
                                 <input id="editMusicSubtitle" type="text" value="Nasyid Vokal Saja • Tanpa Musik" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-[11px] focus:border-sigerGold outline-none" />
                             </div>
                         </div>
-                        <div>
-                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Link / Path Audio (.mp3)</label>
-                            <input id="editMusicUrl" type="text" value="../assets/nasyid_ya_bahjah_al_akwan.mp3" oninput="onManualMusicUrlInput()" placeholder="https://.../musik.mp3 atau ../assets/..." class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-[11px] focus:border-sigerGold outline-none" />
-                        </div>
+
+                        <button type="button" onclick="saveMusicGlobalShortcut()"
+                                class="w-full py-2 px-3 rounded-xl bg-parahyangan/10 hover:bg-parahyangan hover:text-white text-parahyangan border border-parahyangan/30 font-sans text-[10.5px] font-semibold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>Upload &amp; Terapkan Musik ke Semua Pengunjung (PAT)</span>
+                        </button>
+
+                        <details class="pt-1">
+                            <summary class="cursor-pointer font-sans text-[9.5px] text-sonokelingSoft hover:text-sonokeling select-none">
+                                Opsi Lanjutan: Edit Path / URL Audio Manual
+                            </summary>
+                            <div class="pt-1.5">
+                                <input id="editMusicUrl" type="text" value="../assets/nasyid_ya_bahjah_al_akwan.mp3" oninput="onManualMusicUrlInput()" placeholder="../assets/... atau https://.../musik.mp3" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-[10.5px] focus:border-sigerGold outline-none" />
+                            </div>
+                        </details>
                     </div>
                 </details>
 
                 <!-- BAGIAN 4: SIMPAN GLOBAL KE GITHUB (AGAR BERLAKU UNTUK SEMUA LINK) -->
-                <details class="rounded-2xl bg-parahyanganLight/70 border border-parahyangan/25 p-3 space-y-2.5 group">
+                <details id="patGlobalDetails" class="rounded-2xl bg-parahyanganLight/70 border border-parahyangan/25 p-3 space-y-2.5 group">
                     <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-parahyangan select-none">
                         <span class="flex items-center gap-1.5">
                             <i class="fa-solid fa-globe text-parahyangan text-xs"></i>
@@ -1643,7 +1666,7 @@
 
                     <div class="space-y-2 pt-2 border-t border-parahyangan/15 text-left">
                         <p class="font-sans text-[10px] text-sonokelingSoft leading-relaxed">
-                            Masukkan Fine-Grained GitHub PAT (izin <code class="bg-white px-1 rounded">Contents: Read &amp; Write</code> khusus repo <b>AfnanYusuf01/Adans</b>) agar perubahan karakter, nama &amp; jadwal langsung memperbarui <code class="bg-white px-1 rounded">config.json</code> untuk semua tamu. PAT hanya disimpan di browser ini.
+                            Masukkan Fine-Grained GitHub PAT (izin <code class="bg-white px-1 rounded">Contents: Read &amp; Write</code> khusus repo <b>AfnanYusuf01/Adans</b>) agar perubahan karakter, musik/MP3, nama &amp; jadwal langsung memperbarui <code class="bg-white px-1 rounded">config.json</code> untuk semua tamu. PAT hanya disimpan di browser ini.
                         </p>
                         <div class="relative">
                             <input id="githubPatInput" type="password" placeholder="github_pat_..." autocomplete="off"
@@ -2110,6 +2133,21 @@
             }
         };
 
+        const MUSIC_PRESETS = {
+            'nasyid': {
+                id: 'nasyid',
+                title: 'Ya Bahjah Al Akwan',
+                subtitle: 'Nasyid Vokal Saja • Tanpa Musik',
+                url: '../assets/nasyid_ya_bahjah_al_akwan.mp3'
+            },
+            'aku-memilihmu': {
+                id: 'aku-memilihmu',
+                title: 'Aku Memilihmu',
+                subtitle: 'Fabio Asher',
+                url: '../assets/aku_memilihmu_fabio_asher.mp3'
+            }
+        };
+
         const DEFAULT_INVITATION_DATA = {
             character: '1',
             guest: 'Bapak / Ibu / Saudara/i Tercinta',
@@ -2122,7 +2160,8 @@
             venue: 'Cisaga, Kabupaten Ciamis, Jawa Barat',
             musicTitle: 'Ya Bahjah Al Akwan',
             musicSubtitle: 'Nasyid Vokal Saja • Tanpa Musik',
-            musicUrl: '../assets/nasyid_ya_bahjah_al_akwan.mp3'
+            musicUrl: '../assets/nasyid_ya_bahjah_al_akwan.mp3',
+            customTracks: []
         };
 
         let globalBaselineData = { ...DEFAULT_INVITATION_DATA };
@@ -2227,6 +2266,16 @@
 
         function applyGlobalConfigObject(cfg, skipUrlParams = false) {
             if (!cfg || typeof cfg !== 'object') return;
+            const rawCustomTracks = Array.isArray(cfg.customTracks) ? cfg.customTracks : [];
+            const normalizedCustomTracks = rawCustomTracks
+                .map(t => ({
+                    id: t?.id || normalizeRepoMediaPath(t?.url || ''),
+                    title: (t?.title || 'Audio Pilihan').trim(),
+                    subtitle: (t?.subtitle || 'Lagu Undangan').trim(),
+                    url: normalizeRepoMediaPath(t?.url || '')
+                }))
+                .filter(t => t.url);
+
             globalBaselineData = {
                 ...DEFAULT_INVITATION_DATA,
                 character: cfg.character ? String(cfg.character) : DEFAULT_INVITATION_DATA.character,
@@ -2239,7 +2288,8 @@
                 venue: cfg.venue || DEFAULT_INVITATION_DATA.venue,
                 musicTitle: cfg.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
                 musicSubtitle: cfg.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
-                musicUrl: normalizeRepoMediaPath(cfg.musicUrl || DEFAULT_INVITATION_DATA.musicUrl)
+                musicUrl: normalizeRepoMediaPath(cfg.musicUrl || DEFAULT_INVITATION_DATA.musicUrl),
+                customTracks: normalizedCustomTracks
             };
 
             const urlParams = new URLSearchParams(window.location.search);
@@ -2260,6 +2310,9 @@
             setFieldIfNotOverridden('editMusicTitle', 'mt', globalBaselineData.musicTitle);
             setFieldIfNotOverridden('editMusicSubtitle', 'ms', globalBaselineData.musicSubtitle);
             setFieldIfNotOverridden('editMusicUrl', 'mu', globalBaselineData.musicUrl);
+
+            renderMusicPresetOptions();
+            syncMusicPresetSelect(document.getElementById('editMusicUrl')?.value || globalBaselineData.musicUrl);
 
             if (skipUrlParams || !urlParams.get('c')) {
                 applyCharacterPack(globalBaselineData.character, false);
@@ -2427,6 +2480,7 @@
         let currentTrackSubtitle = DEFAULT_INVITATION_DATA.musicSubtitle;
         let pendingMusicFile = null;
         let pendingMusicObjectUrl = '';
+        let presetAvailability = { 'nasyid': true, 'aku-memilihmu': null };
         const audioPlayer = document.getElementById('musicAudioPlayer');
         let currentLoadedAudioUrl = audioPlayer?.querySelector('source')?.src || '';
 
@@ -2446,6 +2500,143 @@
                 return new URL(cleanPath.replace(/^\/+/, ''), getPublicInvitationBaseUrl()).toString();
             } catch {
                 return cleanPath;
+            }
+        }
+
+        function renderMusicPresetOptions() {
+            const sel = document.getElementById('musicPresetSelect');
+            if (!sel) return;
+            const prevVal = sel.value;
+            sel.innerHTML = '';
+
+            const opt1 = document.createElement('option');
+            opt1.value = 'nasyid';
+            opt1.textContent = '1. Ya Bahjah Al Akwan — Nasyid Vokal Saja (Siap)';
+            sel.appendChild(opt1);
+
+            const opt2 = document.createElement('option');
+            opt2.value = 'aku-memilihmu';
+            const fabStatus = presetAvailability['aku-memilihmu'] === true
+                ? ' (Siap)'
+                : (presetAvailability['aku-memilihmu'] === false ? ' (Upload MP3 1x)' : '');
+            opt2.textContent = `2. Aku Memilihmu — Fabio Asher${fabStatus}`;
+            sel.appendChild(opt2);
+
+            const customList = Array.isArray(globalBaselineData.customTracks) ? globalBaselineData.customTracks : [];
+            if (customList.length) {
+                const grp = document.createElement('optgroup');
+                grp.label = 'Lagu Terunggah Tersimpan';
+                customList.forEach(track => {
+                    const opt = document.createElement('option');
+                    opt.value = `custom:${normalizeRepoMediaPath(track.url)}`;
+                    opt.textContent = `${track.title} — ${track.subtitle}`;
+                    grp.appendChild(opt);
+                });
+                sel.appendChild(grp);
+            }
+
+            const optUpload = document.createElement('option');
+            optUpload.value = '__upload__';
+            optUpload.textContent = '+ Upload File MP3 Baru dari Perangkat...';
+            sel.appendChild(optUpload);
+
+            if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+                sel.value = prevVal;
+            }
+        }
+
+        function syncMusicPresetSelect(urlRaw) {
+            const sel = document.getElementById('musicPresetSelect');
+            if (!sel) return;
+            const clean = normalizeRepoMediaPath(urlRaw);
+            const nasyidUrl = normalizeRepoMediaPath(MUSIC_PRESETS['nasyid'].url);
+            const fabUrl = normalizeRepoMediaPath(MUSIC_PRESETS['aku-memilihmu'].url);
+
+            if (clean === nasyidUrl) {
+                sel.value = 'nasyid';
+            } else if (clean === fabUrl || (pendingMusicFile && sel.value === 'aku-memilihmu')) {
+                sel.value = 'aku-memilihmu';
+            } else {
+                const matchCustom = (globalBaselineData.customTracks || []).find(t => normalizeRepoMediaPath(t.url) === clean);
+                sel.value = matchCustom ? `custom:${clean}` : '__upload__';
+            }
+        }
+
+        async function probePresetAvailability(forceRefresh = false) {
+            if (window.location.protocol === 'file:') return false;
+            if (!forceRefresh && presetAvailability['aku-memilihmu'] !== null) {
+                return presetAvailability['aku-memilihmu'];
+            }
+            const fabUrl = resolvePublicAssetUrl(MUSIC_PRESETS['aku-memilihmu'].url);
+            try {
+                const res = await fetch(fabUrl, { method: 'HEAD', cache: 'no-store' });
+                presetAvailability['aku-memilihmu'] = res.ok;
+            } catch {
+                presetAvailability['aku-memilihmu'] = false;
+            }
+            renderMusicPresetOptions();
+            return presetAvailability['aku-memilihmu'];
+        }
+
+        async function onMusicPresetChange() {
+            const sel = document.getElementById('musicPresetSelect');
+            if (!sel) return;
+            const choice = sel.value;
+            const tEl = document.getElementById('editMusicTitle');
+            const sEl = document.getElementById('editMusicSubtitle');
+            const uEl = document.getElementById('editMusicUrl');
+
+            pendingMusicFile = null;
+            const adminInput = document.getElementById('adminAudioFileInput');
+            if (adminInput) adminInput.value = '';
+
+            if (choice === 'nasyid') {
+                const p = MUSIC_PRESETS['nasyid'];
+                const pUrl = normalizeRepoMediaPath(p.url);
+                if (tEl) tEl.value = p.title;
+                if (sEl) sEl.value = p.subtitle;
+                if (uEl) uEl.value = pUrl;
+                setPendingMusicNote('');
+                applyMusicSettings({ title: p.title, subtitle: p.subtitle, url: pUrl }, true);
+                updateGeneratedGuestLink(false);
+                return;
+            }
+
+            if (choice === 'aku-memilihmu') {
+                const p = MUSIC_PRESETS['aku-memilihmu'];
+                const pUrl = normalizeRepoMediaPath(p.url);
+                if (tEl) tEl.value = p.title;
+                if (sEl) sEl.value = p.subtitle;
+
+                const exists = await probePresetAvailability();
+                if (exists) {
+                    if (uEl) uEl.value = pUrl;
+                    setPendingMusicNote('File "Aku Memilihmu — Fabio Asher" sudah siap! Klik "Upload & Terapkan Musik ke Semua Pengunjung (PAT)" untuk mengaktifkannya bagi semua tamu.');
+                    applyMusicSettings({ title: p.title, subtitle: p.subtitle, url: pUrl }, true);
+                } else {
+                    if (uEl) uEl.value = '';
+                    setPendingMusicNote('File MP3 "Aku Memilihmu — Fabio Asher" belum ada di repo. Klik "Upload File MP3 dari HP / Laptop" di atas, pilih file MP3-nya, lalu simpan dengan PAT sekali saja.');
+                }
+                updateGeneratedGuestLink(false);
+                return;
+            }
+
+            if (choice.startsWith('custom:')) {
+                const targetUrl = choice.slice('custom:'.length);
+                const found = (globalBaselineData.customTracks || []).find(t => normalizeRepoMediaPath(t.url) === targetUrl);
+                if (found) {
+                    if (tEl) tEl.value = found.title;
+                    if (sEl) sEl.value = found.subtitle;
+                    if (uEl) uEl.value = found.url;
+                    setPendingMusicNote('Lagu tersimpan dipilih! Klik "Upload & Terapkan Musik ke Semua Pengunjung (PAT)" untuk mengaktifkannya secara global.');
+                    applyMusicSettings({ title: found.title, subtitle: found.subtitle, url: found.url }, true);
+                    updateGeneratedGuestLink(false);
+                }
+                return;
+            }
+
+            if (choice === '__upload__') {
+                setPendingMusicNote('Klik tombol "Upload File MP3 dari HP / Laptop" di atas untuk memilih file lagu dari perangkat Anda.');
             }
         }
 
@@ -2548,16 +2739,18 @@
             setPendingMusicNote('');
             const adminInput = document.getElementById('adminAudioFileInput');
             if (adminInput) adminInput.value = '';
-            const defaultTitle = DEFAULT_INVITATION_DATA.musicTitle;
-            const defaultSub = DEFAULT_INVITATION_DATA.musicSubtitle;
-            const defaultUrl = normalizeRepoMediaPath(DEFAULT_INVITATION_DATA.musicUrl);
+            const defaultTitle = MUSIC_PRESETS['nasyid'].title;
+            const defaultSub = MUSIC_PRESETS['nasyid'].subtitle;
+            const defaultUrl = normalizeRepoMediaPath(MUSIC_PRESETS['nasyid'].url);
 
             const tEl = document.getElementById('editMusicTitle');
             const sEl = document.getElementById('editMusicSubtitle');
             const uEl = document.getElementById('editMusicUrl');
+            const sel = document.getElementById('musicPresetSelect');
             if (tEl) tEl.value = defaultTitle;
             if (sEl) sEl.value = defaultSub;
             if (uEl) uEl.value = defaultUrl;
+            if (sel) sel.value = 'nasyid';
 
             applyMusicSettings({ title: defaultTitle, subtitle: defaultSub, url: defaultUrl }, isMusicPlaying);
             updateGeneratedGuestLink(false);
@@ -2569,15 +2762,21 @@
             if (!file || !audioPlayer) return;
             hasAudioLoadError = false;
 
-            const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+            const sel = document.getElementById('musicPresetSelect');
             const tEl = document.getElementById('editMusicTitle');
             const sEl = document.getElementById('editMusicSubtitle');
             const uEl = document.getElementById('editMusicUrl');
 
+            const isFabPreset = sel?.value === 'aku-memilihmu';
+            const cleanTitle = isFabPreset ? MUSIC_PRESETS['aku-memilihmu'].title : file.name.replace(/\.[^/.]+$/, '');
+            const nextSub = isFabPreset
+                ? MUSIC_PRESETS['aku-memilihmu'].subtitle
+                : ((sEl && sEl.value.trim() && sEl.value.trim() !== DEFAULT_INVITATION_DATA.musicSubtitle && sEl.value.trim() !== MUSIC_PRESETS['aku-memilihmu'].subtitle)
+                    ? sEl.value.trim()
+                    : 'Audio Pilihan • Latar Undangan');
+
+            if (sel && !isFabPreset) sel.value = '__upload__';
             if (tEl) tEl.value = cleanTitle;
-            const nextSub = (sEl && sEl.value.trim() && sEl.value.trim() !== DEFAULT_INVITATION_DATA.musicSubtitle)
-                ? sEl.value.trim()
-                : 'Audio Pilihan • Latar Undangan';
             if (sEl) sEl.value = nextSub;
 
             if (pendingMusicObjectUrl) {
@@ -2589,16 +2788,17 @@
             const maxGitHubBytes = 20 * 1024 * 1024;
             if (file.size > maxGitHubBytes) {
                 pendingMusicFile = null;
-                setPendingMusicNote(`File "${file.name}" > 20 MB hanya diputar lokal. Untuk semua tamu, gunakan file <= 20 MB atau URL MP3 publik.`);
+                setPendingMusicNote(`File "${file.name}" > 20 MB hanya diputar lokal. Untuk semua tamu, gunakan file <= 20 MB.`);
             } else {
                 pendingMusicFile = file;
-                setPendingMusicNote(`File siap: "${file.name}". Klik "Simpan Global ke GitHub (Semua Pengunjung)" agar tersimpan untuk semua tamu.`);
+                const presetLabel = isFabPreset ? ' untuk preset "Aku Memilihmu — Fabio Asher"' : '';
+                setPendingMusicNote(`File "${file.name}" siap diupload${presetLabel}! Klik tombol "Upload & Terapkan Musik ke Semua Pengunjung (PAT)" agar terdengar di semua link tamu.`);
             }
 
             applyMusicSettings({ title: cleanTitle, subtitle: nextSub, url: pendingMusicObjectUrl }, true);
             updateGeneratedGuestLink(false);
             if (!fromAdminModal) {
-                showToast(`Audio diputar: ${file.name} ✨`);
+                showToast(`Audio diputar: ${file.name} — buka Ubah > Ubah Musik untuk simpan global (PAT).`);
             }
         }
 
@@ -2698,9 +2898,26 @@
                     try { patEl.value = localStorage.getItem(GITHUB_PAT_STORAGE_KEY) || ''; } catch {}
                 }
                 renderCharacterPickerGrid();
+                renderMusicPresetOptions();
+                syncMusicPresetSelect(getFormInvitationValues().musicUrl);
+                probePresetAvailability();
                 updateGeneratedGuestLink(false);
                 renderSavedGuestLinks();
             }
+        }
+
+        function saveMusicGlobalShortcut() {
+            const patEl = document.getElementById('githubPatInput');
+            const pat = (patEl?.value || '').trim();
+            if (!pat) {
+                const patDetails = document.getElementById('patGlobalDetails');
+                if (patDetails) patDetails.open = true;
+                patDetails?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => patEl?.focus(), 200);
+                showToast('Masukkan Fine-Grained GitHub PAT dulu di bagian bawah agar musik bisa di-upload untuk semua tamu.');
+                return;
+            }
+            saveGlobalConfigToGitHub();
         }
 
         function togglePatVisibility() {
@@ -2750,16 +2967,37 @@
                     'Accept': 'application/vnd.github+json'
                 };
 
+                const selectedPreset = document.getElementById('musicPresetSelect')?.value || '';
+                const fabPresetUrl = normalizeRepoMediaPath(MUSIC_PRESETS['aku-memilihmu'].url);
+                const nasyidPresetUrl = normalizeRepoMediaPath(MUSIC_PRESETS['nasyid'].url);
+
                 let vals = getFormInvitationValues();
-                let finalMusicUrl = normalizeRepoMediaPath(vals.musicUrl) || normalizeRepoMediaPath(DEFAULT_INVITATION_DATA.musicUrl);
+                let finalMusicUrl = normalizeRepoMediaPath(vals.musicUrl);
+
+                if (selectedPreset === 'aku-memilihmu' && !pendingMusicFile && presetAvailability['aku-memilihmu'] !== true && !finalMusicUrl) {
+                    throw new Error('Silakan klik "Upload File MP3 dari HP / Laptop" untuk memilih lagu "Aku Memilihmu — Fabio Asher" terlebih dahulu.');
+                }
+
+                if (!finalMusicUrl) {
+                    finalMusicUrl = nasyidPresetUrl;
+                }
 
                 if (pendingMusicFile) {
                     if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengunggah audio...</span>';
                     const extMatch = (pendingMusicFile.name || '').match(/\.([a-z0-9]{2,5})$/i);
                     const ext = extMatch ? extMatch[1].toLowerCase() : 'mp3';
-                    const repoAudioPath = `../assets/music_${Date.now()}.${ext}`;
+                    const repoAudioPath = selectedPreset === 'aku-memilihmu'
+                        ? fabPresetUrl
+                        : `../assets/music_${Date.now()}.${ext}`;
                     const audioBase64 = await readFileAsBase64(pendingMusicFile);
                     const audioApiUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${repoAudioPath}`;
+
+                    let existingAudioSha = undefined;
+                    const existingAudioRes = await fetch(`${audioApiUrl}?ref=main`, { headers });
+                    if (existingAudioRes.ok) {
+                        const metaAudio = await existingAudioRes.json();
+                        existingAudioSha = metaAudio.sha;
+                    }
 
                     const audioPutRes = await fetch(audioApiUrl, {
                         method: 'PUT',
@@ -2767,13 +3005,19 @@
                         body: JSON.stringify({
                             message: `feat: upload custom background audio (${pendingMusicFile.name})`,
                             content: audioBase64,
-                            branch: 'main'
+                            branch: 'main',
+                            ...(existingAudioSha ? { sha: existingAudioSha } : {})
                         })
                     });
 
                     if (!audioPutRes.ok) {
                         const errAudio = await audioPutRes.json().catch(() => ({}));
                         throw new Error(errAudio.message || `Gagal mengunggah file audio (HTTP ${audioPutRes.status})`);
+                    }
+
+                    if (selectedPreset === 'aku-memilihmu') {
+                        presetAvailability['aku-memilihmu'] = true;
+                        renderMusicPresetOptions();
                     }
 
                     finalMusicUrl = repoAudioPath;
@@ -2783,11 +3027,26 @@
                     setPendingMusicNote('');
                     if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan config.json...</span>';
                 } else if (finalMusicUrl.startsWith('blob:') || finalMusicUrl.startsWith('data:')) {
-                    throw new Error('File audio lokal belum siap diunggah. Pilih ulang file <= 20 MB atau masukkan link .mp3 publik.');
+                    throw new Error('File audio lokal belum siap diunggah. Pilih ulang file <= 20 MB.');
                 }
 
                 applyInvitationValuesToDOM();
                 vals = getFormInvitationValues();
+
+                let nextCustomTracks = Array.isArray(globalBaselineData.customTracks)
+                    ? globalBaselineData.customTracks.map(t => ({ ...t, url: normalizeRepoMediaPath(t.url) }))
+                    : [];
+                if (finalMusicUrl && finalMusicUrl !== nasyidPresetUrl && finalMusicUrl !== fabPresetUrl && !finalMusicUrl.startsWith('blob:')) {
+                    nextCustomTracks = nextCustomTracks.filter(t => t.url !== finalMusicUrl);
+                    nextCustomTracks.unshift({
+                        id: finalMusicUrl,
+                        title: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                        subtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
+                        url: finalMusicUrl
+                    });
+                    nextCustomTracks = nextCustomTracks.slice(0, 6);
+                }
+
                 const payloadObj = {
                     character: selectedCharacterId,
                     groom: vals.groom || DEFAULT_INVITATION_DATA.groom,
@@ -2799,7 +3058,8 @@
                     venue: vals.venue || DEFAULT_INVITATION_DATA.venue,
                     musicTitle: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
                     musicSubtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
-                    musicUrl: finalMusicUrl
+                    musicUrl: finalMusicUrl,
+                    customTracks: nextCustomTracks
                 };
 
                 const apiUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/config.json`;
@@ -3068,16 +3328,30 @@
                     updateCountdown();
                 }
             }
-            applyMusicSettings({
-                title: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
-                subtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
-                url: vals.musicUrl || DEFAULT_INVITATION_DATA.musicUrl
-            }, false);
+            if (vals.musicUrl) {
+                applyMusicSettings({
+                    title: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                    subtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
+                    url: vals.musicUrl
+                }, false);
+            } else {
+                applyMusicSettings({
+                    title: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                    subtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle
+                }, false);
+            }
         }
 
         function saveCustomizations() {
             if (!isAdminRoute) return;
+            const selectedPreset = document.getElementById('musicPresetSelect')?.value || '';
             const vals = getFormInvitationValues();
+            if (selectedPreset === 'aku-memilihmu' && !vals.musicUrl && !pendingMusicFile) {
+                const musicDetails = document.getElementById('musicSettingsDetails');
+                if (musicDetails) musicDetails.open = true;
+                showToast('Upload file MP3 "Aku Memilihmu — Fabio Asher" terlebih dahulu, lalu simpan dengan PAT.');
+                return;
+            }
             applyInvitationValuesToDOM();
             const linkUrl = buildGuestInviteUrl();
             if (vals.guest) rememberGuestLink(vals.guest, linkUrl);
