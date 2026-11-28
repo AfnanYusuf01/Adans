@@ -1607,8 +1607,8 @@
                             </label>
                             <select id="musicPresetSelect" onchange="onMusicPresetChange()"
                                     class="w-full px-3 py-2 rounded-xl border border-borderGold/80 bg-melati/40 font-sans text-xs font-semibold text-sonokeling focus:border-sigerGold outline-none">
-                                <option value="nasyid">1. Ya Bahjah Al Akwan — Nasyid Vokal Saja</option>
-                                <option value="aku-memilihmu">2. Aku Memilihmu — Fabio Asher</option>
+                                <option value="nasyid">1. Ya Bahjah Al Akwan — Nasyid Vokal Saja (Siap)</option>
+                                <option value="aku-memilihmu">2. Aku Memilihmu — Brisia Jodie &amp; Fabio Asher (Siap)</option>
                                 <option value="__upload__">3. Upload File MP3 Baru dari Perangkat...</option>
                             </select>
                         </div>
@@ -2143,7 +2143,7 @@
             'aku-memilihmu': {
                 id: 'aku-memilihmu',
                 title: 'Aku Memilihmu',
-                subtitle: 'Fabio Asher',
+                subtitle: 'Brisia Jodie & Fabio Asher',
                 url: 'assets/aku_memilihmu_fabio_asher.mp3'
             }
         };
@@ -2480,7 +2480,7 @@
         let currentTrackSubtitle = DEFAULT_INVITATION_DATA.musicSubtitle;
         let pendingMusicFile = null;
         let pendingMusicObjectUrl = '';
-        let presetAvailability = { 'nasyid': true, 'aku-memilihmu': null };
+        let presetAvailability = { 'nasyid': true, 'aku-memilihmu': true };
         const audioPlayer = document.getElementById('musicAudioPlayer');
         let currentLoadedAudioUrl = audioPlayer?.querySelector('source')?.src || '';
 
@@ -2519,7 +2519,7 @@
             const fabStatus = presetAvailability['aku-memilihmu'] === true
                 ? ' (Siap)'
                 : (presetAvailability['aku-memilihmu'] === false ? ' (Upload MP3 1x)' : '');
-            opt2.textContent = `2. Aku Memilihmu — Fabio Asher${fabStatus}`;
+            opt2.textContent = `2. Aku Memilihmu — Brisia Jodie & Fabio Asher${fabStatus}`;
             sel.appendChild(opt2);
 
             const customList = Array.isArray(globalBaselineData.customTracks) ? globalBaselineData.customTracks : [];
