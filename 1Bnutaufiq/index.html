@@ -892,7 +892,7 @@
                 <p id="musicStatusText" class="font-sans text-[11px] font-semibold text-white tracking-wide leading-none truncate">
                     Ya Bahjah Al Akwan
                 </p>
-                <p class="font-sans text-[9px] text-[#FBCFE8] leading-none mt-0.5">
+                <p id="musicSubtitleText" class="font-sans text-[9px] text-[#FBCFE8] leading-none mt-0.5 truncate">
                     Nasyid Vokal Saja • Tanpa Musik
                 </p>
             </div>
@@ -903,7 +903,7 @@
                 <i class="fa-solid fa-envelope text-[9px] text-[#FBCFE8]"></i>
                 <span>Amplop</span>
             </button>
-            <label class="px-2 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-sans font-medium text-white transition flex items-center gap-1 cursor-pointer border border-white/15" title="Unggah Audio MP3 Sendiri">
+            <label id="localAudioUploadLabel" class="hidden px-2 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-sans font-medium text-white transition items-center gap-1 cursor-pointer border border-white/15" title="Unggah Audio MP3 Sendiri">
                 <i class="fa-solid fa-upload text-[9px] text-[#FBCFE8]"></i>
                 <input type="file" id="localAudioFileInput" accept="audio/*" class="hidden" onchange="loadUserLocalAudio(event)">
             </label>
@@ -914,7 +914,7 @@
         </div>
 
         <audio id="musicAudioPlayer" loop preload="auto">
-            <source src="../assets/nasyid_ya_bahjah_al_akwan.mp3" type="audio/mpeg">
+            <source id="musicAudioSource" src="../assets/nasyid_ya_bahjah_al_akwan.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -1204,7 +1204,7 @@
                     <img id="inlinePlayerAvatarImg" src="../assets/avatar_couple_hero.webp" alt="Ilustrasi Afnan & Salsya" class="w-11 h-11 rounded-xl object-cover object-[50%_16%] bg-[#FCF2F0] border border-[#F9A8D4]/70 shrink-0" />
                     <div class="flex-1 min-w-0">
                         <p id="inlineMusicTitle" class="font-serif text-sm font-bold text-white leading-tight truncate">Ya Bahjah Al Akwan</p>
-                        <p class="font-sans text-[9.5px] text-sigerGoldLight truncate">Nasyid Vokal Saja • Tanpa Musik</p>
+                        <p id="inlineMusicSubtitle" class="font-sans text-[9.5px] text-sigerGoldLight truncate">Nasyid Vokal Saja • Tanpa Musik</p>
                         <div class="w-full h-1 rounded-full bg-white/15 mt-1.5 overflow-hidden">
                             <div id="inlineMusicProgress" class="h-full w-2/3 rounded-full bg-gradient-to-r from-sigerGold to-sigerGoldLight transition-all duration-500"></div>
                         </div>
@@ -1586,6 +1586,47 @@
                         <div>
                             <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Tempat / Lokasi</label>
                             <input id="editVenueName" type="text" value="Cisaga, Kabupaten Ciamis, Jawa Barat" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                        </div>
+                    </div>
+                </details>
+
+                <!-- BAGIAN 3B: PENGATURAN MUSIK / NASYID LATAR -->
+                <details class="rounded-2xl bg-white border border-borderGold/80 p-3 space-y-2.5 group">
+                    <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-sonokeling select-none">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-music text-sigerGold text-xs"></i>
+                            <span>Ubah Musik / Nasyid Latar</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-sonokelingSoft group-open:rotate-180 transition-transform"></i>
+                    </summary>
+
+                    <div class="space-y-2 pt-2 border-t border-borderGold/40 text-left">
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 py-2 px-3 rounded-xl bg-melati hover:bg-melatiWarm border border-borderGold text-sonokeling font-sans text-[10.5px] font-semibold cursor-pointer transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-audio text-sigerGold"></i>
+                                <span>Pilih File MP3 / Audio</span>
+                                <input type="file" id="adminAudioFileInput" accept="audio/*" class="hidden" onchange="loadUserLocalAudio(event, true)">
+                            </label>
+                            <button type="button" onclick="resetDefaultMusic()" class="py-2 px-2.5 rounded-xl bg-white hover:bg-melati border border-borderGold/80 text-sonokelingSoft font-sans text-[10px] font-semibold transition" title="Kembalikan ke Ya Bahjah Al Akwan">
+                                Reset
+                            </button>
+                        </div>
+
+                        <p id="pendingMusicFileNote" class="hidden font-sans text-[9.5px] text-parahyangan font-semibold bg-parahyanganLight/80 px-2.5 py-1 rounded-lg border border-parahyangan/20"></p>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Judul Musik</label>
+                                <input id="editMusicTitle" type="text" value="Ya Bahjah Al Akwan" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                            </div>
+                            <div>
+                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Keterangan</label>
+                                <input id="editMusicSubtitle" type="text" value="Nasyid Vokal Saja • Tanpa Musik" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-[11px] focus:border-sigerGold outline-none" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Link / Path Audio (.mp3)</label>
+                            <input id="editMusicUrl" type="text" value="../assets/nasyid_ya_bahjah_al_akwan.mp3" oninput="onManualMusicUrlInput()" placeholder="https://.../musik.mp3 atau ../assets/..." class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-[11px] focus:border-sigerGold outline-none" />
                         </div>
                     </div>
                 </details>
@@ -2078,7 +2119,10 @@
             brideFull: 'Salsya Haerani',
             dateStr: 'Minggu, 03 Januari 2027',
             countdownTarget: '2027-01-03T09:00',
-            venue: 'Cisaga, Kabupaten Ciamis, Jawa Barat'
+            venue: 'Cisaga, Kabupaten Ciamis, Jawa Barat',
+            musicTitle: 'Ya Bahjah Al Akwan',
+            musicSubtitle: 'Nasyid Vokal Saja • Tanpa Musik',
+            musicUrl: '../assets/nasyid_ya_bahjah_al_akwan.mp3'
         };
 
         let globalBaselineData = { ...DEFAULT_INVITATION_DATA };
@@ -2088,9 +2132,21 @@
         const isAdminRoute = /(?:^|\/)1Bnutaufiq(?:\/index\.html)?$/i.test(normalizedRoutePath)
             || new URLSearchParams(window.location.search).get('page') === '1Bnutaufiq';
 
+        function normalizeRepoMediaPath(rawPath) {
+            const trimmed = String(rawPath || '').trim();
+            if (!trimmed) return '';
+            if (/^(https?:|blob:|data:|\/)/i.test(trimmed)) return trimmed;
+            return trimmed.replace(/^(?:\.\.\/|\.\/)+/, '');
+        }
+
         function syncAdminControls() {
             const btn = document.getElementById('customizeTriggerBtn');
             if (btn) btn.classList.toggle('hidden', !isAdminRoute);
+            const uploadLabel = document.getElementById('localAudioUploadLabel');
+            if (uploadLabel) {
+                uploadLabel.classList.toggle('hidden', !isAdminRoute);
+                uploadLabel.classList.toggle('flex', isAdminRoute);
+            }
         }
 
         function setGuestNameOnPage(name) {
@@ -2180,7 +2236,10 @@
                 brideFull: cfg.brideFull || DEFAULT_INVITATION_DATA.brideFull,
                 dateStr: cfg.eventDate || DEFAULT_INVITATION_DATA.dateStr,
                 countdownTarget: cfg.countdownTarget || DEFAULT_INVITATION_DATA.countdownTarget,
-                venue: cfg.venue || DEFAULT_INVITATION_DATA.venue
+                venue: cfg.venue || DEFAULT_INVITATION_DATA.venue,
+                musicTitle: cfg.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                musicSubtitle: cfg.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
+                musicUrl: normalizeRepoMediaPath(cfg.musicUrl || DEFAULT_INVITATION_DATA.musicUrl)
             };
 
             const urlParams = new URLSearchParams(window.location.search);
@@ -2198,6 +2257,9 @@
             setFieldIfNotOverridden('editEventDate', 'd', globalBaselineData.dateStr);
             setFieldIfNotOverridden('editCountdownTarget', 't', globalBaselineData.countdownTarget);
             setFieldIfNotOverridden('editVenueName', 'v', globalBaselineData.venue);
+            setFieldIfNotOverridden('editMusicTitle', 'mt', globalBaselineData.musicTitle);
+            setFieldIfNotOverridden('editMusicSubtitle', 'ms', globalBaselineData.musicSubtitle);
+            setFieldIfNotOverridden('editMusicUrl', 'mu', globalBaselineData.musicUrl);
 
             if (skipUrlParams || !urlParams.get('c')) {
                 applyCharacterPack(globalBaselineData.character, false);
@@ -2241,14 +2303,17 @@
                 ['bf', 'editBrideFull'],
                 ['d', 'editEventDate'],
                 ['t', 'editCountdownTarget'],
-                ['v', 'editVenueName']
+                ['v', 'editVenueName'],
+                ['mt', 'editMusicTitle'],
+                ['ms', 'editMusicSubtitle'],
+                ['mu', 'editMusicUrl']
             ];
             let hasCustomOverride = false;
             overrides.forEach(([param, inputId]) => {
                 const val = urlParams.get(param);
                 const el = document.getElementById(inputId);
                 if (val && el) {
-                    el.value = val;
+                    el.value = param === 'mu' ? normalizeRepoMediaPath(val) : val;
                     hasCustomOverride = true;
                 }
             });
@@ -2354,12 +2419,16 @@
         }
 
         /* -----------------------------------------------------------------
-         * AUDIO SYSTEM (STREAMING + LOCAL MP3 UPLOAD)
+         * AUDIO SYSTEM (STREAMING + LOCAL MP3 UPLOAD + GLOBAL CONFIG)
          * ----------------------------------------------------------------- */
         let isMusicPlaying = false;
         let hasAudioLoadError = false;
-        let currentTrackTitle = 'Ya Bahjah Al Akwan';
+        let currentTrackTitle = DEFAULT_INVITATION_DATA.musicTitle;
+        let currentTrackSubtitle = DEFAULT_INVITATION_DATA.musicSubtitle;
+        let pendingMusicFile = null;
+        let pendingMusicObjectUrl = '';
         const audioPlayer = document.getElementById('musicAudioPlayer');
+        let currentLoadedAudioUrl = audioPlayer?.querySelector('source')?.src || '';
 
         if (audioPlayer) {
             audioPlayer.addEventListener('error', () => {
@@ -2367,6 +2436,39 @@
                 isMusicPlaying = false;
                 updateMusicUI();
             });
+        }
+
+        function resolvePublicAssetUrl(rawPath) {
+            const cleanPath = normalizeRepoMediaPath(rawPath);
+            if (!cleanPath) return '';
+            if (/^(https?:|blob:|data:)/i.test(cleanPath)) return cleanPath;
+            try {
+                return new URL(cleanPath.replace(/^\/+/, ''), getPublicInvitationBaseUrl()).toString();
+            } catch {
+                return cleanPath;
+            }
+        }
+
+        function applyMusicSettings({ title, subtitle, url } = {}, autoplayOnSwitch = false) {
+            if (title) currentTrackTitle = title;
+            if (subtitle) currentTrackSubtitle = subtitle;
+
+            if (url && audioPlayer) {
+                const resolvedUrl = resolvePublicAssetUrl(url);
+                if (resolvedUrl && resolvedUrl !== currentLoadedAudioUrl) {
+                    const wasPlaying = isMusicPlaying;
+                    hasAudioLoadError = false;
+                    const sourceEl = document.getElementById('musicAudioSource');
+                    if (sourceEl) sourceEl.src = resolvedUrl;
+                    audioPlayer.src = resolvedUrl;
+                    currentLoadedAudioUrl = resolvedUrl;
+                    audioPlayer.load();
+                    if (autoplayOnSwitch || wasPlaying) {
+                        startMusic(autoplayOnSwitch);
+                    }
+                }
+            }
+            updateMusicUI();
         }
 
         function startMusic(manualTrigger = false) {
@@ -2379,7 +2481,7 @@
                 isMusicPlaying = false;
                 updateMusicUI();
                 if (manualTrigger && hasAudioLoadError) {
-                    showToast('Nasyid tidak dapat diputar — klik ikon unggah untuk memilih MP3 Anda.');
+                    showToast('Audio tidak dapat diputar — periksa link audio atau unggah file MP3 di /1Bnutaufiq.');
                 }
             });
         }
@@ -2399,9 +2501,14 @@
         function updateMusicUI() {
             const icon = document.getElementById('musicIcon');
             const status = document.getElementById('musicStatusText');
+            const subText = document.getElementById('musicSubtitleText');
             const inlineIcon = document.getElementById('inlineMusicIcon');
             const inlineTitle = document.getElementById('inlineMusicTitle');
+            const inlineSub = document.getElementById('inlineMusicSubtitle');
             const inlineProgress = document.getElementById('inlineMusicProgress');
+
+            if (subText) subText.textContent = currentTrackSubtitle;
+            if (inlineSub) inlineSub.textContent = currentTrackSubtitle;
 
             if (isMusicPlaying) {
                 if (icon) icon.className = 'fa-solid fa-compact-disc animate-spin text-xs';
@@ -2418,20 +2525,81 @@
             }
         }
 
-        function loadUserLocalAudio(event) {
-            const file = event.target.files[0];
+        function setPendingMusicNote(msg) {
+            const noteEl = document.getElementById('pendingMusicFileNote');
+            if (!noteEl) return;
+            if (!msg) {
+                noteEl.textContent = '';
+                noteEl.classList.add('hidden');
+            } else {
+                noteEl.textContent = msg;
+                noteEl.classList.remove('hidden');
+            }
+        }
+
+        function onManualMusicUrlInput() {
+            pendingMusicFile = null;
+            setPendingMusicNote('');
+            updateGeneratedGuestLink(false);
+        }
+
+        function resetDefaultMusic() {
+            pendingMusicFile = null;
+            setPendingMusicNote('');
+            const adminInput = document.getElementById('adminAudioFileInput');
+            if (adminInput) adminInput.value = '';
+            const defaultTitle = DEFAULT_INVITATION_DATA.musicTitle;
+            const defaultSub = DEFAULT_INVITATION_DATA.musicSubtitle;
+            const defaultUrl = normalizeRepoMediaPath(DEFAULT_INVITATION_DATA.musicUrl);
+
+            const tEl = document.getElementById('editMusicTitle');
+            const sEl = document.getElementById('editMusicSubtitle');
+            const uEl = document.getElementById('editMusicUrl');
+            if (tEl) tEl.value = defaultTitle;
+            if (sEl) sEl.value = defaultSub;
+            if (uEl) uEl.value = defaultUrl;
+
+            applyMusicSettings({ title: defaultTitle, subtitle: defaultSub, url: defaultUrl }, isMusicPlaying);
+            updateGeneratedGuestLink(false);
+            showToast(`Musik dikembalikan ke ${defaultTitle}.`);
+        }
+
+        function loadUserLocalAudio(event, fromAdminModal = false) {
+            const file = event.target.files?.[0];
             if (!file || !audioPlayer) return;
             hasAudioLoadError = false;
-            currentTrackTitle = file.name.replace(/\.[^/.]+$/, '');
-            const objectUrl = URL.createObjectURL(file);
-            audioPlayer.src = objectUrl;
-            audioPlayer.play().then(() => {
-                isMusicPlaying = true;
-                updateMusicUI();
+
+            const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+            const tEl = document.getElementById('editMusicTitle');
+            const sEl = document.getElementById('editMusicSubtitle');
+            const uEl = document.getElementById('editMusicUrl');
+
+            if (tEl) tEl.value = cleanTitle;
+            const nextSub = (sEl && sEl.value.trim() && sEl.value.trim() !== DEFAULT_INVITATION_DATA.musicSubtitle)
+                ? sEl.value.trim()
+                : 'Audio Pilihan • Latar Undangan';
+            if (sEl) sEl.value = nextSub;
+
+            if (pendingMusicObjectUrl) {
+                try { URL.revokeObjectURL(pendingMusicObjectUrl); } catch {}
+            }
+            pendingMusicObjectUrl = URL.createObjectURL(file);
+            if (uEl) uEl.value = pendingMusicObjectUrl;
+
+            const maxGitHubBytes = 20 * 1024 * 1024;
+            if (file.size > maxGitHubBytes) {
+                pendingMusicFile = null;
+                setPendingMusicNote(`File "${file.name}" > 20 MB hanya diputar lokal. Untuk semua tamu, gunakan file <= 20 MB atau URL MP3 publik.`);
+            } else {
+                pendingMusicFile = file;
+                setPendingMusicNote(`File siap: "${file.name}". Klik "Simpan Global ke GitHub (Semua Pengunjung)" agar tersimpan untuk semua tamu.`);
+            }
+
+            applyMusicSettings({ title: cleanTitle, subtitle: nextSub, url: pendingMusicObjectUrl }, true);
+            updateGeneratedGuestLink(false);
+            if (!fromAdminModal) {
                 showToast(`Audio diputar: ${file.name} ✨`);
-            }).catch(() => {
-                showToast('Audio siap diputar — klik ikon putar.');
-            });
+            }
         }
 
         /* -----------------------------------------------------------------
@@ -2544,6 +2712,19 @@
             icon.className = nextType === 'text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
         }
 
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const res = String(reader.result || '');
+                    const commaIdx = res.indexOf(',');
+                    resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+                };
+                reader.onerror = () => reject(new Error('Gagal membaca file audio dari perangkat.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
         async function saveGlobalConfigToGitHub() {
             if (!isAdminRoute) return;
             const patInput = document.getElementById('githubPatInput');
@@ -2564,8 +2745,49 @@
             }
 
             try {
+                const headers = {
+                    'Authorization': `Bearer ${pat}`,
+                    'Accept': 'application/vnd.github+json'
+                };
+
+                let vals = getFormInvitationValues();
+                let finalMusicUrl = normalizeRepoMediaPath(vals.musicUrl) || normalizeRepoMediaPath(DEFAULT_INVITATION_DATA.musicUrl);
+
+                if (pendingMusicFile) {
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengunggah audio...</span>';
+                    const extMatch = (pendingMusicFile.name || '').match(/\.([a-z0-9]{2,5})$/i);
+                    const ext = extMatch ? extMatch[1].toLowerCase() : 'mp3';
+                    const repoAudioPath = `../assets/music_${Date.now()}.${ext}`;
+                    const audioBase64 = await readFileAsBase64(pendingMusicFile);
+                    const audioApiUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${repoAudioPath}`;
+
+                    const audioPutRes = await fetch(audioApiUrl, {
+                        method: 'PUT',
+                        headers: { ...headers, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            message: `feat: upload custom background audio (${pendingMusicFile.name})`,
+                            content: audioBase64,
+                            branch: 'main'
+                        })
+                    });
+
+                    if (!audioPutRes.ok) {
+                        const errAudio = await audioPutRes.json().catch(() => ({}));
+                        throw new Error(errAudio.message || `Gagal mengunggah file audio (HTTP ${audioPutRes.status})`);
+                    }
+
+                    finalMusicUrl = repoAudioPath;
+                    const uEl = document.getElementById('editMusicUrl');
+                    if (uEl) uEl.value = repoAudioPath;
+                    pendingMusicFile = null;
+                    setPendingMusicNote('');
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan config.json...</span>';
+                } else if (finalMusicUrl.startsWith('blob:') || finalMusicUrl.startsWith('data:')) {
+                    throw new Error('File audio lokal belum siap diunggah. Pilih ulang file <= 20 MB atau masukkan link .mp3 publik.');
+                }
+
                 applyInvitationValuesToDOM();
-                const vals = getFormInvitationValues();
+                vals = getFormInvitationValues();
                 const payloadObj = {
                     character: selectedCharacterId,
                     groom: vals.groom || DEFAULT_INVITATION_DATA.groom,
@@ -2574,14 +2796,13 @@
                     brideFull: vals.brideFull || DEFAULT_INVITATION_DATA.brideFull,
                     eventDate: vals.dateStr || DEFAULT_INVITATION_DATA.dateStr,
                     countdownTarget: vals.countdownVal || DEFAULT_INVITATION_DATA.countdownTarget,
-                    venue: vals.venue || DEFAULT_INVITATION_DATA.venue
+                    venue: vals.venue || DEFAULT_INVITATION_DATA.venue,
+                    musicTitle: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                    musicSubtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
+                    musicUrl: finalMusicUrl
                 };
 
                 const apiUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/config.json`;
-                const headers = {
-                    'Authorization': `Bearer ${pat}`,
-                    'Accept': 'application/vnd.github+json'
-                };
 
                 let sha = undefined;
                 const getRes = await fetch(`${apiUrl}?ref=main`, { headers });
@@ -2645,7 +2866,10 @@
                 brideFull: (document.getElementById('editBrideFull')?.value || '').trim(),
                 dateStr: (document.getElementById('editEventDate')?.value || '').trim(),
                 countdownVal: document.getElementById('editCountdownTarget')?.value || '',
-                venue: (document.getElementById('editVenueName')?.value || '').trim()
+                venue: (document.getElementById('editVenueName')?.value || '').trim(),
+                musicTitle: (document.getElementById('editMusicTitle')?.value || '').trim(),
+                musicSubtitle: (document.getElementById('editMusicSubtitle')?.value || '').trim(),
+                musicUrl: normalizeRepoMediaPath(document.getElementById('editMusicUrl')?.value || '')
             };
         }
 
@@ -2663,6 +2887,7 @@
             const vals = getFormInvitationValues();
             const guestName = guestOverride !== undefined ? guestOverride.trim() : vals.guest;
             const targetUrl = new URL(getPublicInvitationBaseUrl());
+            const baseMusicUrl = normalizeRepoMediaPath(globalBaselineData.musicUrl);
 
             if (guestName) targetUrl.searchParams.set('to', guestName);
             if (selectedCharacterId && selectedCharacterId !== globalBaselineData.character) targetUrl.searchParams.set('c', selectedCharacterId);
@@ -2673,6 +2898,11 @@
             if (vals.dateStr && vals.dateStr !== globalBaselineData.dateStr) targetUrl.searchParams.set('d', vals.dateStr);
             if (vals.countdownVal && vals.countdownVal !== globalBaselineData.countdownTarget) targetUrl.searchParams.set('t', vals.countdownVal);
             if (vals.venue && vals.venue !== globalBaselineData.venue) targetUrl.searchParams.set('v', vals.venue);
+            if (vals.musicTitle && vals.musicTitle !== globalBaselineData.musicTitle) targetUrl.searchParams.set('mt', vals.musicTitle);
+            if (vals.musicSubtitle && vals.musicSubtitle !== globalBaselineData.musicSubtitle) targetUrl.searchParams.set('ms', vals.musicSubtitle);
+            if (vals.musicUrl && !vals.musicUrl.startsWith('blob:') && !vals.musicUrl.startsWith('data:') && vals.musicUrl !== baseMusicUrl) {
+                targetUrl.searchParams.set('mu', vals.musicUrl);
+            }
 
             return targetUrl.toString();
         }
@@ -2838,6 +3068,11 @@
                     updateCountdown();
                 }
             }
+            applyMusicSettings({
+                title: vals.musicTitle || DEFAULT_INVITATION_DATA.musicTitle,
+                subtitle: vals.musicSubtitle || DEFAULT_INVITATION_DATA.musicSubtitle,
+                url: vals.musicUrl || DEFAULT_INVITATION_DATA.musicUrl
+            }, false);
         }
 
         function saveCustomizations() {
@@ -3100,6 +3335,9 @@
          * ----------------------------------------------------------------- */
         window.addEventListener('DOMContentLoaded', () => {
             syncAdminControls();
+            globalBaselineData.musicUrl = normalizeRepoMediaPath(globalBaselineData.musicUrl);
+            const musicUrlInput = document.getElementById('editMusicUrl');
+            if (musicUrlInput) musicUrlInput.value = normalizeRepoMediaPath(musicUrlInput.value);
             parseGuestNameFromURL();
             loadGlobalConfigFromRepo();
             renderCharacterPickerGrid();
