@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Undangan Pertunangan Afnan &amp; Salsya | Acara Lamaran</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23DB2777'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' fill='%23ffffff'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -819,7 +820,7 @@
 
         <!-- Desktop Botanical Dark Scrims layered ABOVE scenes (z-[5]) for Crisp Readability -->
         <div class="hidden lg:block absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-[#163322]/70 to-transparent z-[5] pointer-events-none"></div>
-        <div class="hidden lg:block absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#163322]/92 via-[#234E36]/75 to-transparent z-[5] pointer-events-none"></div>
+        <div class="hidden lg:block absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#163322]/90 via-[#234E36]/75 to-transparent z-[5] pointer-events-none"></div>
         <div class="hidden lg:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black/25 to-transparent z-[5] pointer-events-none"></div>
 
         <!-- Floating Petals & Pink-Gold Butterflies Canvas (z-[6]) -->
@@ -881,7 +882,7 @@
     <!-- =================================================================== -->
     <!-- 2. FLOATING MUSIC, ENVELOPE REPLAY & CUSTOMIZE BAR                  -->
     <!-- =================================================================== -->
-    <div id="floatingMusicBar" class="fixed top-3.5 left-3.5 right-3.5 sm:right-auto z-50 flex items-center justify-between sm:justify-start gap-2 bg-[#163322]/92 backdrop-blur-md px-2.5 sm:px-3 py-1.5 rounded-full border border-[#F9A8D4]/55 shadow-xl transition-opacity duration-300">
+    <div id="floatingMusicBar" class="fixed top-3.5 left-3.5 right-3.5 sm:right-auto z-50 flex items-center justify-between sm:justify-start gap-2 bg-[#163322]/90 backdrop-blur-md px-2.5 sm:px-3 py-1.5 rounded-full border border-[#F9A8D4]/55 shadow-xl transition-opacity duration-300">
         <div class="flex items-center gap-2 min-w-0">
             <button onclick="toggleMusic()" id="musicToggleBtn" class="w-7 h-7 rounded-full bg-sigerGold hover:bg-sigerGoldDeep text-white flex items-center justify-center shadow-md transition shrink-0" title="Putar / Jeda Nasyid Ya Bahjah Al Akwan" aria-label="Putar atau jeda nasyid">
                 <i id="musicIcon" class="fa-solid fa-play text-xs pl-0.5"></i>
@@ -906,7 +907,7 @@
                 <i class="fa-solid fa-upload text-[9px] text-[#FBCFE8]"></i>
                 <input type="file" id="localAudioFileInput" accept="audio/*" class="hidden" onchange="loadUserLocalAudio(event)">
             </label>
-            <button onclick="openCustomizeModal()" class="px-2.5 py-1 rounded-full bg-sigerGold/35 hover:bg-sigerGold/55 text-[10px] font-sans font-semibold text-white transition flex items-center gap-1 border border-[#F9A8D4]/55" title="Ubah Data Undangan (Nama/Tanggal)">
+            <button id="customizeTriggerBtn" onclick="openCustomizeModal()" class="hidden px-2.5 py-1 rounded-full bg-sigerGold/35 hover:bg-sigerGold/55 text-[10px] font-sans font-semibold text-white transition flex items-center gap-1 border border-[#F9A8D4]/55" title="Kelola Tamu &amp; Ubah Data Undangan">
                 <i class="fa-solid fa-sliders text-[9px]"></i>
                 <span>Ubah</span>
             </button>
@@ -1479,51 +1480,108 @@
     </div>
 
     <div id="customizeModal" class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if(event.target === this) closeCustomizeModal()">
-        <div class="bg-[#FFF9FB] rounded-3xl p-5 max-w-sm w-full space-y-3.5 shadow-2xl border border-borderGold">
-            <div class="flex items-center justify-between border-b border-borderGold/60 pb-2">
+        <div class="bg-[#FFF9FB] rounded-3xl p-5 max-w-md w-full space-y-3.5 shadow-2xl border border-borderGold">
+            <div class="flex items-center justify-between border-b border-borderGold/60 pb-2.5">
                 <h3 class="font-serif text-lg font-bold text-sonokeling flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-sigerGold"></i>
-                    <span>Ubah Data Undangan</span>
+                    <span>Kelola Tamu &amp; Ubah Data</span>
                 </h3>
-                <button onclick="closeCustomizeModal()" class="text-sonokelingSoft hover:text-sonokeling" aria-label="Tutup">
+                <button onclick="closeCustomizeModal()" class="text-sonokelingSoft hover:text-sonokeling w-7 h-7 rounded-full hover:bg-melatiWarm flex items-center justify-center transition" aria-label="Tutup">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
 
-            <div class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Nama Panggilan Pria</label>
-                    <input id="editGroomName" type="text" value="Afnan" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+            <div class="space-y-3 max-h-[68vh] overflow-y-auto pr-1">
+                <!-- BAGIAN 1: PEMBUAT LINK UNDANGAN PER NAMA TAMU -->
+                <div class="rounded-2xl bg-melati border border-borderGold p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-sigerGoldDeep flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus text-[10px]"></i>
+                            <span>Buat Link Khusus Tamu</span>
+                        </span>
+                        <span class="font-sans text-[9px] text-parahyangan font-semibold bg-parahyanganLight px-2 py-0.5 rounded-full border border-parahyangan/20">Mode Admin</span>
+                    </div>
+
+                    <div>
+                        <label for="editGuestName" class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase mb-1">Nama Tamu Undangan</label>
+                        <input id="editGuestName" type="text" value="" placeholder="Contoh: Bapak Budi Sunjaya &amp; Keluarga"
+                               oninput="updateGeneratedGuestLink(true)"
+                               class="w-full px-3 py-2 rounded-xl border border-borderGold bg-white font-serif text-sm text-sonokeling focus:border-sigerGold outline-none" />
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-borderGold/80 p-2.5 space-y-2">
+                        <label for="generatedGuestLink" class="block font-sans text-[9.5px] font-bold uppercase tracking-wider text-sonokelingSoft">Link Undangan Siap Sebar:</label>
+                        <input id="generatedGuestLink" type="text" readonly onclick="this.select()"
+                               class="w-full px-2.5 py-1.5 rounded-lg bg-melati/60 border border-borderGold/60 font-sans text-[11px] text-sonokeling select-all outline-none" />
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="copyGeneratedGuestLink()" class="py-2 px-3 rounded-xl bg-sigerGold hover:bg-sigerGoldDeep text-white font-sans text-[11px] font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Link</span>
+                            </button>
+                            <button type="button" onclick="shareGuestViaWhatsApp()" class="py-2 px-3 rounded-xl bg-parahyangan hover:bg-parahyanganDeep text-white font-sans text-[11px] font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-xs"></i>
+                                <span>Kirim WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="recentGuestLinksWrap" class="hidden space-y-1.5 pt-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans text-[9.5px] font-bold uppercase tracking-wider text-sonokelingSoft">Riwayat Link Tamu:</span>
+                            <button type="button" onclick="clearSavedGuestLinks()" class="font-sans text-[9.5px] text-sigerGoldDeep hover:underline">Hapus</button>
+                        </div>
+                        <div id="recentGuestLinksList" class="space-y-1 max-h-28 overflow-y-auto pr-0.5"></div>
+                    </div>
                 </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Nama Lengkap Pria</label>
-                    <input id="editGroomFull" type="text" value="Afnan Yusuf" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
-                </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Nama Panggilan Wanita</label>
-                    <input id="editBrideName" type="text" value="Salsya" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
-                </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Nama Lengkap Wanita</label>
-                    <input id="editBrideFull" type="text" value="Salsya Haerani" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
-                </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Hari &amp; Tanggal</label>
-                    <input id="editEventDate" type="text" value="Minggu, 03 Januari 2027" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
-                </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Target Hitung Mundur</label>
-                    <input id="editCountdownTarget" type="datetime-local" value="2027-01-03T09:00" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-xs focus:border-sigerGold outline-none" />
-                </div>
-                <div>
-                    <label class="block font-sans text-[10px] font-semibold text-sonokelingSoft uppercase">Tempat / Lokasi</label>
-                    <input id="editVenueName" type="text" value="Cisaga, Kabupaten Ciamis, Jawa Barat" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
-                </div>
+
+                <!-- BAGIAN 2: UBAH DATA MEMPELAI & ACARA (OPSIONAL) -->
+                <details class="rounded-2xl bg-white border border-borderGold/80 p-3 space-y-2.5 group">
+                    <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-sonokeling select-none">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square text-sigerGold text-xs"></i>
+                            <span>Ubah Data Pasangan &amp; Acara</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-sonokelingSoft group-open:rotate-180 transition-transform"></i>
+                    </summary>
+
+                    <div class="space-y-2 pt-2 border-t border-borderGold/40">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Panggilan Pria</label>
+                                <input id="editGroomName" type="text" value="Afnan" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                            </div>
+                            <div>
+                                <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Panggilan Wanita</label>
+                                <input id="editBrideName" type="text" value="Salsya" oninput="updateGeneratedGuestLink(false)" class="w-full px-2.5 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Nama Lengkap Pria</label>
+                            <input id="editGroomFull" type="text" value="Afnan Yusuf" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Nama Lengkap Wanita</label>
+                            <input id="editBrideFull" type="text" value="Salsya Haerani" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Hari &amp; Tanggal</label>
+                            <input id="editEventDate" type="text" value="Minggu, 03 Januari 2027" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Target Hitung Mundur</label>
+                            <input id="editCountdownTarget" type="datetime-local" value="2027-01-03T09:00" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-sans text-xs focus:border-sigerGold outline-none" />
+                        </div>
+                        <div>
+                            <label class="block font-sans text-[9.5px] font-semibold text-sonokelingSoft uppercase">Tempat / Lokasi</label>
+                            <input id="editVenueName" type="text" value="Cisaga, Kabupaten Ciamis, Jawa Barat" oninput="updateGeneratedGuestLink(false)" class="w-full px-3 py-1.5 rounded-xl border border-borderGold/80 bg-white font-serif text-sm focus:border-sigerGold outline-none" />
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="pt-2 border-t border-borderGold/60 flex items-center justify-end gap-2">
                 <button onclick="closeCustomizeModal()" class="px-4 py-2 rounded-full bg-melatiWarm hover:bg-borderGold/40 text-sonokeling font-sans text-xs">
-                    Batal
+                    Tutup
                 </button>
                 <button onclick="saveCustomizations()" class="px-5 py-2 rounded-full bg-sigerGold hover:bg-sigerGoldDeep text-white font-sans text-xs font-semibold shadow-md">
                     Simpan Perubahan
@@ -1907,17 +1965,64 @@
         });
 
         /* -----------------------------------------------------------------
-         * URL PARAMETER GUEST NAME PARSER (?to=Nama+Tamu)
+         * ADMIN ROUTE (/1Bnutaufiq) & URL PARAMETER HYDRATION (?to=Nama+Tamu)
          * ----------------------------------------------------------------- */
+        const DEFAULT_INVITATION_DATA = {
+            guest: 'Bapak / Ibu / Saudara/i Tercinta',
+            groom: 'Afnan',
+            groomFull: 'Afnan Yusuf',
+            bride: 'Salsya',
+            brideFull: 'Salsya Haerani',
+            dateStr: 'Minggu, 03 Januari 2027',
+            countdownTarget: '2027-01-03T09:00',
+            venue: 'Cisaga, Kabupaten Ciamis, Jawa Barat'
+        };
+
+        const normalizedRoutePath = window.location.pathname.replace(/\/+$/, '');
+        const isAdminRoute = /(?:^|\/)1Bnutaufiq(?:\/index\.html)?$/i.test(normalizedRoutePath)
+            || new URLSearchParams(window.location.search).get('page') === '1Bnutaufiq';
+
+        function syncAdminControls() {
+            const btn = document.getElementById('customizeTriggerBtn');
+            if (btn) btn.classList.toggle('hidden', !isAdminRoute);
+        }
+
+        function setGuestNameOnPage(name) {
+            const finalName = (name || '').trim() || DEFAULT_INVITATION_DATA.guest;
+            ['guestReceiverNameCover', 'guestReceiverNamePage', 'guestReceiverNameDesktop'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = finalName;
+            });
+        }
+
         function parseGuestNameFromURL() {
             const urlParams = new URLSearchParams(window.location.search);
             const guest = urlParams.get('to') || urlParams.get('u');
-            const decodedName = guest ? decodeURIComponent(guest.replace(/\+/g, ' ')) : 'Bapak / Ibu / Saudara/i Tercinta';
+            const decodedGuest = guest ? decodeURIComponent(guest.replace(/\+/g, ' ')).trim() : '';
+            setGuestNameOnPage(decodedGuest || DEFAULT_INVITATION_DATA.guest);
 
-            ['guestReceiverNameCover', 'guestReceiverNamePage', 'guestReceiverNameDesktop'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = decodedName;
+            const guestInput = document.getElementById('editGuestName');
+            if (guestInput && decodedGuest) guestInput.value = decodedGuest;
+
+            const overrides = [
+                ['g', 'editGroomName'],
+                ['gf', 'editGroomFull'],
+                ['b', 'editBrideName'],
+                ['bf', 'editBrideFull'],
+                ['d', 'editEventDate'],
+                ['t', 'editCountdownTarget'],
+                ['v', 'editVenueName']
+            ];
+            let hasCustomOverride = false;
+            overrides.forEach(([param, inputId]) => {
+                const val = urlParams.get(param);
+                const el = document.getElementById(inputId);
+                if (val && el) {
+                    el.value = val;
+                    hasCustomOverride = true;
+                }
             });
+            if (hasCustomOverride) applyInvitationValuesToDOM();
         }
 
         /* -----------------------------------------------------------------
@@ -2179,26 +2284,19 @@
             }
         }
 
-        function swapImageLocally(event, imgId) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const target = document.getElementById(imgId);
-                if (target) target.src = e.target.result;
-                showToast('Foto parantos hasil digentos ✨');
-            };
-            reader.readAsDataURL(file);
-        }
-
         /* -----------------------------------------------------------------
-         * CUSTOMIZE MODAL
+         * ADMIN CUSTOMIZE MODAL & PER-GUEST LINK GENERATOR (/1Bnutaufiq)
          * ----------------------------------------------------------------- */
+        const GUEST_LINKS_STORAGE_KEY = 'khitbah_guest_links_v1';
+
         function openCustomizeModal() {
+            if (!isAdminRoute) return;
             const modal = document.getElementById('customizeModal');
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                updateGeneratedGuestLink(false);
+                renderSavedGuestLinks();
             }
         }
 
@@ -2215,52 +2313,218 @@
             if (el) el.textContent = val;
         }
 
-        function saveCustomizations() {
-            const groom = document.getElementById('editGroomName').value.trim();
-            const bride = document.getElementById('editBrideName').value.trim();
-            const groomFull = document.getElementById('editGroomFull').value.trim();
-            const brideFull = document.getElementById('editBrideFull').value.trim();
-            const dateStr = document.getElementById('editEventDate').value.trim();
-            const countdownVal = document.getElementById('editCountdownTarget').value;
-            const venue = document.getElementById('editVenueName').value.trim();
+        function getFormInvitationValues() {
+            return {
+                guest: (document.getElementById('editGuestName')?.value || '').trim(),
+                groom: (document.getElementById('editGroomName')?.value || '').trim(),
+                groomFull: (document.getElementById('editGroomFull')?.value || '').trim(),
+                bride: (document.getElementById('editBrideName')?.value || '').trim(),
+                brideFull: (document.getElementById('editBrideFull')?.value || '').trim(),
+                dateStr: (document.getElementById('editEventDate')?.value || '').trim(),
+                countdownVal: document.getElementById('editCountdownTarget')?.value || '',
+                venue: (document.getElementById('editVenueName')?.value || '').trim()
+            };
+        }
 
-            if (groom) {
-                setText('displayCoverGroom', groom);
-                setText('displayShowcaseGroom', groom);
-                setText('coverInnerGroom', groom);
+        function getPublicInvitationBaseUrl() {
+            const url = new URL(window.location.href);
+            url.search = '';
+            url.hash = '';
+            url.pathname = url.pathname
+                .replace(/\/1Bnutaufiq(?:\/index\.html)?\/?$/i, '/')
+                .replace(/\/index\.html$/i, '/');
+            return url.toString();
+        }
+
+        function buildGuestInviteUrl(guestOverride) {
+            const vals = getFormInvitationValues();
+            const guestName = guestOverride !== undefined ? guestOverride.trim() : vals.guest;
+            const targetUrl = new URL(getPublicInvitationBaseUrl());
+
+            if (guestName) targetUrl.searchParams.set('to', guestName);
+            if (vals.groom && vals.groom !== DEFAULT_INVITATION_DATA.groom) targetUrl.searchParams.set('g', vals.groom);
+            if (vals.groomFull && vals.groomFull !== DEFAULT_INVITATION_DATA.groomFull) targetUrl.searchParams.set('gf', vals.groomFull);
+            if (vals.bride && vals.bride !== DEFAULT_INVITATION_DATA.bride) targetUrl.searchParams.set('b', vals.bride);
+            if (vals.brideFull && vals.brideFull !== DEFAULT_INVITATION_DATA.brideFull) targetUrl.searchParams.set('bf', vals.brideFull);
+            if (vals.dateStr && vals.dateStr !== DEFAULT_INVITATION_DATA.dateStr) targetUrl.searchParams.set('d', vals.dateStr);
+            if (vals.countdownVal && vals.countdownVal !== DEFAULT_INVITATION_DATA.countdownTarget) targetUrl.searchParams.set('t', vals.countdownVal);
+            if (vals.venue && vals.venue !== DEFAULT_INVITATION_DATA.venue) targetUrl.searchParams.set('v', vals.venue);
+
+            return targetUrl.toString();
+        }
+
+        function updateGeneratedGuestLink(syncPreviewGuest = false) {
+            const linkEl = document.getElementById('generatedGuestLink');
+            if (linkEl) linkEl.value = buildGuestInviteUrl();
+            if (syncPreviewGuest) {
+                const vals = getFormInvitationValues();
+                setGuestNameOnPage(vals.guest || DEFAULT_INVITATION_DATA.guest);
             }
-            if (bride) {
-                setText('displayCoverBride', bride);
-                setText('displayShowcaseBride', bride);
-                setText('coverInnerBride', bride);
+        }
+
+        function readSavedGuestLinks() {
+            try {
+                const raw = localStorage.getItem(GUEST_LINKS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
             }
-            if (groom && bride) {
-                setText('displayDateCoupleNames', `${groom} & ${bride}`);
-                setText('displayPairHeading', `${groom} & ${bride}`);
+        }
+
+        function rememberGuestLink(guestName, inviteUrl) {
+            if (!guestName) return;
+            try {
+                const list = readSavedGuestLinks().filter(item => item.name.toLowerCase() !== guestName.toLowerCase());
+                list.unshift({ name: guestName, url: inviteUrl });
+                localStorage.setItem(GUEST_LINKS_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+                renderSavedGuestLinks();
+            } catch {
+                // ignore storage limits
             }
-            if (groomFull) setText('displayProfileGroom', groomFull);
-            if (brideFull) setText('displayProfileBride', brideFull);
-            if (dateStr) {
-                setText('displayCoverDate', dateStr);
-                setText('displayShowcaseDate', dateStr);
-                setText('displayEventDateMain', dateStr);
+        }
+
+        function renderSavedGuestLinks() {
+            const wrap = document.getElementById('recentGuestLinksWrap');
+            const listEl = document.getElementById('recentGuestLinksList');
+            if (!wrap || !listEl) return;
+
+            const items = readSavedGuestLinks();
+            if (!items.length) {
+                wrap.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
             }
-            if (venue) {
-                setText('displayCoverVenue', venue);
-                setText('displayShowcaseVenue', venue);
-                setText('displayEventVenue', venue);
-                setText('displayClosingVenue', venue);
+
+            wrap.classList.remove('hidden');
+            listEl.innerHTML = '';
+            items.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-borderGold/60 text-left';
+
+                const meta = document.createElement('div');
+                meta.className = 'min-w-0 flex-1';
+                const nameEl = document.createElement('p');
+                nameEl.className = 'font-serif text-xs font-bold text-sonokeling truncate';
+                nameEl.textContent = item.name;
+                const urlEl = document.createElement('p');
+                urlEl.className = 'font-sans text-[9px] text-sonokelingSoft truncate';
+                urlEl.textContent = item.url;
+                meta.appendChild(nameEl);
+                meta.appendChild(urlEl);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-melatiWarm hover:bg-sigerGold hover:text-white text-sigerGoldDeep font-sans text-[10px] font-semibold transition';
+                copyBtn.textContent = 'Salin';
+                copyBtn.onclick = () => copyTextToClipboard(item.url, `Link untuk ${item.name} disalin! ✨`);
+
+                row.appendChild(meta);
+                row.appendChild(copyBtn);
+                listEl.appendChild(row);
+            });
+        }
+
+        function clearSavedGuestLinks() {
+            try { localStorage.removeItem(GUEST_LINKS_STORAGE_KEY); } catch {}
+            renderSavedGuestLinks();
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            if (!text) return;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
             }
-            if (countdownVal) {
-                const parsed = new Date(countdownVal);
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); } catch {}
+            document.body.removeChild(ta);
+            showToast(successMsg);
+        }
+
+        function copyGeneratedGuestLink() {
+            const vals = getFormInvitationValues();
+            const linkUrl = buildGuestInviteUrl();
+            const linkEl = document.getElementById('generatedGuestLink');
+            if (linkEl) linkEl.value = linkUrl;
+            if (vals.guest) rememberGuestLink(vals.guest, linkUrl);
+            copyTextToClipboard(
+                linkUrl,
+                vals.guest ? `Link untuk ${vals.guest} berhasil disalin! ✨` : 'Link undangan berhasil disalin! ✨'
+            );
+        }
+
+        function shareGuestViaWhatsApp() {
+            const vals = getFormInvitationValues();
+            const linkUrl = buildGuestInviteUrl();
+            if (vals.guest) rememberGuestLink(vals.guest, linkUrl);
+            const sapaan = vals.guest || 'Bapak/Ibu/Saudara/i';
+            const couple = `${vals.groom || 'Afnan'} & ${vals.bride || 'Salsya'}`;
+            const dateStr = vals.dateStr || DEFAULT_INVITATION_DATA.dateStr;
+            const venueStr = vals.venue || DEFAULT_INVITATION_DATA.venue;
+            const msg = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${sapaan}*,\nDengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menghadiri acara pertunangan *${couple}* pada:\n\nHari/Tanggal: ${dateStr}\nLokasi: ${venueStr}\n\nBuka undangan digital Anda melalui tautan berikut:\n${linkUrl}\n\nMerupakan suatu kehormatan bagi kami apabila Anda berkenan hadir. Terima kasih.`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function applyInvitationValuesToDOM() {
+            const vals = getFormInvitationValues();
+
+            if (vals.guest) setGuestNameOnPage(vals.guest);
+            if (vals.groom) {
+                setText('displayCoverGroom', vals.groom);
+                setText('displayShowcaseGroom', vals.groom);
+                setText('coverInnerGroom', vals.groom);
+            }
+            if (vals.bride) {
+                setText('displayCoverBride', vals.bride);
+                setText('displayShowcaseBride', vals.bride);
+                setText('coverInnerBride', vals.bride);
+            }
+            if (vals.groom && vals.bride) {
+                setText('displayDateCoupleNames', `${vals.groom} & ${vals.bride}`);
+                setText('displayPairHeading', `${vals.groom} & ${vals.bride}`);
+            }
+            if (vals.groomFull) setText('displayProfileGroom', vals.groomFull);
+            if (vals.brideFull) setText('displayProfileBride', vals.brideFull);
+            if (vals.dateStr) {
+                setText('displayCoverDate', vals.dateStr);
+                setText('displayShowcaseDate', vals.dateStr);
+                setText('displayEventDateMain', vals.dateStr);
+            }
+            if (vals.venue) {
+                setText('displayCoverVenue', vals.venue);
+                setText('displayShowcaseVenue', vals.venue);
+                setText('displayEventVenue', vals.venue);
+                setText('displayClosingVenue', vals.venue);
+            }
+            if (vals.countdownVal) {
+                const parsed = new Date(vals.countdownVal);
                 if (!Number.isNaN(parsed.getTime())) {
                     eventDate = parsed;
                     updateCountdown();
                 }
             }
+        }
 
+        function saveCustomizations() {
+            if (!isAdminRoute) return;
+            const vals = getFormInvitationValues();
+            applyInvitationValuesToDOM();
+            const linkUrl = buildGuestInviteUrl();
+            if (vals.guest) rememberGuestLink(vals.guest, linkUrl);
+            updateGeneratedGuestLink(false);
             closeCustomizeModal();
-            showToast('Data undangan berhasil diperbarui! ✨');
+            showToast('Data undangan & link tamu diperbarui! ✨');
         }
 
         /* -----------------------------------------------------------------
@@ -2511,7 +2775,9 @@
          * INITIALIZATION
          * ----------------------------------------------------------------- */
         window.addEventListener('DOMContentLoaded', () => {
+            syncAdminControls();
             parseGuestNameFromURL();
+            updateGeneratedGuestLink(false);
             updateDockAndCounter(0);
             initParticles();
             initCardMicroTilt();
