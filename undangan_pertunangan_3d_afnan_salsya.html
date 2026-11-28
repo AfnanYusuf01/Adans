@@ -1076,7 +1076,7 @@
 
                             <!-- Avatar Pasangan dalam Ruang Aman di Bawah Kubah -->
                             <div class="flex-1 min-h-0 w-full pt-5 px-4 flex items-end justify-center relative z-10">
-                                <img src="assets/avatar_couple_hero.webp" alt="Ilustrasi Pasangan Afnan dan Salsya"
+                                <img id="heroCoupleAvatarImg" src="assets/avatar_couple_hero.webp" alt="Ilustrasi Pasangan Afnan dan Salsya"
                                      class="p0-avatar max-h-full max-w-[84%] w-auto h-auto object-contain object-bottom mix-blend-multiply select-none" />
                             </div>
 
@@ -1201,7 +1201,7 @@
 
                 <!-- Pemutar Nasyid Ringkas (Hijau Botani + Aksen Pink) -->
                 <div class="p1-player-card tilt-card gold-sheen-surface rounded-2xl bg-parahyangan text-white p-2.5 px-3.5 border border-[#F9A8D4]/70 shadow-xl flex items-center gap-3 text-left">
-                    <img src="assets/avatar_couple_hero.webp" alt="Ilustrasi Afnan & Salsya" class="w-11 h-11 rounded-xl object-cover object-[50%_16%] bg-[#FCF2F0] border border-[#F9A8D4]/70 shrink-0" />
+                    <img id="inlinePlayerAvatarImg" src="assets/avatar_couple_hero.webp" alt="Ilustrasi Afnan & Salsya" class="w-11 h-11 rounded-xl object-cover object-[50%_16%] bg-[#FCF2F0] border border-[#F9A8D4]/70 shrink-0" />
                     <div class="flex-1 min-w-0">
                         <p id="inlineMusicTitle" class="font-serif text-sm font-bold text-white leading-tight truncate">Ya Bahjah Al Akwan</p>
                         <p class="font-sans text-[9.5px] text-sigerGoldLight truncate">Nasyid Vokal Saja • Tanpa Musik</p>
@@ -1534,7 +1534,19 @@
                     </div>
                 </div>
 
-                <!-- BAGIAN 2: UBAH DATA MEMPELAI & ACARA (OPSIONAL) -->
+                <!-- BAGIAN 2: PILIH KARAKTER AVATAR PASANGAN (6 PILIHAN) -->
+                <div class="rounded-2xl bg-white border border-borderGold/85 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-sonokeling flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sigerGold text-xs"></i>
+                            <span>Pilih Karakter Pasangan</span>
+                        </span>
+                        <span id="selectedCharacterLabel" class="font-sans text-[9px] font-semibold text-sigerGoldDeep bg-melati px-2 py-0.5 rounded-full border border-borderGold">Kebaya Pink</span>
+                    </div>
+                    <div id="characterPickerGrid" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <!-- BAGIAN 3: UBAH DATA MEMPELAI & ACARA (OPSIONAL) -->
                 <details class="rounded-2xl bg-white border border-borderGold/80 p-3 space-y-2.5 group">
                     <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-sonokeling select-none">
                         <span class="flex items-center gap-1.5">
@@ -1577,6 +1589,35 @@
                         </div>
                     </div>
                 </details>
+
+                <!-- BAGIAN 4: SIMPAN GLOBAL KE GITHUB (AGAR BERLAKU UNTUK SEMUA LINK) -->
+                <details class="rounded-2xl bg-parahyanganLight/70 border border-parahyangan/25 p-3 space-y-2.5 group">
+                    <summary class="cursor-pointer list-none flex items-center justify-between font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-parahyangan select-none">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-globe text-parahyangan text-xs"></i>
+                            <span>Terapkan Global ke Semua Pengunjung (PAT)</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-parahyangan group-open:rotate-180 transition-transform"></i>
+                    </summary>
+
+                    <div class="space-y-2 pt-2 border-t border-parahyangan/15 text-left">
+                        <p class="font-sans text-[10px] text-sonokelingSoft leading-relaxed">
+                            Masukkan Fine-Grained GitHub PAT (izin <code class="bg-white px-1 rounded">Contents: Read &amp; Write</code> khusus repo <b>AfnanYusuf01/Adans</b>) agar perubahan karakter, nama &amp; jadwal langsung memperbarui <code class="bg-white px-1 rounded">config.json</code> untuk semua tamu. PAT hanya disimpan di browser ini.
+                        </p>
+                        <div class="relative">
+                            <input id="githubPatInput" type="password" placeholder="github_pat_..." autocomplete="off"
+                                   class="w-full pl-3 pr-9 py-1.5 rounded-xl border border-parahyangan/30 bg-white font-sans text-xs text-sonokeling focus:border-parahyangan outline-none" />
+                            <button type="button" onclick="togglePatVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sonokelingSoft hover:text-sonokeling text-xs" aria-label="Tampilkan atau sembunyikan token">
+                                <i id="patEyeIcon" class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <button type="button" id="saveGlobalGithubBtn" onclick="saveGlobalConfigToGitHub()"
+                                class="w-full py-2 px-3 rounded-xl bg-parahyangan hover:bg-parahyanganDeep text-white font-sans text-[11px] font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Simpan Global ke GitHub (config.json)</span>
+                        </button>
+                    </div>
+                </details>
             </div>
 
             <div class="pt-2 border-t border-borderGold/60 flex items-center justify-end gap-2">
@@ -1584,7 +1625,7 @@
                     Tutup
                 </button>
                 <button onclick="saveCustomizations()" class="px-5 py-2 rounded-full bg-sigerGold hover:bg-sigerGoldDeep text-white font-sans text-xs font-semibold shadow-md">
-                    Simpan Perubahan
+                    Terapkan Pratinjau
                 </button>
             </div>
         </div>
@@ -1965,9 +2006,71 @@
         });
 
         /* -----------------------------------------------------------------
-         * ADMIN ROUTE (/1Bnutaufiq) & URL PARAMETER HYDRATION (?to=Nama+Tamu)
+         * ADMIN ROUTE (/1Bnutaufiq), GLOBAL CONFIG.JSON & 6 CHARACTER PACKS
          * ----------------------------------------------------------------- */
+        const GITHUB_REPO_OWNER = 'AfnanYusuf01';
+        const GITHUB_REPO_NAME = 'Adans';
+        const GITHUB_PAT_STORAGE_KEY = 'khitbah_github_pat_v1';
+
+        const CHARACTER_PACKS = {
+            '1': {
+                id: '1',
+                name: 'Kebaya Pink',
+                desc: 'Hijab Lilit & Batik',
+                hero: 'assets/avatar_couple_hero.webp',
+                groom: 'assets/avatar_afnan.webp',
+                bride: 'assets/avatar_salsya.webp',
+                moments: ['assets/avatar_moment_1.webp', 'assets/avatar_moment_2.webp', 'assets/avatar_moment_3.webp', 'assets/avatar_moment_4.webp']
+            },
+            '2': {
+                id: '2',
+                name: 'Syar\u2019i Rose',
+                desc: 'Hijab Besar & Koko',
+                hero: 'assets/chars/c2_hero.webp',
+                groom: 'assets/chars/c2_afnan.webp',
+                bride: 'assets/chars/c2_salsya.webp',
+                moments: ['assets/chars/c2_m1.webp', 'assets/chars/c2_m2.webp', 'assets/chars/c2_m3.webp', 'assets/chars/c2_m4.webp']
+            },
+            '3': {
+                id: '3',
+                name: 'Syar\u2019i Blush',
+                desc: 'Hijab Besar & Batik',
+                hero: 'assets/chars/c3_hero.webp',
+                groom: 'assets/chars/c3_afnan.webp',
+                bride: 'assets/chars/c3_salsya.webp',
+                moments: ['assets/chars/c3_m1.webp', 'assets/chars/c3_m2.webp', 'assets/chars/c3_m3.webp', 'assets/chars/c3_m4.webp']
+            },
+            '4': {
+                id: '4',
+                name: 'Adat Sunda',
+                desc: 'Beskap & Melati',
+                hero: 'assets/chars/c4_hero.webp',
+                groom: 'assets/chars/c4_afnan.webp',
+                bride: 'assets/chars/c4_salsya.webp',
+                moments: ['assets/chars/c4_m1.webp', 'assets/chars/c4_m2.webp', 'assets/chars/c4_m3.webp', 'assets/chars/c4_m4.webp']
+            },
+            '5': {
+                id: '5',
+                name: 'Kasual Taman',
+                desc: 'Linen & Gamis Pink',
+                hero: 'assets/chars/c5_hero.webp',
+                groom: 'assets/chars/c5_afnan.webp',
+                bride: 'assets/chars/c5_salsya.webp',
+                moments: ['assets/chars/c5_m1.webp', 'assets/chars/c5_m2.webp', 'assets/chars/c5_m3.webp', 'assets/chars/c5_m4.webp']
+            },
+            '6': {
+                id: '6',
+                name: 'Klasik Krem',
+                desc: 'Kebaya Krem & Batik',
+                hero: 'assets/chars/c6_hero.webp',
+                groom: 'assets/chars/c6_afnan.webp',
+                bride: 'assets/chars/c6_salsya.webp',
+                moments: ['assets/chars/c6_m1.webp', 'assets/chars/c6_m2.webp', 'assets/chars/c6_m3.webp', 'assets/chars/c6_m4.webp']
+            }
+        };
+
         const DEFAULT_INVITATION_DATA = {
+            character: '1',
             guest: 'Bapak / Ibu / Saudara/i Tercinta',
             groom: 'Afnan',
             groomFull: 'Afnan Yusuf',
@@ -1977,6 +2080,9 @@
             countdownTarget: '2027-01-03T09:00',
             venue: 'Cisaga, Kabupaten Ciamis, Jawa Barat'
         };
+
+        let globalBaselineData = { ...DEFAULT_INVITATION_DATA };
+        let selectedCharacterId = DEFAULT_INVITATION_DATA.character;
 
         const normalizedRoutePath = window.location.pathname.replace(/\/+$/, '');
         const isAdminRoute = /(?:^|\/)1Bnutaufiq(?:\/index\.html)?$/i.test(normalizedRoutePath)
@@ -1995,6 +2101,125 @@
             });
         }
 
+        function applyCharacterPack(charId, updateLinkPreview = false) {
+            const pack = CHARACTER_PACKS[String(charId)] || CHARACTER_PACKS['1'];
+            selectedCharacterId = pack.id;
+
+            const setImg = (id, src) => {
+                const el = document.getElementById(id);
+                if (el && el.getAttribute('src') !== src) el.src = src;
+            };
+            setImg('heroCoupleAvatarImg', pack.hero);
+            setImg('inlinePlayerAvatarImg', pack.hero);
+            setImg('groomAvatarImg', pack.groom);
+            setImg('brideAvatarImg', pack.bride);
+            setImg('galleryPhoto1', pack.moments[0]);
+            setImg('galleryPhoto2', pack.moments[1]);
+            setImg('galleryPhoto3', pack.moments[2]);
+            setImg('galleryPhoto4', pack.moments[3]);
+
+            const badge = document.getElementById('selectedCharacterLabel');
+            if (badge) badge.textContent = pack.name;
+            renderCharacterPickerGrid();
+
+            if (updateLinkPreview) updateGeneratedGuestLink(false);
+        }
+
+        function renderCharacterPickerGrid() {
+            const grid = document.getElementById('characterPickerGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            Object.values(CHARACTER_PACKS).forEach((pack) => {
+                const isSelected = pack.id === selectedCharacterId;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => applyCharacterPack(pack.id, true);
+                card.className = isSelected
+                    ? 'relative flex flex-col items-center p-1.5 rounded-xl border-2 border-sigerGold bg-melati shadow-sm transition text-center'
+                    : 'relative flex flex-col items-center p-1.5 rounded-xl border border-borderGold/70 bg-white hover:border-sigerGold/60 hover:bg-melati/40 transition text-center';
+
+                if (isSelected) {
+                    const check = document.createElement('span');
+                    check.className = 'absolute top-1 right-1 w-4 h-4 rounded-full bg-sigerGold text-white flex items-center justify-center text-[8px] shadow';
+                    check.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    card.appendChild(check);
+                }
+
+                const thumbWrap = document.createElement('div');
+                thumbWrap.className = 'w-full aspect-square rounded-lg overflow-hidden bg-[#FCF2F0] mb-1 flex items-end justify-center p-0.5';
+                const img = document.createElement('img');
+                img.src = pack.hero;
+                img.alt = pack.name;
+                img.className = 'w-full h-full object-contain mix-blend-multiply';
+                thumbWrap.appendChild(img);
+
+                const title = document.createElement('span');
+                title.className = 'font-sans text-[9.5px] font-bold text-sonokeling leading-tight block truncate w-full';
+                title.textContent = pack.name;
+
+                const sub = document.createElement('span');
+                sub.className = 'font-sans text-[8px] text-sonokelingSoft leading-tight block truncate w-full';
+                sub.textContent = pack.desc;
+
+                card.appendChild(thumbWrap);
+                card.appendChild(title);
+                card.appendChild(sub);
+                grid.appendChild(card);
+            });
+        }
+
+        function applyGlobalConfigObject(cfg, skipUrlParams = false) {
+            if (!cfg || typeof cfg !== 'object') return;
+            globalBaselineData = {
+                ...DEFAULT_INVITATION_DATA,
+                character: cfg.character ? String(cfg.character) : DEFAULT_INVITATION_DATA.character,
+                groom: cfg.groom || DEFAULT_INVITATION_DATA.groom,
+                groomFull: cfg.groomFull || DEFAULT_INVITATION_DATA.groomFull,
+                bride: cfg.bride || DEFAULT_INVITATION_DATA.bride,
+                brideFull: cfg.brideFull || DEFAULT_INVITATION_DATA.brideFull,
+                dateStr: cfg.eventDate || DEFAULT_INVITATION_DATA.dateStr,
+                countdownTarget: cfg.countdownTarget || DEFAULT_INVITATION_DATA.countdownTarget,
+                venue: cfg.venue || DEFAULT_INVITATION_DATA.venue
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const setFieldIfNotOverridden = (inputId, urlKey, val) => {
+                const el = document.getElementById(inputId);
+                if (!el) return;
+                if (skipUrlParams || !urlParams.get(urlKey)) {
+                    el.value = val;
+                }
+            };
+            setFieldIfNotOverridden('editGroomName', 'g', globalBaselineData.groom);
+            setFieldIfNotOverridden('editGroomFull', 'gf', globalBaselineData.groomFull);
+            setFieldIfNotOverridden('editBrideName', 'b', globalBaselineData.bride);
+            setFieldIfNotOverridden('editBrideFull', 'bf', globalBaselineData.brideFull);
+            setFieldIfNotOverridden('editEventDate', 'd', globalBaselineData.dateStr);
+            setFieldIfNotOverridden('editCountdownTarget', 't', globalBaselineData.countdownTarget);
+            setFieldIfNotOverridden('editVenueName', 'v', globalBaselineData.venue);
+
+            if (skipUrlParams || !urlParams.get('c')) {
+                applyCharacterPack(globalBaselineData.character, false);
+            }
+            applyInvitationValuesToDOM();
+            updateGeneratedGuestLink(false);
+        }
+
+        async function loadGlobalConfigFromRepo() {
+            if (window.location.protocol === 'file:') return;
+            try {
+                const cfgUrl = new URL('config.json', getPublicInvitationBaseUrl());
+                cfgUrl.searchParams.set('v', String(Date.now()));
+                const res = await fetch(cfgUrl.toString(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const cfg = await res.json();
+                applyGlobalConfigObject(cfg, false);
+            } catch {
+                // Keep built-in defaults if offline or unavailable
+            }
+        }
+
         function parseGuestNameFromURL() {
             const urlParams = new URLSearchParams(window.location.search);
             const guest = urlParams.get('to') || urlParams.get('u');
@@ -2003,6 +2228,11 @@
 
             const guestInput = document.getElementById('editGuestName');
             if (guestInput && decodedGuest) guestInput.value = decodedGuest;
+
+            const charParam = urlParams.get('c');
+            if (charParam && CHARACTER_PACKS[charParam]) {
+                applyCharacterPack(charParam, false);
+            }
 
             const overrides = [
                 ['g', 'editGroomName'],
@@ -2295,8 +2525,101 @@
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                const patEl = document.getElementById('githubPatInput');
+                if (patEl && !patEl.value) {
+                    try { patEl.value = localStorage.getItem(GITHUB_PAT_STORAGE_KEY) || ''; } catch {}
+                }
+                renderCharacterPickerGrid();
                 updateGeneratedGuestLink(false);
                 renderSavedGuestLinks();
+            }
+        }
+
+        function togglePatVisibility() {
+            const input = document.getElementById('githubPatInput');
+            const icon = document.getElementById('patEyeIcon');
+            if (!input || !icon) return;
+            const nextType = input.type === 'password' ? 'text' : 'password';
+            input.type = nextType;
+            icon.className = nextType === 'text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
+        async function saveGlobalConfigToGitHub() {
+            if (!isAdminRoute) return;
+            const patInput = document.getElementById('githubPatInput');
+            const pat = (patInput?.value || '').trim();
+            if (!pat) {
+                showToast('Masukkan Fine-Grained PAT GitHub terlebih dahulu.');
+                patInput?.focus();
+                return;
+            }
+
+            try { localStorage.setItem(GITHUB_PAT_STORAGE_KEY, pat); } catch {}
+
+            const btn = document.getElementById('saveGlobalGithubBtn');
+            const prevHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan ke GitHub...</span>';
+            }
+
+            try {
+                applyInvitationValuesToDOM();
+                const vals = getFormInvitationValues();
+                const payloadObj = {
+                    character: selectedCharacterId,
+                    groom: vals.groom || DEFAULT_INVITATION_DATA.groom,
+                    groomFull: vals.groomFull || DEFAULT_INVITATION_DATA.groomFull,
+                    bride: vals.bride || DEFAULT_INVITATION_DATA.bride,
+                    brideFull: vals.brideFull || DEFAULT_INVITATION_DATA.brideFull,
+                    eventDate: vals.dateStr || DEFAULT_INVITATION_DATA.dateStr,
+                    countdownTarget: vals.countdownVal || DEFAULT_INVITATION_DATA.countdownTarget,
+                    venue: vals.venue || DEFAULT_INVITATION_DATA.venue
+                };
+
+                const apiUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/config.json`;
+                const headers = {
+                    'Authorization': `Bearer ${pat}`,
+                    'Accept': 'application/vnd.github+json'
+                };
+
+                let sha = undefined;
+                const getRes = await fetch(`${apiUrl}?ref=main`, { headers });
+                if (getRes.ok) {
+                    const meta = await getRes.json();
+                    sha = meta.sha;
+                } else if (getRes.status === 401 || getRes.status === 403) {
+                    throw new Error('Token PAT tidak valid atau tidak memiliki izin Contents Write pada repo.');
+                }
+
+                const jsonText = JSON.stringify(payloadObj, null, 2) + '\n';
+                const encodedContent = btoa(unescape(encodeURIComponent(jsonText)));
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: { ...headers, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: `chore: update global invitation config (char ${payloadObj.character})`,
+                        content: encodedContent,
+                        branch: 'main',
+                        ...(sha ? { sha } : {})
+                    })
+                });
+
+                if (!putRes.ok) {
+                    const errBody = await putRes.json().catch(() => ({}));
+                    throw new Error(errBody.message || `Gagal menyimpan (HTTP ${putRes.status})`);
+                }
+
+                applyGlobalConfigObject(payloadObj, true);
+                showToast('Tersimpan global ke GitHub! Semua link tamu ter-update dalam ±1 menit. 🌸');
+            } catch (err) {
+                showToast(err.message || 'Gagal menyimpan ke GitHub — periksa PAT Anda.');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = prevHtml;
+                }
             }
         }
 
@@ -2342,13 +2665,14 @@
             const targetUrl = new URL(getPublicInvitationBaseUrl());
 
             if (guestName) targetUrl.searchParams.set('to', guestName);
-            if (vals.groom && vals.groom !== DEFAULT_INVITATION_DATA.groom) targetUrl.searchParams.set('g', vals.groom);
-            if (vals.groomFull && vals.groomFull !== DEFAULT_INVITATION_DATA.groomFull) targetUrl.searchParams.set('gf', vals.groomFull);
-            if (vals.bride && vals.bride !== DEFAULT_INVITATION_DATA.bride) targetUrl.searchParams.set('b', vals.bride);
-            if (vals.brideFull && vals.brideFull !== DEFAULT_INVITATION_DATA.brideFull) targetUrl.searchParams.set('bf', vals.brideFull);
-            if (vals.dateStr && vals.dateStr !== DEFAULT_INVITATION_DATA.dateStr) targetUrl.searchParams.set('d', vals.dateStr);
-            if (vals.countdownVal && vals.countdownVal !== DEFAULT_INVITATION_DATA.countdownTarget) targetUrl.searchParams.set('t', vals.countdownVal);
-            if (vals.venue && vals.venue !== DEFAULT_INVITATION_DATA.venue) targetUrl.searchParams.set('v', vals.venue);
+            if (selectedCharacterId && selectedCharacterId !== globalBaselineData.character) targetUrl.searchParams.set('c', selectedCharacterId);
+            if (vals.groom && vals.groom !== globalBaselineData.groom) targetUrl.searchParams.set('g', vals.groom);
+            if (vals.groomFull && vals.groomFull !== globalBaselineData.groomFull) targetUrl.searchParams.set('gf', vals.groomFull);
+            if (vals.bride && vals.bride !== globalBaselineData.bride) targetUrl.searchParams.set('b', vals.bride);
+            if (vals.brideFull && vals.brideFull !== globalBaselineData.brideFull) targetUrl.searchParams.set('bf', vals.brideFull);
+            if (vals.dateStr && vals.dateStr !== globalBaselineData.dateStr) targetUrl.searchParams.set('d', vals.dateStr);
+            if (vals.countdownVal && vals.countdownVal !== globalBaselineData.countdownTarget) targetUrl.searchParams.set('t', vals.countdownVal);
+            if (vals.venue && vals.venue !== globalBaselineData.venue) targetUrl.searchParams.set('v', vals.venue);
 
             return targetUrl.toString();
         }
@@ -2777,6 +3101,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             syncAdminControls();
             parseGuestNameFromURL();
+            loadGlobalConfigFromRepo();
+            renderCharacterPickerGrid();
             updateGeneratedGuestLink(false);
             updateDockAndCounter(0);
             initParticles();
