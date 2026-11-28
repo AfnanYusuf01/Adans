@@ -941,21 +941,17 @@
             <i class="fa-solid fa-star text-[11px]"></i>
             <span class="dock-label">Sampul</span>
         </button>
-        <button onclick="goToPage(1, true)" data-page="1" class="dock-item" title="2. Ayat Suci">
-            <i class="fa-solid fa-book-open text-[11px]"></i>
-            <span class="dock-label">Ayat</span>
+        <button onclick="goToPage(1, true)" data-page="1" class="dock-item" title="2. Save The Date">
+            <i class="fa-regular fa-calendar-check text-[11px]"></i>
+            <span class="dock-label">Tanggal</span>
         </button>
-        <button onclick="goToPage(2, true)" data-page="2" class="dock-item" title="3. Calon Panganten">
-            <i class="fa-solid fa-heart text-[11px]"></i>
-            <span class="dock-label">Panganten</span>
-        </button>
-        <button onclick="goToPage(3, true)" data-page="3" class="dock-item" title="4. Wanci &amp; Tempat">
-            <i class="fa-regular fa-calendar text-[11px]"></i>
+        <button onclick="goToPage(2, true)" data-page="2" class="dock-item" title="3. Waktu &amp; Tempat">
+            <i class="fa-solid fa-location-dot text-[11px]"></i>
             <span class="dock-label">Acara</span>
         </button>
-        <button onclick="goToPage(4, true)" data-page="4" class="dock-item" title="5. Galeri &amp; Panutup">
-            <i class="fa-regular fa-images text-[11px]"></i>
-            <span class="dock-label">Galeri</span>
+        <button onclick="goToPage(3, true)" data-page="3" class="dock-item" title="4. Mempelai &amp; Momen">
+            <i class="fa-solid fa-heart text-[11px]"></i>
+            <span class="dock-label">Mempelai</span>
         </button>
     </nav>
 
@@ -1033,7 +1029,7 @@
         <div id="silkGoldVeil" class="silk-gold-veil" aria-hidden="true"></div>
 
         <!-- =============================================================== -->
-        <!-- PAGE 0: HERO / BALE ASMARA                                      -->
+        <!-- PAGE 0: YOU ARE INVITED / BALE ASMARA                           -->
         <!-- =============================================================== -->
         <section id="sectionHero" data-page-index="0" data-scene="0" class="page-screen is-active text-center">
             <svg class="p0-corner absolute top-14 lg:top-4 left-0 w-20 h-20 pointer-events-none ornament-sway opacity-80" viewBox="0 0 100 100" aria-hidden="true">
@@ -1043,18 +1039,17 @@
                 <use href="#melati-cluster" transform="rotate(90 50 50)" />
             </svg>
 
-            <div class="w-full max-w-sm mx-auto space-y-3.5 relative z-10 my-auto">
+            <div class="w-full max-w-sm mx-auto space-y-2.5 relative z-10 my-auto">
                 <!-- Siger Crown + Paired Living Doves + Eyebrow -->
                 <div class="relative flex flex-col items-center">
-                    <!-- Inline Left & Right Living Doves hovering gently near Crown -->
-                    <svg class="p0-dove dove-float absolute left-7 sm:left-10 top-0 w-12 h-8 pointer-events-none opacity-95" viewBox="0 0 92 56" aria-hidden="true">
+                    <svg class="p0-dove dove-float absolute left-8 sm:left-11 top-0 w-10 h-7 pointer-events-none opacity-95" viewBox="0 0 92 56" aria-hidden="true">
                         <path class="dove-wing-b" d="M 46,32 C 36,12 18,6 10,16 C 18,22 30,28 42,35 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
                         <path d="M 14,44 C 24,42 32,38 42,36 C 50,34 58,28 65,24 C 68,22 72,22 74,24 C 75,26 73,28 71,29 C 65,33 58,42 46,45 C 34,48 22,49 14,44 Z" fill="#fcfaf6" stroke="#c99a3e" stroke-width="1"/>
                         <path class="dove-wing-a" d="M 46,34 C 38,10 18,2 8,10 C 16,20 28,29 44,37 Z" fill="#ffffff" stroke="#c99a3e" stroke-width="1"/>
                         <path d="M 74,25 C 79,27 83,26 86,23 M 79,26 C 80,23 82,22 83,24" fill="none" stroke="#4a6b42" stroke-width="1.1" stroke-linecap="round"/>
                         <circle cx="70" cy="24.5" r="0.9" fill="#7a5414"/>
                     </svg>
-                    <svg class="p0-dove dove-float absolute right-7 sm:right-10 top-1 w-11 h-8 pointer-events-none opacity-90" viewBox="0 0 92 56" style="animation-delay: -1.6s;" aria-hidden="true">
+                    <svg class="p0-dove dove-float absolute right-8 sm:right-11 top-0.5 w-10 h-7 pointer-events-none opacity-90" viewBox="0 0 92 56" style="animation-delay: -1.6s;" aria-hidden="true">
                         <g transform="scale(-1,1) translate(-92,0)">
                             <path class="dove-wing-b" d="M 46,32 C 36,12 18,6 10,16 C 18,22 30,28 42,35 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
                             <path d="M 14,44 C 24,42 32,38 42,36 C 50,34 58,28 65,24 C 68,22 72,22 74,24 C 75,26 73,28 71,29 C 65,33 58,42 46,45 C 34,48 22,49 14,44 Z" fill="#fcfaf6" stroke="#c99a3e" stroke-width="1"/>
@@ -1063,53 +1058,63 @@
                         </g>
                     </svg>
 
-                    <svg width="84" height="42" viewBox="0 0 180 90" class="p0-crown crown-float-3d" aria-hidden="true">
+                    <svg width="74" height="37" viewBox="0 0 180 90" class="p0-crown crown-float-3d" aria-hidden="true">
                         <use href="#siger-sunda" />
                     </svg>
-                    <div class="mobile-glass-badge flex items-center gap-2 mt-1">
-                        <span class="p0-bar h-px w-8 bg-sigerGold"></span>
+                    <div class="mobile-glass-badge flex items-center gap-2 mt-0.5">
+                        <span class="p0-bar h-px w-5 bg-sigerGold"></span>
                         <span class="line-mask-wrap">
-                            <span class="line-mask-inner p0-line font-cinzel text-[10px] tracking-[0.3em] uppercase text-sigerGoldDeep font-bold">
-                                Walimatul Khitbah
+                            <span class="line-mask-inner p0-line font-cinzel text-[9.5px] tracking-[0.26em] uppercase text-sigerGoldDeep font-bold">
+                                You Are Invited
                             </span>
                         </span>
-                        <span class="p0-bar h-px w-8 bg-sigerGold"></span>
+                        <span class="p0-bar h-px w-5 bg-sigerGold"></span>
                     </div>
-                    <svg width="160" height="12" viewBox="0 0 160 12" class="mt-0.5 pointer-events-none" aria-hidden="true">
+                    <svg width="144" height="10" viewBox="0 0 160 12" class="mt-0.5 pointer-events-none" aria-hidden="true">
                         <path class="svg-stroke-draw" d="M 10,6 C 38,6 56,2 76,6" fill="none" stroke="#c99a3e" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
                         <path class="svg-stroke-draw" d="M 150,6 C 122,6 104,2 84,6" fill="none" stroke="#c99a3e" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
                         <circle class="p0-diamond" cx="80" cy="6" r="2" fill="#c99a3e"/>
                     </svg>
                 </div>
 
-                <!-- Arched Hero Botanical Frame -->
-                <div class="p0-arch relative mx-auto w-full max-w-[260px] sm:max-w-[280px]">
+                <!-- Arched Couple Avatar Frame (Unclipped Headroom + Seamless Ink Blend) -->
+                <div class="p0-arch relative mx-auto w-full max-w-[264px] sm:max-w-[280px]">
                     <div class="tilt-card gold-sheen-surface arch-gunungan p-1.5 bg-white border border-borderGold shadow-xl">
-                        <div class="arch-gunungan overflow-hidden relative aspect-[4/4.2] bg-parahyanganLight">
-                            <img src="assets/taman_gapura_bunga.webp" alt="Gapura Taman Parahyangan" class="w-full h-full object-cover" />
-                            <div class="absolute inset-x-0 bottom-0 h-[64%] bg-gradient-to-t from-[#121d10]/95 via-[#172515]/80 to-transparent"></div>
-                            <div class="absolute inset-x-3 bottom-3.5 text-white text-center">
-                                <p class="line-mask-wrap mb-0.5">
-                                    <span class="line-mask-inner p0-line font-cinzel text-[9px] tracking-[0.28em] uppercase text-sigerGoldLight font-semibold drop-shadow">
-                                        The Engagement Of
+                        <div class="arch-gunungan overflow-hidden relative aspect-[4/4.65] bg-[#FBF8EE] flex flex-col">
+                            <!-- Soft Floating Hearts Accent in Clear Upper Sky Right of Peci -->
+                            <svg class="absolute top-6 right-9 w-12 h-7 pointer-events-none z-20" viewBox="0 0 56 32" aria-hidden="true">
+                                <path class="svg-stroke-draw" d="M 21,20 C 16,16 14,13 14,10.5 C 14,8.5 15.8,7 18,7 C 19.5,7 20.5,7.8 21,9.2 C 21.5,7.8 22.5,7 24,7 C 26.2,7 28,8.5 28,10.5 C 28,13 26,16 21,20 Z" fill="rgba(223,183,108,0.28)" stroke="#c99a3e" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                                <path class="svg-stroke-draw" d="M 38,14 C 35.5,12 34.5,10 34.5,8.6 C 34.5,7.4 35.5,6.5 36.8,6.5 C 37.6,6.5 38.2,7 38.5,7.9 C 38.8,7 39.4,6.5 40.2,6.5 C 41.5,6.5 42.5,7.4 42.5,8.6 C 42.5,10 41.5,12 38,14 Z" fill="rgba(223,183,108,0.22)" stroke="#c99a3e" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                            </svg>
+
+                            <!-- Illustrated Couple Strictly Bounded Inside flex-1 min-h-0 Below Dome Curve -->
+                            <div class="flex-1 min-h-0 w-full pt-5 px-4 flex items-end justify-center relative z-10">
+                                <img src="assets/avatar_couple_hero.webp" alt="Ilustrasi Pasangan Afnan dan Salsya"
+                                     class="p0-avatar max-h-full max-w-[82%] w-auto h-auto object-contain object-bottom mix-blend-multiply select-none" />
+                            </div>
+
+                            <!-- Seamless Ivory Feather & Names Footer Banner -->
+                            <div class="shrink-0 relative z-30 w-full px-3 pb-3 pt-1 -mt-2 bg-gradient-to-t from-[#FBF8EE] via-[#FBF8EE] to-[#FBF8EE]/85 text-center">
+                                <h1 class="font-calligraphy text-[34px] sm:text-[38px] leading-none text-parahyanganDeep">
+                                    <span class="line-mask-wrap inline-block"><span id="displayCoverGroom" class="line-mask-inner p0-line inline-block">Afnan</span></span>
+                                    <span class="p0-hero-amp font-serif text-lg text-sigerGoldDeep mx-0.5">&amp;</span>
+                                    <span class="line-mask-wrap inline-block"><span id="displayCoverBride" class="line-mask-inner p0-line inline-block">Salsya</span></span>
+                                </h1>
+                                <p class="line-mask-wrap mt-0.5">
+                                    <span class="line-mask-inner p0-line p0-pretitle font-cinzel text-[8.5px] tracking-[0.26em] uppercase text-sigerGoldDeep font-bold">
+                                        Are Getting Engaged!
                                     </span>
                                 </p>
-                                <h1 class="font-calligraphy text-[42px] sm:text-5xl leading-[0.95] drop-shadow-[0_3px_10px_rgba(0,0,0,0.75)]">
-                                    <span class="line-mask-wrap"><span id="displayCoverGroom" class="line-mask-inner p0-line">Afnan</span></span>
-                                    <span class="p0-hero-amp font-serif text-xl text-sigerGoldLight block my-0.5">&amp;</span>
-                                    <span class="line-mask-wrap"><span id="displayCoverBride" class="line-mask-inner p0-line">Salsya</span></span>
-                                </h1>
                             </div>
                         </div>
                     </div>
-                    <svg class="p0-floral absolute -bottom-3 -left-3 w-[70px] h-[70px] pointer-events-none ornament-sway z-20" viewBox="0 0 100 100" aria-hidden="true">
+                    <svg class="p0-floral absolute -bottom-3 -left-3 w-[64px] h-[64px] pointer-events-none ornament-sway z-20" viewBox="0 0 100 100" aria-hidden="true">
                         <use href="#melati-cluster" />
                     </svg>
-                    <svg class="p0-floral absolute -bottom-3 -right-3 w-[70px] h-[70px] pointer-events-none ornament-sway-rev z-20" viewBox="0 0 100 100" aria-hidden="true">
+                    <svg class="p0-floral absolute -bottom-3 -right-3 w-[64px] h-[64px] pointer-events-none ornament-sway-rev z-20" viewBox="0 0 100 100" aria-hidden="true">
                         <use href="#melati-cluster" transform="scale(-1,1) translate(-100,0)" />
                     </svg>
-                    <!-- Inline Animated Golden Butterfly fluttering near Hero right flower -->
-                    <svg class="p0-butterfly butterfly-perch absolute bottom-5 -right-2 w-9 h-9 pointer-events-none z-30 drop-shadow" viewBox="0 0 64 64" aria-hidden="true">
+                    <svg class="p0-butterfly butterfly-perch absolute bottom-5 -right-2 w-8 h-8 pointer-events-none z-30 drop-shadow" viewBox="0 0 64 64" aria-hidden="true">
                         <g class="butterfly-wing-l">
                             <path d="M 32,32 C 18,12 4,14 6,28 C 7,35 19,37 32,34 Z" fill="#fdf4db" stroke="#c99a3e" stroke-width="1"/>
                             <path d="M 32,35 C 20,38 11,48 18,54 C 24,58 31,48 32,37 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
@@ -1123,441 +1128,334 @@
                     </svg>
                 </div>
 
-                <!-- Date, Venue & Guest Badge (Individually Sequenced) -->
-                <div class="space-y-2 pt-1">
-                    <div class="mobile-glass-pill space-y-0.5">
-                        <p id="displayCoverDate" class="p0-date font-cinzel text-xs tracking-[0.22em] text-parahyangan font-bold uppercase">
+                <!-- Unified Editorial Date, Venue & Guest Card -->
+                <div class="p0-guest pt-0.5">
+                    <div class="inline-block w-full max-w-[292px] bg-[#fdfaf3]/90 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-borderGold/85 shadow-sm space-y-1">
+                        <p id="displayCoverDate" class="p0-date font-cinzel text-[11px] tracking-[0.22em] text-parahyangan font-bold uppercase">
                             Minggu, 03 Januari 2027
                         </p>
-                        <p id="displayCoverVenue" class="p0-venue font-serif italic text-sm text-sonokelingSoft">
+                        <p id="displayCoverVenue" class="p0-venue font-serif italic text-[11.5px] text-sonokelingSoft leading-tight">
                             Cisaga, Kabupaten Ciamis, Jawa Barat
                         </p>
-                    </div>
-
-                    <div class="p0-guest pt-0.5">
-                        <div class="inline-block bg-melatiWarm/95 backdrop-blur-sm px-5 py-1.5 rounded-2xl border border-borderGold shadow-sm">
-                            <span class="font-sans text-[8.5px] uppercase tracking-[0.22em] text-sigerGoldDeep block font-bold">Kahatur Rawuh:</span>
-                            <span id="guestReceiverNamePage" class="font-serif text-sm font-bold text-sonokeling">Bapak / Ibu / Wargi Tercinta</span>
-                        </div>
+                        <div class="h-px w-16 mx-auto bg-borderGold/65 my-1"></div>
+                        <p class="font-sans text-[8px] uppercase tracking-[0.22em] text-sigerGoldDeep font-bold">Kahatur Rawuh:</p>
+                        <p id="guestReceiverNamePage" class="font-serif text-sm font-bold text-sonokeling leading-tight">Bapak / Ibu / Wargi Tercinta</p>
                     </div>
                 </div>
 
-                <!-- Next Page Cue -->
-                <div class="p0-cue pt-1">
-                    <button onclick="nextPage()" class="mobile-glass-pill group inline-flex flex-col items-center gap-1 text-sonokeling hover:text-parahyangan transition" aria-label="Halaman saterasna">
-                        <span class="w-5 h-7 rounded-full border-2 border-sigerGold/80 flex items-start justify-center p-1 mx-auto">
-                            <span class="w-1 h-1.5 rounded-full bg-sigerGoldDeep scroll-cue-dot"></span>
-                        </span>
-                        <span class="font-sans text-[9.5px] uppercase tracking-[0.25em] font-semibold">Lajeungkeun</span>
+                <!-- Clean Compact Next Page Pill -->
+                <div class="p0-cue pt-0.5">
+                    <button onclick="nextPage()" class="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-borderGold/80 text-sonokeling hover:text-parahyangan shadow-sm transition" aria-label="Halaman saterasna">
+                        <span class="font-sans text-[9.5px] uppercase tracking-[0.22em] font-semibold">Lajeungkeun</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-sigerGoldDeep group-hover:translate-y-0.5 transition-transform"></i>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- =============================================================== -->
-        <!-- PAGE 1: MONOGRAM A & S + AYAT SUCI AR-RUM 21                    -->
+        <!-- PAGE 1: SAVE THE DATE (MONTHLY CALENDAR + INLINE NASHEED)       -->
         <!-- =============================================================== -->
-        <section id="sectionQuran" data-page-index="1" data-scene="1" class="page-screen text-center">
-            <div class="w-full max-w-sm mx-auto space-y-4 my-auto">
-                <!-- Editorial Botanical Monogram -->
+        <section id="sectionCalendar" data-page-index="1" data-scene="1" class="page-screen text-center">
+            <div class="w-full max-w-sm mx-auto space-y-3 my-auto">
+                <!-- Engagement Rings SVG + Save The Date Header -->
                 <div class="mobile-glass-pill relative inline-flex flex-col items-center justify-center px-6">
-                    <div class="relative w-32 h-24 flex items-center justify-center">
-                        <svg class="p1-ring absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 160 120" aria-hidden="true">
-                            <ellipse class="svg-stroke-draw" cx="80" cy="60" rx="58" ry="44" fill="none" stroke="#dfc89f" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                            <path class="svg-stroke-draw" d="M22,60 C28,36 46,20 70,17" fill="none" stroke="#4a6b42" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-                            <path class="svg-stroke-draw" d="M138,60 C132,84 114,100 90,103" fill="none" stroke="#4a6b42" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-                            <circle cx="32" cy="40" r="3" fill="#ffffff" stroke="#c99a3e" stroke-width="0.9"/>
-                            <circle cx="128" cy="80" r="3" fill="#ffffff" stroke="#c99a3e" stroke-width="0.9"/>
-                        </svg>
-                        <div class="font-serif text-3xl sm:text-4xl font-semibold tracking-wider text-sonokeling select-none">
-                            <span id="monoGroom" class="p1-mono-char inline-block">A</span>
-                            <span class="p1-mono-char inline-block font-calligraphy text-2xl sm:text-3xl text-sigerGold mx-0.5">&amp;</span>
-                            <span id="monoBride" class="p1-mono-char inline-block">S</span>
-                        </div>
-                    </div>
+                    <svg class="p1-rings w-16 h-12 mb-0.5 pointer-events-none" viewBox="0 0 110 72" aria-hidden="true">
+                        <!-- Interlocking Gold Rings -->
+                        <circle class="svg-stroke-draw" cx="42" cy="44" r="18" fill="none" stroke="#c99a3e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                        <circle class="svg-stroke-draw" cx="68" cy="44" r="18" fill="none" stroke="#2e4728" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+                        <!-- Diamond Crest on Ring -->
+                        <polygon class="svg-stroke-draw" points="42,16 36,22 42,26 48,22" fill="#fdf4db" stroke="#c99a3e" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                        <!-- Small Heart Accent -->
+                        <path class="svg-stroke-draw" d="M 55,14 C 53,10.5 48.5,11 48.5,14.5 C 48.5,18 55,22 55,22 C 55,22 61.5,18 61.5,14.5 C 61.5,11 57,10.5 55,14 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+                    </svg>
                     <span class="p1-eyebrow font-sans text-[9px] font-bold tracking-[0.28em] uppercase text-sigerGoldDeep">
-                        Pangbagéa &amp; Tawis Kersa
+                        03 • 01 • 2027
                     </span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sonokeling mt-0.5">
-                        <span class="line-mask-wrap"><span class="line-mask-inner p1-line">Ayat Suci &amp; Doa</span></span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sonokeling">
+                        <span class="line-mask-wrap"><span class="line-mask-inner p1-line">Save The Date</span></span>
                     </h2>
                 </div>
 
-                <!-- Quran Card with Hanging Ronce Melati -->
-                <div class="p1-card tilt-card gold-sheen-surface relative editorial-card rounded-3xl p-5 sm:p-6 space-y-3">
-                    <svg class="p1-ronce absolute -top-1.5 left-2.5 w-4 h-8 pointer-events-none ornament-sway" viewBox="0 0 24 60" aria-hidden="true">
-                        <use href="#ronce-melati" />
-                    </svg>
-                    <svg class="p1-ronce absolute -top-1.5 right-2.5 w-4 h-8 pointer-events-none ornament-sway-rev" viewBox="0 0 24 60" aria-hidden="true">
-                        <use href="#ronce-melati" />
-                    </svg>
-
-                    <p class="p1-bismillah font-serif italic text-xs text-sonokelingSoft pt-2 px-3">
-                        "Bismillahirrohmanirrohim, kalayan nyuhunkeun widi Gusti Nu Maha Suci, mugia ieu acara khitbah lungsur-langsar gilig sauyunan."
+                <!-- Monthly Calendar Card (January 2027, Sunday Jan 3 Highlighted with Gold Heart) -->
+                <div class="p1-cal-card tilt-card gold-sheen-surface editorial-card rounded-3xl p-4 sm:p-5 space-y-2.5">
+                    <p class="p1-cal-month font-cinzel text-xs font-bold tracking-[0.28em] uppercase text-parahyangan">
+                        Januari 2027
                     </p>
 
-                    <div class="p1-divider w-12 h-px bg-sigerGold/70 mx-auto"></div>
+                    <div class="p1-cal-wd grid grid-cols-7 gap-1 text-[10px] font-sans font-bold uppercase tracking-wider text-sigerGoldDeep border-b border-borderGold/60 pb-1.5">
+                        <span>Mg</span><span>Sn</span><span>Sl</span><span>Rb</span><span>Km</span><span>Jm</span><span>Sb</span>
+                    </div>
 
-                    <p class="p1-arabic font-arabic text-xl sm:text-2xl text-sonokeling leading-[2.0] pt-0.5" dir="rtl">
-                        وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
-                    </p>
-
-                    <p class="p1-trans font-serif italic text-xs sm:text-sm text-sonokeling leading-relaxed">
-                        "Sareng di antawis tanda-tanda kakawasaan-Na, Anjeunna nyiptakeun pasangan-pasangan kanggo aranjeun tina jinis aranjeun kénéh, supados aranjeun ngarasa tengtrem tur ayem, sarta Anjeunna ngajantenkeun rasa asih tur deudeuh di antawis aranjeun."
-                    </p>
-
-                    <span class="p1-surah font-cinzel text-[10px] tracking-[0.25em] uppercase font-bold text-parahyangan block">
-                        ✦ QS. Ar-Rum : 21 ✦
-                    </span>
+                    <div class="space-y-1.5 text-xs font-serif font-semibold text-sonokeling">
+                        <!-- Week 1 (Jan 1 = Friday) -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-7">
+                            <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+                        </div>
+                        <!-- Week 2 (Jan 3 = Sunday Highlighted in Animated SVG Heart) -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-8">
+                            <span class="relative inline-flex items-center justify-center w-8 h-8 mx-auto font-bold text-parahyanganDeep">
+                                <svg class="p1-cal-heart absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 40 38" aria-hidden="true">
+                                    <path class="svg-stroke-draw" d="M 20,33 C 9,26 3,19.5 3,12.5 C 3,7.5 7,4 12,4 C 15.5,4 18.2,6 20,9 C 21.8,6 24.5,4 28,4 C 33,4 37,7.5 37,12.5 C 37,19.5 31,26 20,33 Z" fill="rgba(223,183,108,0.22)" stroke="#c99a3e" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+                                </svg>
+                                <span class="relative z-10 text-sm">3</span>
+                            </span>
+                            <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                        </div>
+                        <!-- Week 3 -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-7">
+                            <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+                        </div>
+                        <!-- Week 4 -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-7">
+                            <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+                        </div>
+                        <!-- Week 5 -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-7">
+                            <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+                        </div>
+                        <!-- Week 6 -->
+                        <div class="p1-cal-row grid grid-cols-7 gap-1 items-center h-7">
+                            <span>31</span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
                 </div>
 
-                <p class="p1-prayer mobile-glass-pill font-serif text-xs sm:text-sm text-sonokeling px-4">
-                    Mugi janten pameungkeut tatali asih nu berkah, runtut raut sauyunan nuju karahayuan dunya tug dugi ka aherat.
-                </p>
+                <!-- Inline Compact Nasheed Player Card (Synced Live with Top Audio) -->
+                <div class="p1-player-card tilt-card gold-sheen-surface rounded-2xl bg-parahyangan text-white p-2.5 px-3.5 border border-sigerGold/65 shadow-xl flex items-center gap-3 text-left">
+                    <img src="assets/avatar_couple_hero.webp" alt="Ilustrasi Afnan & Salsya" class="w-11 h-11 rounded-xl object-cover object-[50%_18%] bg-[#FBF8EE] border border-sigerGold/60 shrink-0" />
+                    <div class="flex-1 min-w-0">
+                        <p id="inlineMusicTitle" class="font-serif text-sm font-bold text-white leading-tight truncate">Ya Bahjah Al Akwan</p>
+                        <p class="font-sans text-[9.5px] text-sigerGoldLight truncate">Nasyid Vocal Only • Tanpa Musik</p>
+                        <div class="w-full h-1 rounded-full bg-white/15 mt-1.5 overflow-hidden">
+                            <div id="inlineMusicProgress" class="h-full w-2/3 rounded-full bg-gradient-to-r from-sigerGold to-sigerGoldLight transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <button onclick="toggleMusic()" id="inlineMusicBtn" class="w-9 h-9 rounded-full bg-sigerGold hover:bg-sigerGoldLight text-sonokeling flex items-center justify-center shadow-md transition shrink-0" title="Puter / Reureuh Nasyid" aria-label="Puter atau jeda nasyid">
+                        <i id="inlineMusicIcon" class="fa-solid fa-play text-xs pl-0.5"></i>
+                    </button>
+                </div>
 
-                <button onclick="nextPage()" class="p1-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-sonokeling text-[11px] font-sans font-semibold border border-borderGold shadow-sm transition">
-                    <span>Calon Panganten</span>
+                <button onclick="nextPage()" class="p1-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 hover:bg-white text-sonokeling text-[11px] font-sans font-semibold border border-borderGold shadow-sm transition">
+                    <span>Waktu &amp; Tempat</span>
                     <i class="fa-solid fa-chevron-down text-[9px] text-sigerGoldDeep"></i>
                 </button>
             </div>
         </section>
 
         <!-- =============================================================== -->
-        <!-- PAGE 2: CALON PANGANTEN (COMPACT 3D LAYERED MELATI CARDS)       -->
+        <!-- PAGE 2: ENGAGEMENT TIME, PLACE & LIVE COUNTDOWN                 -->
         <!-- =============================================================== -->
-        <section id="sectionCouple" data-page-index="2" data-scene="2" class="page-screen text-center">
+        <section id="sectionDate" data-page-index="2" data-scene="2" class="page-screen text-center">
             <div class="w-full max-w-sm mx-auto space-y-3.5 my-auto">
-                <div class="mobile-glass-pill space-y-0.5 px-6">
-                    <span class="p2-eyebrow block font-sans text-[9px] font-bold tracking-[0.28em] uppercase text-sigerGoldDeep">
-                        Panganten Pameget &amp; Istri
-                    </span>
+                <div class="mobile-glass-pill space-y-0.5 px-5">
+                    <p class="p2-eyebrow font-serif italic text-xs text-sonokelingSoft">
+                        With love, we invite you to celebrate our engagement
+                    </p>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sonokeling">
-                        <span class="line-mask-wrap"><span class="line-mask-inner p2-line">Calon Mempelai</span></span>
+                        <span class="line-mask-wrap"><span class="line-mask-inner p2-line">Walimatul Khitbah</span></span>
                     </h2>
                 </div>
 
-                <!-- GROOM COMPACT HORIZONTAL EDITORIAL CARD -->
-                <div class="p2-groom tilt-card gold-sheen-surface editorial-card rounded-3xl p-4 sm:p-5 relative overflow-visible">
-                    <div class="flex items-center gap-3.5 text-left">
-                        <span class="p2-g-seq vertical-editorial rotate-180 font-cinzel text-[9px] tracking-[0.3em] uppercase text-sigerGoldDeep font-bold shrink-0">
-                            The Groom
-                        </span>
-
-                        <!-- 3D Layered Portrait -->
-                        <div class="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 flex items-center justify-center">
-                            <svg class="p2-floral absolute -top-3 -left-4 w-16 h-16 z-0 ornament-sway opacity-90" viewBox="0 0 100 100" aria-hidden="true">
-                                <use href="#melati-cluster" transform="rotate(90 50 50)"/>
-                            </svg>
-                            <div class="p2-g-avatar relative z-10 w-24 h-28 sm:w-28 sm:h-32 rounded-full p-1 bg-gradient-to-b from-sigerGoldLight via-sigerGold to-sigerGoldDeep shadow-lg">
-                                <div class="w-full h-full rounded-full overflow-hidden border-2 border-white bg-white">
-                                    <img id="groomAvatarImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop" alt="Afnan Yusuf" class="w-full h-full object-cover" />
-                                </div>
-                                <label class="absolute bottom-0 right-0 z-30 w-6 h-6 rounded-full bg-sonokeling text-white flex items-center justify-center cursor-pointer shadow hover:bg-parahyangan transition border border-sigerGoldLight" title="Ganti Foto Afnan">
-                                    <i class="fa-solid fa-camera text-[9px]"></i>
-                                    <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'groomAvatarImg')">
-                                </label>
-                            </div>
-                            <svg class="p2-floral absolute -bottom-2 -left-3 w-16 h-16 z-20 pointer-events-none ornament-sway-rev" viewBox="0 0 100 100" aria-hidden="true">
-                                <use href="#melati-cluster" />
-                            </svg>
-                        </div>
-
-                        <div class="flex-1 min-w-0 space-y-1">
-                            <h3 id="displayProfileGroom" class="p2-g-seq font-serif text-xl sm:text-2xl font-bold text-sonokeling leading-tight">
-                                Afnan Yusuf
-                            </h3>
-                            <p class="p2-g-seq font-sans text-[9px] uppercase tracking-[0.18em] text-sigerGoldDeep font-bold">
-                                Calon Panganten Pameget
-                            </p>
-                            <p class="p2-g-seq font-serif text-xs sm:text-sm text-sonokelingSoft leading-snug">
-                                Putra ti Bapa &amp; Ibu<br>Keluarga Pameget
-                            </p>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p2-g-seq inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-parahyanganLight hover:bg-parahyangan text-parahyangan hover:text-white text-[10.5px] font-sans font-semibold transition border border-parahyangan/20 mt-0.5">
-                                <i class="fa-brands fa-instagram"></i>
-                                <span>@afnanyusuf</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ampersand Bridge -->
-                <div class="p2-amp flex items-center justify-center gap-2.5">
-                    <svg width="46" height="10" viewBox="0 0 46 10" class="pointer-events-none" aria-hidden="true">
-                        <path class="svg-stroke-draw" d="M 2,5 C 14,1 30,9 44,5" fill="none" stroke="#c99a3e" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                    </svg>
-                    <span class="font-calligraphy text-3xl text-sigerGoldDeep leading-none drop-shadow-[0_2px_10px_rgba(201,154,62,0.35)]">&amp;</span>
-                    <svg width="46" height="10" viewBox="0 0 46 10" class="pointer-events-none" aria-hidden="true">
-                        <path class="svg-stroke-draw" d="M 44,5 C 32,1 16,9 2,5" fill="none" stroke="#c99a3e" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                    </svg>
-                </div>
-
-                <!-- BRIDE COMPACT HORIZONTAL EDITORIAL CARD -->
-                <div class="p2-bride tilt-card gold-sheen-surface editorial-card rounded-3xl p-4 sm:p-5 relative overflow-visible">
-                    <div class="flex items-center gap-3.5 text-right">
-                        <div class="flex-1 min-w-0 space-y-1">
-                            <h3 id="displayProfileBride" class="p2-b-seq font-serif text-xl sm:text-2xl font-bold text-sonokeling leading-tight">
-                                Salsya Haerani
-                            </h3>
-                            <p class="p2-b-seq font-sans text-[9px] uppercase tracking-[0.18em] text-sigerGoldDeep font-bold">
-                                Calon Panganten Istri
-                            </p>
-                            <p class="p2-b-seq font-serif text-xs sm:text-sm text-sonokelingSoft leading-snug">
-                                Putri ti Bapa &amp; Ibu<br>Cisaga, Ciamis
-                            </p>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p2-b-seq inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-parahyanganLight hover:bg-parahyangan text-parahyangan hover:text-white text-[10.5px] font-sans font-semibold transition border border-parahyangan/20 mt-0.5">
-                                <i class="fa-brands fa-instagram"></i>
-                                <span>@salsyahaerani</span>
-                            </a>
-                        </div>
-
-                        <!-- 3D Layered Portrait + Perched Living Butterfly -->
-                        <div class="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 flex items-center justify-center">
-                            <svg class="p2-floral absolute -top-3 -right-4 w-16 h-16 z-0 ornament-sway-rev opacity-90" viewBox="0 0 100 100" aria-hidden="true">
-                                <use href="#melati-cluster" transform="scale(-1,1) translate(-100,0) rotate(90 50 50)"/>
-                            </svg>
-                            <div class="p2-b-avatar relative z-10 w-24 h-28 sm:w-28 sm:h-32 rounded-full p-1 bg-gradient-to-b from-sigerGoldLight via-sigerGold to-sigerGoldDeep shadow-lg">
-                                <div class="w-full h-full rounded-full overflow-hidden border-2 border-white bg-white">
-                                    <img id="brideAvatarImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop" alt="Salsya Haerani" class="w-full h-full object-cover" />
-                                </div>
-                                <label class="absolute bottom-0 left-0 z-30 w-6 h-6 rounded-full bg-sonokeling text-white flex items-center justify-center cursor-pointer shadow hover:bg-parahyangan transition border border-sigerGoldLight" title="Ganti Foto Salsya">
-                                    <i class="fa-solid fa-camera text-[9px]"></i>
-                                    <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'brideAvatarImg')">
-                                </label>
-                            </div>
-                            <svg class="p2-floral absolute -bottom-2 -right-3 w-16 h-16 z-20 pointer-events-none ornament-sway" viewBox="0 0 100 100" aria-hidden="true">
-                                <use href="#melati-cluster" transform="scale(-1,1) translate(-100,0)" />
-                            </svg>
-                            <!-- Golden Butterfly perched gracefully on Bride portrait flower -->
-                            <svg class="p2-butterfly butterfly-perch absolute -top-4 right-1 w-8 h-8 pointer-events-none z-30 drop-shadow" viewBox="0 0 64 64" aria-hidden="true">
-                                <g class="butterfly-wing-l">
-                                    <path d="M 32,32 C 18,12 4,14 6,28 C 7,35 19,37 32,34 Z" fill="#fdf4db" stroke="#c99a3e" stroke-width="1"/>
-                                    <path d="M 32,35 C 20,38 11,48 18,54 C 24,58 31,48 32,37 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
-                                </g>
-                                <g class="butterfly-wing-r">
-                                    <path d="M 32,32 C 46,12 60,14 58,28 C 57,35 45,37 32,34 Z" fill="#fdf4db" stroke="#c99a3e" stroke-width="1"/>
-                                    <path d="M 32,35 C 44,38 53,48 46,54 C 40,58 33,48 32,37 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
-                                </g>
-                                <ellipse cx="32" cy="34" rx="1.6" ry="7.5" fill="#7a5414"/>
-                                <circle cx="32" cy="26" r="1.8" fill="#7a5414"/>
-                            </svg>
-                        </div>
-
-                        <span class="p2-b-seq vertical-editorial font-cinzel text-[9px] tracking-[0.3em] uppercase text-sigerGoldDeep font-bold shrink-0">
-                            The Bride
-                        </span>
-                    </div>
-                </div>
-
-                <button onclick="nextPage()" class="p2-next inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-sonokeling text-[11px] font-sans font-semibold border border-borderGold shadow-sm transition">
-                    <span>Wanci &amp; Tempat</span>
-                    <i class="fa-solid fa-chevron-down text-[9px] text-sigerGoldDeep"></i>
-                </button>
-            </div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- PAGE 3: WANCI, COUNTDOWN ARCH & LOKASI CISAGA                   -->
-        <!-- =============================================================== -->
-        <section id="sectionDate" data-page-index="3" data-scene="1" class="page-screen text-center">
-            <div class="w-full max-w-sm mx-auto space-y-3.5 my-auto">
-                <div class="mobile-glass-pill space-y-0.5 px-6">
-                    <span class="p3-eyebrow block font-sans text-[9px] font-bold tracking-[0.28em] uppercase text-sigerGoldDeep">
-                        Walimatul Khitbah
-                    </span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sonokeling">
-                        <span class="line-mask-wrap"><span class="line-mask-inner p3-line">Wanci &amp; Tempat Acara</span></span>
-                    </h2>
-                </div>
-
-                <!-- COUNTDOWN ARCH CARD -->
-                <div class="p3-arch tilt-card gold-sheen-surface arch-gunungan bg-parahyangan text-white pt-9 pb-5 px-5 shadow-2xl border border-sigerGold/60 relative overflow-hidden">
+                <!-- CLEAN CENTERPIECE EVENT ARCH CARD -->
+                <div class="p2-arch tilt-card gold-sheen-surface arch-gunungan bg-parahyangan text-white pt-8 pb-5 px-5 shadow-2xl border border-sigerGold/60 relative overflow-hidden">
                     <div class="arch-gunungan absolute inset-2 border border-sigerGold/25 pointer-events-none"></div>
                     <svg class="absolute inset-x-4 top-2.5 w-[calc(100%-2rem)] h-12 pointer-events-none" viewBox="0 0 280 54" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
                         <path class="svg-stroke-draw" d="M 22,50 C 56,14 108,4 140,4 C 172,4 224,14 258,50" fill="none" stroke="rgba(244,230,195,0.6)" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
                     </svg>
 
-                    <div class="relative z-10 mb-3 space-y-0.5">
-                        <span class="p3-arch-star text-sigerGoldLight text-[10px] block">✦</span>
-                        <p class="p3-arch-title font-cinzel text-[9.5px] tracking-[0.2em] uppercase text-sigerGoldLight font-semibold max-w-[220px] mx-auto">
-                            Hitung Mundur Dinten Lamaran
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-2 text-center relative z-10">
-                        <div class="p3-cd py-2 px-1 rounded-xl bg-white/10 backdrop-blur-xs border border-white/20">
-                            <span id="cd-days" class="font-cinzel text-xl font-bold text-white block">00</span>
-                            <span class="font-sans text-[8.5px] uppercase tracking-wider text-sigerGoldLight">Dinten</span>
-                        </div>
-                        <div class="p3-cd py-2 px-1 rounded-xl bg-white/10 backdrop-blur-xs border border-white/20">
-                            <span id="cd-hours" class="font-cinzel text-xl font-bold text-white block">00</span>
-                            <span class="font-sans text-[8.5px] uppercase tracking-wider text-sigerGoldLight">Tabuh</span>
-                        </div>
-                        <div class="p3-cd py-2 px-1 rounded-xl bg-white/10 backdrop-blur-xs border border-white/20">
-                            <span id="cd-mins" class="font-cinzel text-xl font-bold text-white block">00</span>
-                            <span class="font-sans text-[8.5px] uppercase tracking-wider text-sigerGoldLight">Menit</span>
-                        </div>
-                        <div class="p3-cd py-2 px-1 rounded-xl bg-sigerGold/25 backdrop-blur-xs border border-sigerGold/60">
-                            <span id="cd-secs" class="font-cinzel text-xl font-bold text-sigerGoldLight block">00</span>
-                            <span class="font-sans text-[8.5px] uppercase tracking-wider text-white">Detik</span>
-                        </div>
-                    </div>
-
-                    <div class="p3-save-btn mt-3.5 relative z-10">
-                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lamaran+Afnan+%26+Salsya&dates=20270103T020000Z/20270103T060000Z&details=Acara+Lamaran+(Walimatul+Khitbah)+Afnan+Yusuf+%26+Salsya+Haerani&location=Cisaga,+Ciamis"
-                           target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-white text-parahyanganDeep hover:bg-sigerGoldLight font-sans text-[10.5px] font-bold tracking-wider uppercase shadow transition">
-                            <i class="fa-regular fa-calendar-plus text-sigerGoldDeep"></i>
-                            <span>Simpen Kaping</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- RUNDOWN & VENUE -->
-                <div class="p3-venue tilt-card gold-sheen-surface editorial-card rounded-3xl p-4 sm:p-5 text-left space-y-3">
-                    <div class="p3-v-row flex items-start gap-3 pb-2.5 border-b border-borderGold/60">
-                        <div class="w-9 h-9 rounded-full bg-parahyanganLight text-parahyangan flex items-center justify-center shrink-0 border border-parahyangan/25">
-                            <i class="fa-solid fa-ring text-sm"></i>
-                        </div>
-                        <div>
-                            <span class="font-sans text-[9px] font-bold uppercase tracking-wider text-sigerGoldDeep bg-sigerGoldLight/70 px-2 py-0.5 rounded-full inline-block">
-                                Sesi 1 • Panampi Seserahan
-                            </span>
-                            <h3 class="font-serif font-bold text-base text-sonokeling mt-0.5 leading-snug">
-                                Panampi Kulawarga Pameget
-                            </h3>
-                            <p class="font-sans text-[11px] text-sonokelingSoft flex items-center gap-1">
-                                <i class="fa-regular fa-clock text-parahyangan"></i>
-                                <span>09.00 - 10.30 WIB</span>
+                    <div class="relative z-10 space-y-3">
+                        <!-- Event Title & Couple Names -->
+                        <div class="p2-e-row space-y-0.5">
+                            <span class="text-sigerGoldLight text-[10px] block">✦ THE ENGAGEMENT ✦</span>
+                            <p id="displayDateCoupleNames" class="font-calligraphy text-3xl text-white leading-tight">
+                                Afnan &amp; Salsya
                             </p>
                         </div>
-                    </div>
 
-                    <div class="p3-v-row flex items-start gap-3 pb-2.5 border-b border-borderGold/60">
-                        <div class="w-9 h-9 rounded-full bg-sigerGoldLight/80 text-sigerGoldDeep flex items-center justify-center shrink-0 border border-sigerGold/40">
-                            <i class="fa-solid fa-hand-holding-heart text-sm"></i>
-                        </div>
-                        <div>
-                            <span class="font-sans text-[9px] font-bold uppercase tracking-wider text-parahyangan bg-parahyanganLight px-2 py-0.5 rounded-full inline-block">
-                                Sesi 2 • Walimatul Khitbah
-                            </span>
-                            <h3 class="font-serif font-bold text-base text-sonokeling mt-0.5 leading-snug">
-                                Khitbah &amp; Tukar Cincin
-                            </h3>
-                            <p class="font-sans text-[11px] text-sonokelingSoft flex items-center gap-1">
-                                <i class="fa-regular fa-clock text-parahyangan"></i>
-                                <span>10.30 - 13.00 WIB</span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-2.5">
-                        <div class="p3-v-row flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-sigerGoldDeep text-sm mt-0.5"></i>
-                            <div>
-                                <p class="font-serif font-bold text-sm text-sonokeling">
-                                    Bumi Panganten Istri (Tempat Cewek)
-                                </p>
-                                <p id="displayEventVenue" class="font-serif text-xs text-sonokelingSoft leading-snug">
-                                    Cisaga, Kabupaten Ciamis, Jawa Barat
-                                </p>
+                        <!-- Date & Time Highlight Box -->
+                        <div class="p2-e-row rounded-2xl bg-white/10 border border-white/20 px-4 py-3 space-y-1.5">
+                            <div class="flex items-center justify-center gap-2 text-white">
+                                <i class="fa-regular fa-calendar text-sigerGoldLight text-xs"></i>
+                                <span id="displayEventDateMain" class="font-serif text-base font-bold tracking-wide">Minggu, 03 Januari 2027</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 text-sigerGoldLight">
+                                <i class="fa-regular fa-clock text-xs"></i>
+                                <span id="displayEventTime" class="font-sans text-xs font-semibold tracking-wider uppercase">Pukul : 09.00 - 13.00 WIB</span>
                             </div>
                         </div>
 
-                        <a href="https://maps.google.com/?q=Cisaga+Ciamis" target="_blank" rel="noopener noreferrer"
-                           class="p3-v-row w-full py-2 px-4 rounded-full bg-parahyangan hover:bg-parahyanganDeep text-white font-sans text-[11px] font-semibold tracking-wider uppercase shadow transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                            <span>Buka Peta Google</span>
-                        </a>
+                        <!-- Location Block -->
+                        <div class="p2-e-row space-y-1 px-2">
+                            <p class="font-cinzel text-[9.5px] uppercase tracking-[0.2em] text-sigerGoldLight font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Tempat Acara</span>
+                            </p>
+                            <p class="font-serif text-sm font-bold text-white leading-snug">
+                                Bumi Panganten Istri
+                            </p>
+                            <p id="displayEventVenue" class="font-serif italic text-xs text-sigerGoldLight/95">
+                                Cisaga, Kabupaten Ciamis, Jawa Barat
+                            </p>
+                        </div>
+
+                        <!-- Compact 4-Tile Live Countdown -->
+                        <div class="grid grid-cols-4 gap-1.5 text-center pt-0.5">
+                            <div class="p2-cd py-1.5 px-1 rounded-xl bg-white/10 border border-white/15">
+                                <span id="cd-days" class="font-cinzel text-lg font-bold text-white block leading-none">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-wider text-sigerGoldLight">Dinten</span>
+                            </div>
+                            <div class="p2-cd py-1.5 px-1 rounded-xl bg-white/10 border border-white/15">
+                                <span id="cd-hours" class="font-cinzel text-lg font-bold text-white block leading-none">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-wider text-sigerGoldLight">Tabuh</span>
+                            </div>
+                            <div class="p2-cd py-1.5 px-1 rounded-xl bg-white/10 border border-white/15">
+                                <span id="cd-mins" class="font-cinzel text-lg font-bold text-white block leading-none">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-wider text-sigerGoldLight">Menit</span>
+                            </div>
+                            <div class="p2-cd py-1.5 px-1 rounded-xl bg-sigerGold/25 border border-sigerGold/60">
+                                <span id="cd-secs" class="font-cinzel text-lg font-bold text-sigerGoldLight block leading-none">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-wider text-white">Detik</span>
+                            </div>
+                        </div>
+
+                        <!-- Map & Calendar CTA Buttons -->
+                        <div class="p2-e-row grid grid-cols-2 gap-2 pt-1">
+                            <a href="https://maps.google.com/?q=Cisaga+Ciamis" target="_blank" rel="noopener noreferrer"
+                               class="py-2 px-3 rounded-full bg-white text-parahyanganDeep hover:bg-sigerGoldLight font-sans text-[10.5px] font-bold tracking-wider uppercase shadow transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-map-location-dot text-sigerGoldDeep"></i>
+                                <span>Lihat Lokasi</span>
+                            </a>
+                            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lamaran+Afnan+%26+Salsya&dates=20270103T020000Z/20270103T060000Z&details=Acara+Lamaran+(Walimatul+Khitbah)+Afnan+Yusuf+%26+Salsya+Haerani&location=Cisaga,+Ciamis"
+                               target="_blank" rel="noopener noreferrer"
+                               class="py-2 px-3 rounded-full bg-sigerGold/25 hover:bg-sigerGold/40 text-sigerGoldLight border border-sigerGold/60 font-sans text-[10.5px] font-bold tracking-wider uppercase shadow transition flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-calendar-plus"></i>
+                                <span>Simpen Kaping</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <button onclick="nextPage()" class="p3-next inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-sonokeling text-[11px] font-sans font-semibold border border-borderGold shadow-sm transition">
-                    <span>Galeri Potret</span>
+                <button onclick="nextPage()" class="p2-next inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 hover:bg-white text-sonokeling text-[11px] font-sans font-semibold border border-borderGold shadow-sm transition">
+                    <span>Mempelai &amp; Momen</span>
                     <i class="fa-solid fa-chevron-down text-[9px] text-sigerGoldDeep"></i>
                 </button>
             </div>
         </section>
 
         <!-- =============================================================== -->
-        <!-- PAGE 4: GALERI POTRET BAHAGIA & PANUTUP                         -->
+        <!-- PAGE 3: CALON MEMPELAI (COWOK & CEWEK) + POLAROID 2x2 + PANUTUP -->
         <!-- =============================================================== -->
-        <section id="sectionMoments" data-page-index="4" data-scene="0" class="page-screen text-center">
-            <div class="w-full max-w-sm mx-auto space-y-3.5 my-auto">
-                <div class="mobile-glass-pill space-y-0.5 px-5">
-                    <span class="p4-eyebrow block font-sans text-[9px] font-bold tracking-[0.28em] uppercase text-sigerGoldDeep">
-                        Galeri Dokumentasi
+        <section id="sectionMoments" data-page-index="3" data-scene="0" class="page-screen text-center">
+            <div class="w-full max-w-sm mx-auto space-y-2 relative z-10 my-auto">
+                <div class="mobile-glass-pill space-y-0.5 px-5 py-1">
+                    <span class="p3-eyebrow block font-sans text-[8.5px] font-bold tracking-[0.26em] uppercase text-sigerGoldDeep">
+                        Calon Mempelai
                     </span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sonokeling">
-                        <span class="line-mask-wrap"><span class="line-mask-inner p4-line">Potret Bahagia</span></span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-sonokeling leading-tight">
+                        <span class="line-mask-wrap"><span id="displayPairHeading" class="line-mask-inner p3-line">Afnan &amp; Salsya</span></span>
                     </h2>
-                    <p class="p4-subnote font-serif italic text-[11px] text-sonokelingSoft">
-                        *Klik foto pikeun ningali ukuran pinuh atanapi ikon kaméra pikeun ngaganti
-                    </p>
                 </div>
 
-                <!-- Mixed Editorial Gallery: 1 Wide Quarter-Arch + 3 Compact Row (2 Portrait + 1 Postage Stamp) -->
-                <div class="space-y-2.5 relative">
-                    <div class="p4-hero relative group">
-                        <div class="tilt-card gold-sheen-surface quarter-arch-photo overflow-hidden shadow-lg border border-borderGold bg-stone-100 h-36 sm:h-40 relative">
-                            <img id="galleryPhoto1" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=500&auto=format&fit=crop" alt="Momen 1"
-                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
-                            <label class="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-white/95 text-sonokeling flex items-center justify-center cursor-pointer shadow hover:bg-sigerGoldLight transition" title="Ganti Foto">
-                                <i class="fa-solid fa-camera text-[9px]"></i>
-                                <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'galleryPhoto1')" />
-                            </label>
-                        </div>
-                        <svg class="p4-stamp absolute -top-4 -right-2 w-14 h-14 pointer-events-none text-parahyangan opacity-90 rotate-12" viewBox="0 0 100 100" aria-hidden="true">
-                            <circle cx="50" cy="50" r="44" fill="#fcfaf6" fill-opacity="0.95" stroke="#7a5414" stroke-width="1.3" stroke-dasharray="3 2"/>
-                            <circle class="svg-stroke-draw" cx="50" cy="50" r="35" fill="none" stroke="#2e4728" stroke-width="0.9"/>
-                            <text x="50" y="47" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#2e4728">KHITBAH</text>
-                            <text x="50" y="60" text-anchor="middle" font-family="Cinzel, serif" font-size="8" font-weight="700" fill="#7a5414">03•01•27</text>
-                        </svg>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 items-center">
-                        <div class="p4-thumb group relative rounded-2xl overflow-hidden shadow-md border border-borderGold bg-stone-100 h-28 sm:h-32">
-                            <img id="galleryPhoto2" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=500&auto=format&fit=crop" alt="Momen 2"
-                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
-                            <label class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-white/95 text-sonokeling flex items-center justify-center cursor-pointer shadow hover:bg-sigerGoldLight transition" title="Ganti Foto">
-                                <i class="fa-solid fa-camera text-[9px]"></i>
-                                <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'galleryPhoto2')" />
-                            </label>
-                        </div>
-
-                        <div class="p4-thumb group relative rounded-2xl overflow-hidden shadow-md border border-borderGold bg-stone-100 h-28 sm:h-32">
-                            <img id="galleryPhoto3" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=500&auto=format&fit=crop" alt="Momen 3"
-                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
-                            <label class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-white/95 text-sonokeling flex items-center justify-center cursor-pointer shadow hover:bg-sigerGoldLight transition" title="Ganti Foto">
-                                <i class="fa-solid fa-camera text-[9px]"></i>
-                                <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'galleryPhoto3')" />
-                            </label>
-                        </div>
-
-                        <div class="p4-postage postage-frame -rotate-2 hover:rotate-0 transition-transform duration-300 group relative">
-                            <div class="overflow-hidden h-24 sm:h-28 bg-stone-100 relative">
-                                <img id="galleryPhoto4" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=500&auto=format&fit=crop" alt="Momen 4"
-                                     class="w-full h-full object-cover transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
-                                <label class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-white/95 text-sonokeling flex items-center justify-center cursor-pointer shadow hover:bg-sigerGoldLight transition" title="Ganti Foto">
-                                    <i class="fa-solid fa-camera text-[8px]"></i>
-                                    <input type="file" accept="image/*" class="hidden" onchange="swapImageLocally(event, 'galleryPhoto4')" />
-                                </label>
+                <!-- Compact Side-by-Side Couple Names (Cowok & Cewek Avatar) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Calon Pria -->
+                    <div class="p3-groom tilt-card gold-sheen-surface editorial-card rounded-2xl p-2 flex flex-col items-center text-center space-y-1">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-b from-sigerGoldLight via-sigerGold to-sigerGoldDeep shadow">
+                            <div class="w-full h-full rounded-full overflow-hidden border border-white bg-[#FBF8EE]">
+                                <img id="groomAvatarImg" src="assets/avatar_afnan.webp" alt="Ilustrasi Afnan Yusuf" class="w-full h-full object-cover mix-blend-multiply" />
                             </div>
                         </div>
+                        <div>
+                            <h3 id="displayProfileGroom" class="font-serif text-xs sm:text-sm font-bold text-sonokeling leading-tight">
+                                Afnan Yusuf
+                            </h3>
+                            <p class="font-sans text-[8px] uppercase tracking-[0.16em] text-sigerGoldDeep font-bold">
+                                Calon Pameget
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Calon Wanita + Perched Butterfly -->
+                    <div class="p3-bride tilt-card gold-sheen-surface editorial-card rounded-2xl p-2 flex flex-col items-center text-center space-y-1 relative overflow-visible">
+                        <svg class="p3-butterfly butterfly-perch absolute -top-3 -right-1 w-7 h-7 pointer-events-none z-30 drop-shadow" viewBox="0 0 64 64" aria-hidden="true">
+                            <g class="butterfly-wing-l">
+                                <path d="M 32,32 C 18,12 4,14 6,28 C 7,35 19,37 32,34 Z" fill="#fdf4db" stroke="#c99a3e" stroke-width="1"/>
+                                <path d="M 32,35 C 20,38 11,48 18,54 C 24,58 31,48 32,37 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
+                            </g>
+                            <g class="butterfly-wing-r">
+                                <path d="M 32,32 C 46,12 60,14 58,28 C 57,35 45,37 32,34 Z" fill="#fdf4db" stroke="#c99a3e" stroke-width="1"/>
+                                <path d="M 32,35 C 44,38 53,48 46,54 C 40,58 33,48 32,37 Z" fill="#f4e6c3" stroke="#c99a3e" stroke-width="0.9"/>
+                            </g>
+                            <ellipse cx="32" cy="34" rx="1.6" ry="7.5" fill="#7a5414"/>
+                            <circle cx="32" cy="26" r="1.8" fill="#7a5414"/>
+                        </svg>
+
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-b from-sigerGoldLight via-sigerGold to-sigerGoldDeep shadow">
+                            <div class="w-full h-full rounded-full overflow-hidden border border-white bg-[#FBF8EE]">
+                                <img id="brideAvatarImg" src="assets/avatar_salsya.webp" alt="Ilustrasi Salsya Haerani" class="w-full h-full object-cover mix-blend-multiply" />
+                            </div>
+                        </div>
+                        <div>
+                            <h3 id="displayProfileBride" class="font-serif text-xs sm:text-sm font-bold text-sonokeling leading-tight">
+                                Salsya Haerani
+                            </h3>
+                            <p class="font-sans text-[8px] uppercase tracking-[0.16em] text-sigerGoldDeep font-bold">
+                                Calon Istri
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Closing Card with Animated Sundanese Couple Silhouette Emblem -->
-                <div class="p4-closing tilt-card gold-sheen-surface editorial-card rounded-3xl p-3.5 sm:p-4 text-center space-y-1.5 relative overflow-hidden">
-                    <!-- Living Sundanese Bride (Siger + Ronce) & Groom (Beskap + Bendo) Silhouette Crest -->
-                    <div class="p4-c-crest flex justify-center">
-                        <svg class="w-24 h-12 pointer-events-none" viewBox="0 0 120 64" aria-hidden="true">
+                <!-- 2x2 Polaroid Illustrated Avatar Collage (Fits Cleanly In One Mobile Screen) -->
+                <div class="relative mx-auto max-w-[224px] sm:max-w-[244px]">
+                    <svg class="hidden sm:block absolute -left-7 bottom-8 w-5 h-5 pointer-events-none ornament-sway" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="svg-stroke-draw" d="M 12,2 L 14,10 L 22,12 L 14,14 L 12,22 L 10,14 L 2,12 L 10,10 Z" fill="rgba(223,183,108,0.25)" stroke="#c99a3e" stroke-width="1.2"/>
+                    </svg>
+                    <svg class="hidden sm:block absolute -right-7 top-6 w-5 h-5 pointer-events-none ornament-sway-rev" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="svg-stroke-draw" d="M 12,2 L 14,10 L 22,12 L 14,14 L 12,22 L 10,14 L 2,12 L 10,10 Z" fill="rgba(223,183,108,0.25)" stroke="#c99a3e" stroke-width="1.2"/>
+                    </svg>
+
+                    <div class="p3-polaroid tilt-card gold-sheen-surface bg-[#fdfaf3] border border-borderGold/90 rounded-2xl p-2 shadow-xl -rotate-[1.2deg] hover:rotate-0 transition-transform duration-500">
+                        <div class="grid grid-cols-2 gap-1 bg-[#FBF8EE] p-1 rounded-xl border border-borderGold/35">
+                            <div class="p3-photo group relative rounded-lg overflow-hidden bg-[#FBF8EE] aspect-square border border-borderGold/35">
+                                <img id="galleryPhoto1" src="assets/avatar_moment_1.webp" alt="Ilustrasi Afnan & Salsya - Momen 1"
+                                     class="w-full h-full object-cover mix-blend-multiply transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
+                            </div>
+
+                            <div class="p3-photo group relative rounded-lg overflow-hidden bg-[#FBF8EE] aspect-square border border-borderGold/35">
+                                <img id="galleryPhoto2" src="assets/avatar_moment_2.webp" alt="Ilustrasi Afnan & Salsya - Swafoto"
+                                     class="w-full h-full object-cover mix-blend-multiply transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
+                            </div>
+
+                            <div class="p3-photo group relative rounded-lg overflow-hidden bg-[#FBF8EE] aspect-square border border-borderGold/35">
+                                <img id="galleryPhoto3" src="assets/avatar_moment_3.webp" alt="Ilustrasi Afnan & Salsya - Seuri Manis"
+                                     class="w-full h-full object-cover mix-blend-multiply transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
+                            </div>
+
+                            <div class="p3-photo group relative rounded-lg overflow-hidden bg-[#FBF8EE] aspect-square border border-borderGold/35">
+                                <img id="galleryPhoto4" src="assets/avatar_moment_4.webp" alt="Ilustrasi Afnan & Salsya - Sasarengan"
+                                     class="w-full h-full object-cover mix-blend-multiply transition duration-500 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this.src)" />
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between px-1.5 pt-1.5">
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 28 24" aria-hidden="true">
+                                <path class="svg-stroke-draw" d="M 14,20 C 6,15 3,11 3,7.5 C 3,4.5 5.5,2.5 8.5,2.5 C 10.8,2.5 12.8,3.8 14,6 C 15.2,3.8 17.2,2.5 19.5,2.5 C 22.5,2.5 25,4.5 25,7.5 C 25,11 22,15 14,20 Z" fill="none" stroke="#c99a3e" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                            <span class="font-cinzel text-[8px] tracking-[0.2em] uppercase text-sigerGoldDeep font-bold">A &amp; S • 03.01.2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concise Closing Card with Sundanese Couple Silhouette -->
+                <div class="p3-closing tilt-card gold-sheen-surface editorial-card rounded-2xl p-2.5 text-center space-y-1 relative overflow-hidden">
+                    <div class="p3-c-crest flex justify-center">
+                        <svg class="w-16 h-9 pointer-events-none" viewBox="0 0 120 64" aria-hidden="true">
                             <ellipse class="couple-aura" cx="60" cy="34" rx="46" ry="26" fill="url(#sigerGoldGrad)" fill-opacity="0.16" stroke="#dfc89f" stroke-width="0.8"/>
-                            <!-- Groom (Left, Bendo & Beskap Sunda) -->
                             <circle cx="40" cy="27" r="6.4" fill="#2e4728"/>
                             <path d="M 32,25 C 35,18 43,18 47,23 C 43,21 37,22 32,25 Z" fill="url(#sigerGoldGrad)"/>
                             <path d="M 26,56 C 27,44 33,37 40,37 C 47,37 52,44 53,56 Z" fill="#2e4728"/>
                             <path d="M 37,37 L 40,44 L 43,37" fill="none" stroke="#f4e6c3" stroke-width="1"/>
-                            <!-- Bride (Right, Siger Sunda + Kebaya + Ronce Melati) -->
                             <circle cx="80" cy="28" r="6.3" fill="#2e4728"/>
                             <path d="M 70,23 C 73,20 76,16 80,12 C 84,16 87,20 90,23 C 86,25 83,24 80,25 C 77,24 74,25 70,23 Z" fill="url(#sigerGoldGrad)" stroke="#7a5414" stroke-width="0.4"/>
                             <path d="M 67,56 C 68,44 73,37 80,37 C 87,37 92,44 93,56 Z" fill="#2e4728"/>
@@ -1572,25 +1470,17 @@
                         </svg>
                     </div>
 
-                    <p class="p4-c-quote font-serif italic text-xs sm:text-sm text-sonokeling leading-snug">
-                        "Mugi Gusti Allah SWT ngalimpahkeun barokah, ngaraketkeun silaturahmi, sarta ngalancarkeun sagala rupi pamaksadan urang sadaya dugi ka dinten jatukrami."
+                    <p class="p3-c-quote font-serif italic text-[11.5px] text-sonokeling leading-snug">
+                        "A little closer to forever. Two hearts, one beautiful beginning."
                     </p>
-                    <p class="p4-c-thanks font-sans text-[10px] text-sonokelingSoft font-medium">
-                        Hatur nuhun kana sagala pidu'a sareng perhatosan wargi sadaya.
+                    <p class="p3-c-family font-cinzel text-[8px] tracking-[0.2em] uppercase text-sigerGoldDeep font-bold">
+                        Hatur Nuhun • <span id="displayClosingVenue">Cisaga, Ciamis</span>
                     </p>
-                    <div class="p4-c-names pt-1.5 border-t border-borderGold/60 space-y-0.5">
-                        <p id="displayClosingNames" class="font-calligraphy text-2xl sm:text-3xl text-sonokeling leading-none">
-                            Afnan &amp; Salsya
-                        </p>
-                        <p class="p4-c-family font-cinzel text-[9px] tracking-[0.2em] uppercase text-sigerGoldDeep font-bold">
-                            Keluarga Besar Calon Panganten • <span id="displayClosingVenue">Cisaga, Ciamis</span>
-                        </p>
-                    </div>
                 </div>
 
-                <div class="p4-c-reset">
-                    <button onclick="goToPage(0, true)" class="group inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-parahyangan hover:bg-parahyanganDeep text-white text-xs font-sans font-semibold transition shadow-md">
-                        <i class="fa-solid fa-arrow-up text-[10px] text-sigerGoldLight group-hover:-translate-y-0.5 transition-transform"></i>
+                <div class="p3-c-reset">
+                    <button onclick="goToPage(0, true)" class="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-parahyangan hover:bg-parahyanganDeep text-white text-[11px] font-sans font-semibold transition shadow-md">
+                        <i class="fa-solid fa-arrow-up text-[9px] text-sigerGoldLight group-hover:-translate-y-0.5 transition-transform"></i>
                         <span>Muter deui ka Awal</span>
                     </button>
                 </div>
@@ -1604,10 +1494,10 @@
     <!-- =================================================================== -->
     <div id="lightboxModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target === this) closeLightbox()">
         <div class="relative max-w-lg w-full">
-            <button onclick="closeLightbox()" class="absolute -top-12 right-0 w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/40 flex items-center justify-center text-lg transition" aria-label="Tutup pratinjau foto">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/40 flex items-center justify-center text-lg transition" aria-label="Tutup pratinjau ilustrasi">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <img id="lightboxImage" src="" alt="Ukuran pinuh" class="w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-white/20" />
+            <img id="lightboxImage" src="" alt="Pratinjau Ilustrasi" class="w-full max-h-[82vh] object-contain rounded-2xl bg-[#FBF8EE] p-2 shadow-2xl border border-sigerGold/40" />
         </div>
     </div>
 
@@ -1757,7 +1647,10 @@
 
             if (index === 0) {
                 const p0Lines = Array.from(document.querySelectorAll('#sectionHero .line-mask-inner'));
-                const [heroEyebrow, heroPreTitle, heroGroom, heroBride] = p0Lines;
+                const heroEyebrow = p0Lines[0];
+                const heroGroom = p0Lines[1];
+                const heroBride = p0Lines[2];
+                const heroPreTitle = p0Lines[3];
 
                 tl.fromTo('#sectionHero .p0-corner', { opacity: 0, scale: 0.9 }, { opacity: 0.8, scale: 1, duration: 0.95, stagger: 0.14, ease: 'sine.out', clearProps: 'transform' }, 0)
                   .fromTo('#sectionHero .p0-dove', { opacity: 0, y: 10, scale: 0.88 }, { opacity: 0.95, y: 0, scale: 1, duration: 1.05, stagger: 0.18, ease: 'sine.out', clearProps: 'transform' }, 0.08)
@@ -1771,13 +1664,14 @@
 
                 tl.fromTo('#sectionHero .p0-diamond', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.65, ease: 'sine.out', clearProps: 'transform' }, 0.34)
                   .fromTo('#sectionHero .p0-arch', { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.15, ease: 'power2.out', clearProps: 'transform' }, 0.36)
+                  .fromTo('#sectionHero .p0-avatar', { opacity: 0, y: 12, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.05, ease: 'sine.out', clearProps: 'transform' }, 0.46)
                   .fromTo('#sectionHero .p0-floral', { opacity: 0, scale: 0.9, rotation: -5 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.0, stagger: 0.16, ease: 'sine.out', clearProps: 'transform' }, 0.56)
                   .fromTo('#sectionHero .p0-butterfly', { opacity: 0, scale: 0.75, x: 10, y: -8 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 1.05, ease: 'sine.out', clearProps: 'transform' }, 0.72);
 
-                if (heroPreTitle) tl.fromTo(heroPreTitle, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.85, clearProps: 'transform' }, 0.56);
-                if (heroGroom) tl.fromTo(heroGroom, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.95, clearProps: 'transform' }, 0.68);
-                tl.fromTo('#sectionHero .p0-hero-amp', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.75, ease: 'sine.out', clearProps: 'transform' }, 0.78);
-                if (heroBride) tl.fromTo(heroBride, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.95, clearProps: 'transform' }, 0.88);
+                if (heroGroom) tl.fromTo(heroGroom, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, clearProps: 'transform' }, 0.64);
+                tl.fromTo('#sectionHero .p0-hero-amp', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.75, ease: 'sine.out', clearProps: 'transform' }, 0.72);
+                if (heroBride) tl.fromTo(heroBride, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, clearProps: 'transform' }, 0.8);
+                if (heroPreTitle) tl.fromTo(heroPreTitle, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.85, clearProps: 'transform' }, 0.92);
 
                 tl.fromTo('#sectionHero .p0-date', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.04)
                   .fromTo('#sectionHero .p0-venue', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.18)
@@ -1785,78 +1679,48 @@
                   .fromTo('#sectionHero .p0-cue', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.46);
 
             } else if (index === 1) {
-                animateSvgStrokes('#sectionQuran', tl, 0.08, 1.3);
-                tl.fromTo('#sectionQuran .p1-ring', { scale: 0.92, rotation: -6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 1.25, ease: 'sine.out', clearProps: 'transform' }, 0.05)
-                  .fromTo('#sectionQuran .p1-mono-char', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.75, stagger: 0.11, clearProps: 'transform' }, 0.22)
-                  .fromTo('#sectionQuran .p1-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.44);
+                animateSvgStrokes('#sectionCalendar', tl, 0.08, 1.3);
+                tl.fromTo('#sectionCalendar .p1-rings', { scale: 0.9, y: -8, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 1.0, ease: 'sine.out', clearProps: 'transform' }, 0.05)
+                  .fromTo('#sectionCalendar .p1-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.24);
 
-                playLineMasks('#sectionQuran', tl, 0.56, 0.12);
+                playLineMasks('#sectionCalendar', tl, 0.36, 0.12);
 
-                tl.fromTo('#sectionQuran .p1-card', { opacity: 0, y: 14, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 1.05, clearProps: 'transform' }, 0.68)
-                  .fromTo('#sectionQuran .p1-ronce', { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'sine.out', clearProps: 'transform' }, 0.8)
-                  .fromTo('#sectionQuran .p1-bismillah', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 0.88)
-                  .fromTo('#sectionQuran .p1-divider', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: 'sine.out', clearProps: 'transform' }, 1.02)
-                  .fromTo('#sectionQuran .p1-arabic',
-                    { opacity: 0, filter: 'blur(6px)', scale: 0.985 },
-                    { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.3, ease: 'sine.out', clearProps: 'filter,transform' },
-                    1.12
-                  )
-                  .fromTo('#sectionQuran .p1-trans', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.95, clearProps: 'transform' }, 1.38)
-                  .fromTo('#sectionQuran .p1-surah', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.56)
-                  .fromTo('#sectionQuran .p1-prayer', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform' }, 1.72)
-                  .fromTo('#sectionQuran .p1-btn', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.86);
+                tl.fromTo('#sectionCalendar .p1-cal-card', { opacity: 0, y: 14, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, clearProps: 'transform' }, 0.5)
+                  .fromTo('#sectionCalendar .p1-cal-month', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.75, clearProps: 'transform' }, 0.62)
+                  .fromTo('#sectionCalendar .p1-cal-wd', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform' }, 0.74)
+                  .fromTo('#sectionCalendar .p1-cal-row', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform' }, 0.84)
+                  .fromTo('#sectionCalendar .p1-cal-heart', { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.95, ease: 'sine.out', clearProps: 'transform' }, 1.08)
+                  .fromTo('#sectionCalendar .p1-player-card', { opacity: 0, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.95, clearProps: 'transform' }, 1.38)
+                  .fromTo('#sectionCalendar .p1-btn', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.62);
 
             } else if (index === 2) {
-                tl.fromTo('#sectionCouple .p2-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.05);
-                playLineMasks('#sectionCouple', tl, 0.16, 0.12);
+                tl.fromTo('#sectionDate .p2-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 0.05);
+                playLineMasks('#sectionDate', tl, 0.18, 0.12);
+                animateSvgStrokes('#sectionDate', tl, 0.4, 1.25);
 
-                tl.fromTo('#sectionCouple .p2-groom', { opacity: 0, x: -24, rotateY: 7 }, { opacity: 1, x: 0, rotateY: 0, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }, 0.28)
-                  .fromTo('#sectionCouple .p2-g-avatar', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'sine.out', clearProps: 'transform' }, 0.44)
-                  .fromTo('#sectionCouple .p2-groom .p2-floral', { opacity: 0, scale: 0.88 }, { opacity: 0.92, scale: 1, duration: 0.9, stagger: 0.12, ease: 'sine.out', clearProps: 'transform' }, 0.54)
-                  .fromTo('#sectionCouple .p2-g-seq', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.78, stagger: 0.11, clearProps: 'transform' }, 0.50);
-
-                animateSvgStrokes('#sectionCouple', tl, 0.98, 1.05);
-                tl.fromTo('#sectionCouple .p2-amp', { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.85, ease: 'sine.out', clearProps: 'transform' }, 0.96);
-
-                tl.fromTo('#sectionCouple .p2-bride', { opacity: 0, x: 24, rotateY: -7 }, { opacity: 1, x: 0, rotateY: 0, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }, 1.10)
-                  .fromTo('#sectionCouple .p2-b-avatar', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'sine.out', clearProps: 'transform' }, 1.24)
-                  .fromTo('#sectionCouple .p2-bride .p2-floral', { opacity: 0, scale: 0.88 }, { opacity: 0.92, scale: 1, duration: 0.9, stagger: 0.12, ease: 'sine.out', clearProps: 'transform' }, 1.34)
-                  .fromTo('#sectionCouple .p2-butterfly', { opacity: 0, scale: 0.7, x: 10, y: -8 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.95, ease: 'sine.out', clearProps: 'transform' }, 1.44)
-                  .fromTo('#sectionCouple .p2-b-seq', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.78, stagger: 0.11, clearProps: 'transform' }, 1.30)
-                  .fromTo('#sectionCouple .p2-next', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.84);
+                tl.fromTo('#sectionDate .p2-arch', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, clearProps: 'transform' }, 0.3)
+                  .fromTo('#sectionDate .p2-e-row', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.82, stagger: 0.16, clearProps: 'transform' }, 0.48)
+                  .fromTo('#sectionDate .p2-cd', { opacity: 0, y: 10, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.1, ease: 'sine.out', clearProps: 'transform' }, 0.96)
+                  .add(() => animateCountdownRoll(), 0.98)
+                  .fromTo('#sectionDate .p2-next', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.48);
 
             } else if (index === 3) {
-                tl.fromTo('#sectionDate .p3-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.05);
-                playLineMasks('#sectionDate', tl, 0.16, 0.12);
-                animateSvgStrokes('#sectionDate', tl, 0.36, 1.25);
-
-                tl.fromTo('#sectionDate .p3-arch', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, clearProps: 'transform' }, 0.28)
-                  .fromTo('#sectionDate .p3-arch-star', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'sine.out', clearProps: 'transform' }, 0.44)
-                  .fromTo('#sectionDate .p3-arch-title', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 0.52)
-                  .fromTo('#sectionDate .p3-cd', { opacity: 0, y: 10, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.82, stagger: 0.1, ease: 'sine.out', clearProps: 'transform' }, 0.62)
-                  .add(() => animateCountdownRoll(), 0.64)
-                  .fromTo('#sectionDate .p3-save-btn', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.94)
-                  .fromTo('#sectionDate .p3-venue', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, clearProps: 'transform' }, 1.04)
-                  .fromTo('#sectionDate .p3-v-row', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.14, clearProps: 'transform' }, 1.16)
-                  .fromTo('#sectionDate .p3-next', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.76);
-
-            } else if (index === 4) {
-                tl.fromTo('#sectionMoments .p4-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.05);
+                tl.fromTo('#sectionMoments .p3-eyebrow', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.05);
                 playLineMasks('#sectionMoments', tl, 0.16, 0.12);
-                animateSvgStrokes('#sectionMoments', tl, 0.66, 1.1);
 
-                tl.fromTo('#sectionMoments .p4-subnote', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.28)
-                  .fromTo('#sectionMoments .p4-hero', { opacity: 0, y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.05, clearProps: 'transform' }, 0.38)
-                  .fromTo('#sectionMoments .p4-stamp', { opacity: 0, scale: 1.22, rotation: 22 }, { opacity: 0.9, scale: 1, rotation: 12, duration: 1.0, ease: 'sine.out' }, 0.62)
-                  .fromTo('#sectionMoments .p4-thumb', { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, stagger: 0.14, clearProps: 'transform' }, 0.78)
-                  .fromTo('#sectionMoments .p4-postage', { opacity: 0, y: 12, rotation: -6 }, { opacity: 1, y: 0, rotation: -2, duration: 0.9, ease: 'sine.out' }, 1.04)
-                  .fromTo('#sectionMoments .p4-closing', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.95, clearProps: 'transform' }, 1.14)
-                  .fromTo('#sectionMoments .p4-c-crest', { opacity: 0, scale: 0.88, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.95, ease: 'sine.out', clearProps: 'transform' }, 1.24)
-                  .fromTo('#sectionMoments .p4-c-quote', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.38)
-                  .fromTo('#sectionMoments .p4-c-thanks', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 1.52)
-                  .fromTo('#sectionMoments .p4-c-names', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.64)
-                  .fromTo('#sectionMoments .p4-c-family', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 1.76)
-                  .fromTo('#sectionMoments .p4-c-reset', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.88);
+                tl.fromTo('#sectionMoments .p3-groom', { opacity: 0, x: -20, rotateY: 6 }, { opacity: 1, x: 0, rotateY: 0, duration: 1.0, ease: 'power2.out', clearProps: 'transform' }, 0.28)
+                  .fromTo('#sectionMoments .p3-bride', { opacity: 0, x: 20, rotateY: -6 }, { opacity: 1, x: 0, rotateY: 0, duration: 1.0, ease: 'power2.out', clearProps: 'transform' }, 0.38)
+                  .fromTo('#sectionMoments .p3-butterfly', { opacity: 0, scale: 0.7, x: 8, y: -6 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.9, ease: 'sine.out', clearProps: 'transform' }, 0.56)
+                  .fromTo('#sectionMoments .p3-polaroid', { opacity: 0, y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, clearProps: 'transform' }, 0.58)
+                  .fromTo('#sectionMoments .p3-photo', { opacity: 0, scale: 0.93 }, { opacity: 1, scale: 1, duration: 0.8, stagger: 0.12, ease: 'sine.out', clearProps: 'transform' }, 0.72);
+
+                animateSvgStrokes('#sectionMoments', tl, 1.08, 1.0);
+
+                tl.fromTo('#sectionMoments .p3-closing', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform' }, 1.15)
+                  .fromTo('#sectionMoments .p3-c-crest', { opacity: 0, scale: 0.88, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'sine.out', clearProps: 'transform' }, 1.26)
+                  .fromTo('#sectionMoments .p3-c-quote', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.40)
+                  .fromTo('#sectionMoments .p3-c-family', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 1.54)
+                  .fromTo('#sectionMoments .p3-c-reset', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.85, clearProps: 'transform' }, 1.66);
             }
         }
 
@@ -1895,40 +1759,33 @@
         }
 
         const PAGE_BRIDGE_PROFILES = {
-            // Page 0 (Hero Bloom)
+            // Page 0 (You Are Invited Bloom)
             0: (prevEl, nextEl, direction) => ({
                 exit: { y: direction * -18, scale: 0.96, filter: 'blur(4px)', opacity: 0, duration: 0.72, ease: 'sine.inOut' },
                 enterFrom: { opacity: 0, scale: 1.04, filter: 'blur(5px)' },
                 enterTo: { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.15, ease: 'power2.out' },
                 veilOpacity: 0.36
             }),
-            // Page 1 (Botanical Iris & Soft Focus)
+            // Page 1 (Botanical Iris Calendar & Nasheed)
             1: (prevEl, nextEl, direction) => ({
                 exit: { scale: direction > 0 ? 0.94 : 1.03, filter: 'blur(5px)', opacity: 0, duration: 0.78, ease: 'sine.inOut' },
                 enterFrom: { opacity: 0.25, clipPath: 'circle(6% at 50% 40%)', scale: 0.97 },
                 enterTo: { opacity: 1, clipPath: 'circle(135% at 50% 40%)', scale: 1, duration: 1.28, ease: 'power2.inOut' },
                 veilOpacity: 0.34
             }),
-            // Page 2 (Gerbang Persandingan 3D Wing)
+            // Page 2 (Tirai Sutera & Gunungan Engagement Date)
             2: (prevEl, nextEl, direction) => ({
-                exit: { rotateX: direction > 0 ? 8 : -8, scale: 0.95, filter: 'blur(3px)', opacity: 0, duration: 0.72, ease: 'power2.inOut' },
-                enterFrom: { opacity: 0, rotateX: direction > 0 ? -7 : 7, scale: 0.97 },
-                enterTo: { opacity: 1, rotateX: 0, scale: 1, duration: 1.05, ease: 'power2.out' },
-                veilOpacity: 0.38
-            }),
-            // Page 3 (Tirai Sutera & Gunungan Rising)
-            3: (prevEl, nextEl, direction) => ({
                 exit: { y: direction * -22, scale: 0.97, filter: 'blur(3px)', opacity: 0, duration: 0.68, ease: 'sine.inOut' },
                 enterFrom: { opacity: 0, clipPath: direction > 0 ? 'inset(24% 0% 0% 0%)' : 'inset(0% 0% 24% 0%)', y: direction * 20 },
                 enterTo: { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.2, ease: 'power2.out' },
-                veilOpacity: 0.58
+                veilOpacity: 0.56
             }),
-            // Page 4 (Pos Vintage & Mozaik Prangko)
-            4: (prevEl, nextEl, direction) => ({
-                exit: { x: direction > 0 ? -18 : 18, scale: 0.97, filter: 'blur(3px)', opacity: 0, duration: 0.68, ease: 'sine.inOut' },
-                enterFrom: { opacity: 0, clipPath: direction > 0 ? 'inset(0% 20% 0% 0%)' : 'inset(0% 0% 0% 20%)', x: direction * 18 },
+            // Page 3 (Gerbang Mempelai 3D Wing & 2x2 Polaroid)
+            3: (prevEl, nextEl, direction) => ({
+                exit: { rotateX: direction > 0 ? 8 : -8, scale: 0.95, filter: 'blur(3px)', opacity: 0, duration: 0.72, ease: 'power2.inOut' },
+                enterFrom: { opacity: 0, clipPath: direction > 0 ? 'inset(0% 18% 0% 0%)' : 'inset(0% 0% 0% 18%)', x: direction * 16 },
                 enterTo: { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.15, ease: 'power2.out' },
-                veilOpacity: 0.36
+                veilOpacity: 0.38
             })
         };
 
@@ -2230,12 +2087,22 @@
         function updateMusicUI() {
             const icon = document.getElementById('musicIcon');
             const status = document.getElementById('musicStatusText');
+            const inlineIcon = document.getElementById('inlineMusicIcon');
+            const inlineTitle = document.getElementById('inlineMusicTitle');
+            const inlineProgress = document.getElementById('inlineMusicProgress');
+
             if (isMusicPlaying) {
                 if (icon) icon.className = 'fa-solid fa-compact-disc animate-spin text-xs';
                 if (status) status.textContent = currentTrackTitle;
+                if (inlineIcon) inlineIcon.className = 'fa-solid fa-pause text-xs';
+                if (inlineTitle) inlineTitle.textContent = currentTrackTitle;
+                if (inlineProgress) inlineProgress.classList.add('animate-pulse');
             } else {
                 if (icon) icon.className = 'fa-solid fa-play text-xs pl-0.5';
                 if (status) status.textContent = `${currentTrackTitle} (Reureuh)`;
+                if (inlineIcon) inlineIcon.className = 'fa-solid fa-play text-xs pl-0.5';
+                if (inlineTitle) inlineTitle.textContent = currentTrackTitle;
+                if (inlineProgress) inlineProgress.classList.remove('animate-pulse');
             }
         }
 
@@ -2384,22 +2251,22 @@
                 setText('displayCoverGroom', groom);
                 setText('displayShowcaseGroom', groom);
                 setText('coverInnerGroom', groom);
-                setText('monoGroom', groom.charAt(0).toUpperCase());
             }
             if (bride) {
                 setText('displayCoverBride', bride);
                 setText('displayShowcaseBride', bride);
                 setText('coverInnerBride', bride);
-                setText('monoBride', bride.charAt(0).toUpperCase());
             }
             if (groom && bride) {
-                setText('displayClosingNames', `${groom} & ${bride}`);
+                setText('displayDateCoupleNames', `${groom} & ${bride}`);
+                setText('displayPairHeading', `${groom} & ${bride}`);
             }
             if (groomFull) setText('displayProfileGroom', groomFull);
             if (brideFull) setText('displayProfileBride', brideFull);
             if (dateStr) {
                 setText('displayCoverDate', dateStr);
                 setText('displayShowcaseDate', dateStr);
+                setText('displayEventDateMain', dateStr);
             }
             if (venue) {
                 setText('displayCoverVenue', venue);
